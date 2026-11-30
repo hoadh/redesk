@@ -1,0 +1,5 @@
+# uniffi-bindgen-cs v0.12.0+v0.32.0 (ADR 0002)
+[bindings.csharp]
+namespace = "Redesk.Core.Ffi"
+cdylib_name = "redesk_ffi"
+access_modifier = "public"

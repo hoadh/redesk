@@ -1,0 +1,36 @@
+[package]
+name = "redesk-ffi"
+description = "The single uniffi seam exposed to the C# (and later Swift) shells."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "redesk_ffi"
+
+[features]
+default = []
+# Diagnostics API (version, echo, event storm, panic probe, test-pattern presenter).
+# Off in release builds; the app enables it with -p:RedeskDiagnostics=true.
+diagnostics = []
+
+[dependencies]
+redesk-core.workspace = true
+redesk-secrets.workspace = true
+redesk-rdp.workspace = true
+redesk-vnc.workspace = true
+redesk-ssh.workspace = true
+redesk-term.workspace = true
+uniffi.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "time", "sync", "macros"] }
+thiserror.workspace = true
+tracing.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+platform-windows.workspace = true
+
+[lints]
+workspace = true
