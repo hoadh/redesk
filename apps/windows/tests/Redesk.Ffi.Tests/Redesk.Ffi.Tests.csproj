@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(RedeskTfm)</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <SelfContained>false</SelfContained>
+    <!-- Diagnostics tests compile only when RedeskDiagnostics=true (Debug, or Release with
+         -p:RedeskDiagnostics=true as in CI). -->
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Redesk.Core.Bindings\Redesk.Core.Bindings.csproj" />
+  </ItemGroup>
+</Project>

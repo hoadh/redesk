@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(RedeskTfm)</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <OutputType>Exe</OutputType>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Pure logic shared with the app; the WinUI exe itself is not referenced. -->
+    <Compile Include="..\..\src\Redesk.App\OsSupport.cs" Link="Shared\OsSupport.cs" />
+    <None Include="..\..\src\Redesk.App\app.manifest" Link="Shared\app.manifest" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

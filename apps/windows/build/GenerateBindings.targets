@@ -1,0 +1,67 @@
+<Project>
+  <!--
+    Builds redesk_ffi.dll for the current platform, generates the C# bindings from that exact dll
+    (uniffi library mode), and embeds the dll's SHA-256 so the app can refuse a mismatched or
+    replaced native library at startup (red-team RT#6). Bindings are never committed.
+  -->
+  <PropertyGroup>
+    <RedeskCoreDir>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)', '..', '..', '..', 'core'))</RedeskCoreDir>
+    <!-- One target dir per feature set: diagnostics and plain dlls must never overwrite each other
+         (an up-to-date skip would otherwise pair bindings with the wrong dll; caught by the hash guard). -->
+    <RedeskCargoTargetDir>$(RedeskCoreDir)target\ffi-diag$(RedeskDiagnostics)\</RedeskCargoTargetDir>
+    <RedeskRustTriple Condition="'$(Platform)' == 'ARM64'">aarch64-pc-windows-msvc</RedeskRustTriple>
+    <RedeskRustTriple Condition="'$(RedeskRustTriple)' == ''">x86_64-pc-windows-msvc</RedeskRustTriple>
+    <RedeskCargoProfile Condition="'$(Configuration)' == 'Release'">release</RedeskCargoProfile>
+    <RedeskCargoProfile Condition="'$(RedeskCargoProfile)' == ''">debug</RedeskCargoProfile>
+    <RedeskCargoProfileArg Condition="'$(RedeskCargoProfile)' == 'release'">--release</RedeskCargoProfileArg>
+    <RedeskCargoFeatureArg Condition="'$(RedeskDiagnostics)' == 'true'">--features diagnostics</RedeskCargoFeatureArg>
+    <RedeskNativeDll>$(RedeskCargoTargetDir)$(RedeskRustTriple)\$(RedeskCargoProfile)\redesk_ffi.dll</RedeskNativeDll>
+    <RedeskGeneratedDir>$(MSBuildProjectDirectory)\Generated\$(RedeskRustTriple)-$(RedeskCargoProfile)-diag$(RedeskDiagnostics)\</RedeskGeneratedDir>
+    <RedeskBindingsFile>$(RedeskGeneratedDir)redesk.cs</RedeskBindingsFile>
+    <RedeskBuildInfoFile>$(RedeskGeneratedDir)NativeBuildInfo.g.cs</RedeskBuildInfoFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <RedeskNativeInputs Include="$(RedeskCoreDir)crates\**\*.rs" Exclude="$(RedeskCoreDir)crates\*\fuzz\**" />
+    <RedeskNativeInputs Include="$(RedeskCoreDir)Cargo.toml;$(RedeskCoreDir)Cargo.lock;$(RedeskCoreDir)crates\*\Cargo.toml" />
+    <RedeskNativeInputs Include="$(RedeskCoreDir)crates\redesk-ffi\uniffi.toml;$(RedeskCoreDir).cargo\config.toml" />
+    <RedeskNativeInputs Include="$(MSBuildThisFileFullPath);$(RedeskCoreDir)..\rust-toolchain.toml" />
+  </ItemGroup>
+
+  <Target Name="RedeskBuildNativeAndBindings" BeforeTargets="BeforeBuild"
+          Inputs="@(RedeskNativeInputs)" Outputs="$(RedeskBindingsFile);$(RedeskBuildInfoFile);$(RedeskNativeDll)">
+    <Exec Command="cargo build -p redesk-ffi --locked --target $(RedeskRustTriple) $(RedeskCargoProfileArg) $(RedeskCargoFeatureArg) --target-dir &quot;$(RedeskCargoTargetDir.TrimEnd('\'))&quot;"
+          WorkingDirectory="$(RedeskCoreDir)" />
+    <MakeDir Directories="$(RedeskGeneratedDir)" />
+    <Exec Command="uniffi-bindgen-cs --library &quot;$(RedeskNativeDll)&quot; --out-dir &quot;$(RedeskGeneratedDir.TrimEnd('\'))&quot;"
+          IgnoreStandardErrorWarningFormat="true" WorkingDirectory="$(RedeskCoreDir)" EnvironmentVariables="CARGO_TARGET_DIR=$(RedeskCargoTargetDir.TrimEnd('\'))" />
+    <GetFileHash Files="$(RedeskNativeDll)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="RedeskNativeDllSha256" />
+    </GetFileHash>
+    <PropertyGroup>
+      <RedeskBuildInfoText>
+// &lt;auto-generated /&gt; by build/GenerateBindings.targets. Do not edit.
+namespace Redesk.Core.Interop%3B
+
+internal static class NativeBuildInfo
+{
+    /// &lt;summary&gt;SHA-256 (lowercase hex) of the redesk_ffi.dll these bindings were generated from.&lt;/summary&gt;
+    public const string NativeDllSha256 = "$(RedeskNativeDllSha256.ToLowerInvariant())"%3B
+    public const string RustTarget = "$(RedeskRustTriple)"%3B
+    public const string CargoProfile = "$(RedeskCargoProfile)"%3B
+    public const bool Diagnostics = $([System.String]::Equals('$(RedeskDiagnostics)', 'true').ToString().ToLowerInvariant())%3B
+}
+      </RedeskBuildInfoText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(RedeskBuildInfoFile)" Lines="$(RedeskBuildInfoText)" Overwrite="true" />
+  </Target>
+
+  <!-- Always runs (also when the native build above is up to date). -->
+  <Target Name="RedeskIncludeNativeAndBindings" AfterTargets="RedeskBuildNativeAndBindings" BeforeTargets="BeforeBuild">
+    <ItemGroup>
+      <Compile Include="$(RedeskBindingsFile);$(RedeskBuildInfoFile)" />
+      <!-- IfDifferent, not PreserveNewest: switching feature sets can make the right dll the older one. -->
+      <None Include="$(RedeskNativeDll)" Link="redesk_ffi.dll" CopyToOutputDirectory="IfDifferent" />
+    </ItemGroup>
+  </Target>
+</Project>

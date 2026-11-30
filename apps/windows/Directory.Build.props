@@ -1,0 +1,36 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Windows 11 only (10.0.22000+). -->
+    <RedeskTfm>net10.0-windows10.0.26100.0</RedeskTfm>
+    <TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <SupportedOSPlatformVersion>10.0.22000.0</SupportedOSPlatformVersion>
+    <Platforms>x64;ARM64</Platforms>
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <!-- Diagnostics API (redesk-ffi feature `diagnostics`): on in Debug, off in Release unless
+         overridden with -p:RedeskDiagnostics=true (perf runs, FFI tests). -->
+    <RedeskDiagnostics Condition="'$(RedeskDiagnostics)' == '' and '$(Configuration)' != 'Release'">true</RedeskDiagnostics>
+    <RedeskDiagnostics Condition="'$(RedeskDiagnostics)' == ''">false</RedeskDiagnostics>
+    <DefineConstants Condition="'$(RedeskDiagnostics)' == 'true'">$(DefineConstants);REDESK_DIAGNOSTICS</DefineConstants>
+    <!-- Separate outputs per diagnostics flag: a diagnostics app next to a plain bindings dll
+         fails to load its types (seen as a silent self-test exit). -->
+    <BaseOutputPath>bin\diag-$(RedeskDiagnostics)\</BaseOutputPath>
+    <Company>The redesk contributors</Company>
+    <Product>redesk</Product>
+    <Copyright>Copyright (c) 2026 The redesk contributors. MIT OR Apache-2.0.</Copyright>
+  </PropertyGroup>
+  <!-- Zero telemetry: HTTP APIs are banned in C# (RS0030 = error). The updater gets its own
+       exception by ADR in phase 12. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)BannedSymbols.txt" />
+  </ItemGroup>
+</Project>

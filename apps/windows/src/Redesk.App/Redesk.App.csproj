@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(RedeskTfm)</TargetFramework>
+    <RootNamespace>Redesk.App</RootNamespace>
+    <AssemblyName>Redesk</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <UseWinUI>true</UseWinUI>
+    <!-- Unpackaged, self-contained Windows App SDK (portable zip, no MSIX in v1). -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained>
+    <EnableMsixTooling>false</EnableMsixTooling>
+  </PropertyGroup>
+  <!-- Hidden diagnostics page only exists in diagnostics builds (ADR 0002). -->
+  <ItemGroup Condition="'$(RedeskDiagnostics)' != 'true'">
+    <Page Remove="Views\DiagnosticsPage.xaml" />
+    <Compile Remove="Views\DiagnosticsPage.xaml.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Redesk.Core.Bindings\Redesk.Core.Bindings.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" />
+  </ItemGroup>
+</Project>

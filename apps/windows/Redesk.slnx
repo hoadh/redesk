@@ -1,0 +1,14 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="ARM64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/Redesk.App/Redesk.App.csproj" />
+    <Project Path="src/Redesk.Core.Bindings/Redesk.Core.Bindings.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Redesk.App.Tests/Redesk.App.Tests.csproj" />
+    <Project Path="tests/Redesk.Ffi.Tests/Redesk.Ffi.Tests.csproj" />
+  </Folder>
+</Solution>

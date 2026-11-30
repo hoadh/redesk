@@ -1,0 +1,8 @@
+T:System.Net.Http.HttpClient;Zero telemetry: no HTTP from the app (ADR 0005). Updater exception via its own ADR.
+T:System.Net.Http.HttpClientHandler;Zero telemetry: no HTTP from the app (ADR 0005).
+T:System.Net.Http.SocketsHttpHandler;Zero telemetry: no HTTP from the app (ADR 0005).
+T:System.Net.Http.HttpMessageInvoker;Zero telemetry: no HTTP from the app (ADR 0005).
+T:System.Net.WebClient;Zero telemetry: no HTTP from the app (ADR 0005).
+T:System.Net.WebRequest;Zero telemetry: no HTTP from the app (ADR 0005).
+T:System.Net.HttpWebRequest;Zero telemetry: no HTTP from the app (ADR 0005).
+T:Windows.Web.Http.HttpClient;Zero telemetry: no HTTP from the app (ADR 0005).
