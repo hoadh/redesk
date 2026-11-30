@@ -1,0 +1,51 @@
+# ADR 0002: FFI = uniffi 0.32 + uniffi-bindgen-cs v0.12.0+v0.32.0
+
+**Status:** Accepted (2026-11-28). G1 criteria 1-5 passed on dev-01 (evidence below). License: uniffi is MPL-2.0, allowed crate-scoped by [ADR 0008](./0008-mpl-exception-uniffi.md).
+
+## Context
+
+One API definition must serve C# now and Swift later. Upstream uniffi ships a Swift generator. C# comes from a third-party generator (NordSecurity `uniffi-bindgen-cs`).
+
+## Decision
+
+- Workspace pin: `uniffi = "=0.32.2"` (exact patch; in `core/Cargo.toml`).
+- C# generator: `uniffi-bindgen-cs` **v0.12.0+v0.32.0**. The tag suffix must match the uniffi version.
+- Swift generator: from uniffi itself.
+- Generated C# bindings are built from the shipped dll and never committed (`.gitignore`: `apps/windows/src/Redesk.Core.Bindings/Generated/`).
+
+### Version correction
+
+An earlier pin (`uniffi-bindgen-cs` v0.9.2+v0.28.3) was wrong. A `tail`-based tag lookup missed newer tags. With `sort -V`, the latest tag is `v0.12.0+v0.32.0` (verified 2026-11-27). v0.11.0 fixed async foreign-future races, suspended callback futures, and managed exceptions escaping callback interfaces.
+
+## Rules
+
+1. **Panic containment.** `panic = "unwind"` in workspace profiles. Every `extern "system"` fn, COM method, and thread entry runs inside `panic_guard` (`platform-windows`). uniffi exports convert panics to foreign exceptions; no abort.
+2. **Callbacks.** Callbacks fire on Tokio threads. C# writes the event to a `Channel<T>` and schedules one drain with `DispatcherQueue.TryEnqueue`. The drain is **DispatcherQueue-driven, not `CompositionTarget.Rendering`**. Red-team finding 8: an event drain that blocks when the window is minimized or locked stalls session I/O.
+3. **Listener exceptions** are caught per callback in C# and never propagate into Rust.
+4. **dll hash check** at startup; mismatch -> "reinstall" dialog, no FFI calls.
+
+5. **Event delivery.** Rust producers never call the foreign listener directly. They enqueue to an `EventSink` (unbounded channel). One delivery thread calls the listener. Every delivery is panic-contained.
+6. **Async.** Exported `async fn`s run their work on the shared Tokio runtime (`runtime().spawn(..).await`). Generated C# exposes `Task<T>` with **no CancellationToken**: callers abandon with `WaitAsync(ct)`. The Rust future still completes and is freed.
+7. **Build integrity.** `apps/windows/build/GenerateBindings.targets` builds `redesk_ffi.dll` per RID/profile/feature set (separate cargo target dir per feature set), generates C# from that exact dll, and embeds its SHA-256 (`NativeBuildInfo`). `NativeLibraryGuard.Verify()` runs before the first FFI call. uniffi also checks its contract version and API checksums on first call.
+
+## G1 evidence (2026-11-28, dev-01, see [perf hardware](../../reference/perf-reference-hardware.md))
+
+| # | Criterion | Result | Where |
+|---|---|---|---|
+| 1 | Callback from a Rust thread reaches C#; UI updated via DispatcherQueue drain | pass | `Redesk.Ffi.Tests`, `DiagnosticsPage` storm |
+| 2 | Async fn -> `Task`; abandoned call does not crash | pass | `Async_call_completes_as_task`, `Abandoned_async_call_does_not_crash` |
+| 3 | C# listener throws -> no crash, counted, next callback delivered | pass (every 100th event threw; all others gap-free) | `Throwing_listener_is_contained_and_next_events_arrive` |
+| 4 | Rust panic in exported fn -> `PanicException`, app continues | pass | `Rust_panic_becomes_exception_and_app_continues` |
+| 5 | Storm 10k/s for 60 s, window minimized whole run | pass (re-run 2026-11-30 after review fixes): 600,000 emitted = delivered = handled on UI, 0 seq gaps, minimized at start and end, managed growth ~0, private bytes +2.7 MB after warm-up, max single emit 0.29 ms (lock-free producer; 1.84 ms before the fix) | `Redesk.exe --g1-storm=60 --out=...` (Release + diagnostics) |
+
+Review fixes (2026-11-30, [report](../../../plans/reports/code-reviewer-261130-1944-phase-01-02-review.md)): `EventPump` lost wakeup (full fence on flag reset; multi-producer stress test), throwing scheduler and post-after-complete handled; `EventSink` drop never blocks (explicit `close_and_join`); `StormHandle` drop cancels and the task owns the sink (no mutex); dropped async futures abort their spawned task (`spawn_abort_on_drop`); bindgen installed by commit SHA.
+
+Generated-code facts (bindgen-cs 0.12.0): callback glue catches every C# exception and returns `UNEXPECTED_ERROR`; Rust maps it to `ListenerError::Unexpected` through `From<UnexpectedUniFFICallbackError>`. Record fields are PascalCase properties.
+
+## Fallback (if G1 fails)
+
+- Hand C ABI (`extern "C"`) + csbindgen for C#. Swift still via uniffi (+1.5-2 wk).
+
+## Related
+
+[ADR 0003](./0003-rendering-rust-d3d11-presenter.md), [architecture](../architecture.md), [code standards](../../reference/code-standards.md)

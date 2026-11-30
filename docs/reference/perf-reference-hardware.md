@@ -1,0 +1,36 @@
+# Performance reference hardware
+
+**Type:** Reference. Gating numbers are measured on the team's own laptops, listed below. Complete this page before Phase 02 starts.
+
+## Recorded machines
+
+| Id | Role | CPU | Arch | GPU + driver | RAM | Display | OS build | Power plan | Form factor |
+|---|---|---|---|---|---|---|---|---|---|
+| dev-01 | gating (x64) | AMD Ryzen 9 8945HS (8C/16T) | x64 | AMD Radeon 780M iGPU, driver 32.0.32015.7029 | 45.8 GB | 1920x1080 @ 59/60 Hz | Windows 11 Pro 26H2, build 26300 | Balanced | unconfirmed |
+| _(team to fill)_ | | | | | | | | | |
+| _(team to fill)_ | | | | | | | | | |
+
+Rules:
+
+- Gating runs on **every x64 team laptop** listed above. Add a row before a machine is used for gating.
+- **Arm64:** gating applies only if a team laptop is arm64. Otherwise arm64 is build + smoke only (`windows-11-arm` CI runner).
+- Record any change to power plan, driver, or display mode in the table and re-run the affected gate.
+
+## Gating numbers
+
+| # | Metric | Definition | Threshold | Gate and phase |
+|---|---|---|---|---|
+| 1 | 1080p60 present on time | At 1920x1080 and 60 Hz, share of frames displayed on time over 5 min. Measured with DXGI frame statistics / PresentMon displayed time. | >= 99 % | G1 (Phase 02); re-checked after hardening (Phase 05) |
+| 2 | Idle CPU | Total system CPU of one idle, connected RDP session (static desktop, no input), 5-min average (ETW / perf counters). | <= 1 % | Phase 06 (RDP); shared with VNC idle (Phase 07) |
+| 3 | H.264 1080p60 CPU | Total system CPU for 1080p60 H.264 on the hardware decode path. | <= 15 % (HW path) | Phase 09 (G2b, HW H.264). SW-decode baseline: TBD at G2a (Phase 03) |
+| 4 | Terminal throughput | `cat` of a 100 MB file: sustained bytes per second from channel receive to terminal processing. | >= 30 MB/s | Phase 08 (SSH terminal) |
+
+Observational metrics (recorded, not gating): frame latency, input latency, working set, VNC decode fps, cold start. See the phase files.
+
+## Re-baseline
+
+If a threshold fails on the team's hardware, change it only with the user's decision. Record the old value, the new value, and the reason in [roadmap](../project/roadmap.md).
+
+## Related
+
+[Roadmap](../project/roadmap.md), [ADR 0003](../explanation/decisions/0003-rendering-rust-d3d11-presenter.md)
