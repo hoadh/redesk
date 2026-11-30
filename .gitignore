@@ -1,0 +1,30 @@
+# Rust
+/core/target/
+**/fuzz/target/
+**/fuzz/corpus/
+**/fuzz/artifacts/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+*.binlog
+TestResults/
+# Generated uniffi C# bindings (built from the exact shipped dll, never committed)
+/apps/windows/src/Redesk.Core.Bindings/Generated/
+
+# Local tooling / secrets
+.env
+.env.*
+*.pfx
+*.p12
+*.key
+!tests/servers/**/test-*.key
+.claude/settings.local.json
+.claude/agent-memory/
+
+# OS
+Thumbs.db
+.DS_Store
+/tools/ci/awslc-proof/target/

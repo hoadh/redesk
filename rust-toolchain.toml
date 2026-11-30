@@ -1,0 +1,6 @@
+# Exact stable pin. IronRDP egfx-native needs MSRV >= 1.94.
+[toolchain]
+channel = "1.99.0"
+components = ["rustfmt", "clippy"]
+targets = ["x86_64-pc-windows-msvc", "aarch64-pc-windows-msvc", "aarch64-apple-darwin"]
+profile = "minimal"

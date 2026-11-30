@@ -1,0 +1,11 @@
+services:
+  ssh-bastion:
+    build: .
+    ports: ["127.0.0.1:12222:22"]
+    networks: [edge, inner]
+  ssh-inner:
+    build: .
+    networks: [inner]   # reachable only through the bastion (ProxyJump / tunnel tests)
+networks:
+  edge: {}
+  inner: { internal: true }

@@ -1,0 +1,7 @@
+# Test servers for integration tests (Linux CI only). GPL servers are TEST FIXTURES ONLY:
+# never linked, vendored or shipped (ADR 0005). Credentials below are test-only.
+name: redesk-test-servers
+include:
+  - rdp/compose.yml
+  - vnc/compose.yml
+  - ssh/compose.yml

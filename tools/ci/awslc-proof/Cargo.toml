@@ -1,0 +1,11 @@
+[package]
+name = "awslc-proof"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Standalone (not in the core workspace): proves aws-lc-rs builds on x64 + arm64 MSVC (ADR 0005).
+[workspace]
+
+[dependencies]
+aws-lc-rs = "1.19"

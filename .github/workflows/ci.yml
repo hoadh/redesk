@@ -1,0 +1,142 @@
+name: ci
+on:
+  pull_request:
+    # `labeled`: adding win11-lab to an open PR starts the lab job without a new push.
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  # Cancel superseded PR runs only; every main push keeps its own result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+  TESTINGPLATFORM_TELEMETRY_OPTOUT: 1 # test-only MTP dependency; zero telemetry everywhere
+
+jobs:
+  rust-win:
+    # Hosted windows-latest is a Server SKU: build + unit tests only (client e2e runs on Win11).
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.runner }}
+    defaults: { run: { working-directory: core } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3 (CI only, never in release)
+        with: { workspaces: core }
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - run: cargo test --workspace --all-features
+
+  rust-portable:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: core } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with: { workspaces: core }
+      - run: cargo build --workspace --exclude platform-windows
+      - run: cargo test --workspace --exclude platform-windows
+
+  integration-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with: { workspaces: core }
+      - name: Start test servers (must be healthy < 3 min)
+        run: timeout 180 docker compose -f tests/servers/compose.yml up -d --build --wait
+      - name: Integration tests
+        working-directory: core
+        env: { REDESK_TEST_SERVERS: "1" }
+        run: cargo test --workspace --exclude platform-windows -- --include-ignored
+      - if: failure()
+        run: docker compose -f tests/servers/compose.yml logs --no-color | tail -n 300
+
+  integration-win11:
+    # Self-hosted Win11 lab runner. Never runs fork PRs; same-repo PRs need the `win11-lab`
+    # label AND approval through the protected `win11-lab` environment (required reviewers).
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       contains(github.event.pull_request.labels.*.name, 'win11-lab'))
+    runs-on: [self-hosted, win11-lab]
+    environment: win11-lab
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Runner setup
+        shell: pwsh
+        run: Get-ChildItem tools/ci/setup.d/*.ps1 | Sort-Object Name | ForEach-Object { & $_.FullName }
+      - name: Win11 e2e
+        working-directory: core
+        env: { REDESK_TEST_WIN: "1" }
+        run: cargo test --workspace --all-features -- --include-ignored
+
+  supply-chain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          manifest-path: core/Cargo.toml
+          command: check licenses bans advisories sources
+          arguments: --all-features
+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+        with: { tool: "cargo-audit,cargo-vet" }
+      - working-directory: core
+        run: cargo audit --deny warnings
+      - working-directory: core
+        run: cargo vet --locked
+
+  awslc-proof:
+    # aws-lc-rs is forced by ironrdp-mstsgu (ADR 0005). Prove x64 + arm64 MSVC builds.
+    # arm64 needs clang on PATH (LLVM is preinstalled on hosted Windows images).
+    runs-on: windows-latest
+    defaults: { run: { working-directory: tools/ci/awslc-proof } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rustup target add x86_64-pc-windows-msvc aarch64-pc-windows-msvc
+      - name: x64
+        shell: pwsh
+        run: Measure-Command { cargo build --release --target x86_64-pc-windows-msvc | Out-Default } | Select-Object TotalSeconds
+      - name: arm64
+        shell: pwsh
+        run: Measure-Command { cargo build --release --target aarch64-pc-windows-msvc | Out-Default } | Select-Object TotalSeconds
+      - run: ./target/x86_64-pc-windows-msvc/release/awslc-proof.exe
+
+  dotnet:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: apps/windows } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with: { global-json-file: apps/windows/global.json }
+      # The bindings project builds redesk_ffi.dll and generates C# from that exact dll.
+      - run: rustup target add x86_64-pc-windows-msvc aarch64-pc-windows-msvc
+      - shell: pwsh
+        run: ../../tools/install-uniffi-bindgen-cs.ps1
+      - run: dotnet build Redesk.slnx -c Release -p:Platform=x64
+      - run: dotnet build Redesk.slnx -c Release -p:Platform=ARM64
+      # Diagnostics on for tests: Ffi.Tests cover G1 criteria 1-5 and the WARP presenter.
+      - run: dotnet test --solution Redesk.slnx -c Release -p:Platform=x64 -p:RedeskDiagnostics=true
+      # Whitespace only: style + analyzers are enforced at build (EnforceCodeStyleInBuild, warnings = errors).
+      - run: dotnet format whitespace Redesk.slnx --verify-no-changes
+      - name: Vulnerable packages
+        shell: pwsh
+        run: |
+          $out = dotnet list Redesk.slnx package --vulnerable --include-transitive | Out-String
+          $out
+          if ($LASTEXITCODE -ne 0) { throw "dotnet list failed ($LASTEXITCODE)" }
+          if ($out -match 'has the following vulnerable packages') { exit 1 }
+      - name: NuGet license check
+        shell: pwsh
+        run: |
+          dotnet tool install --global nuget-license --version 4.0.19
+          nuget-license -i Redesk.slnx -t -a ../../tools/ci/nuget-allowed-licenses.json --ignored-packages ../../tools/ci/nuget-ignored-packages.json

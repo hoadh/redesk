@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["crates/*/fuzz"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/redesk/redesk"
+publish = false
+
+[workspace.dependencies]
+# Internal
+redesk-core = { path = "crates/redesk-core" }
+redesk-secrets = { path = "crates/redesk-secrets" }
+redesk-rdp = { path = "crates/redesk-rdp" }
+redesk-vnc = { path = "crates/redesk-vnc" }
+redesk-ssh = { path = "crates/redesk-ssh" }
+redesk-term = { path = "crates/redesk-term" }
+platform-windows = { path = "crates/platform-windows" }
+
+# FFI: exact patch pin, must match uniffi-bindgen-cs v0.12.0+v0.32.0 (ADR 0002)
+uniffi = "=0.32.2"
+
+# Shared
+tokio = { version = "1.54", default-features = false }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", default-features = false }
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+toml = "1.2"
+uuid = { version = "1.29", features = ["v4", "serde"] }
+secrecy = "0.10"
+zeroize = { version = "1.9", features = ["derive"] }
+# Aligned with IronRDP egfx-native
+windows = "0.62"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+dbg_macro = "deny"
+print_stdout = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+panic = "unwind" # uniffi converts panics into foreign exceptions; never abort
+debug = "line-tables-only"
+
+[profile.dev]
+panic = "unwind"

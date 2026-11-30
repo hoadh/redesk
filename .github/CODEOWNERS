@@ -1,0 +1,12 @@
+# Areas (E1 Windows/UI, E2 RDP, E3 VNC/SSH/infra). Replace @redesk/* with real teams after the org exists.
+*                                   @redesk/maintainers
+/core/crates/redesk-rdp/            @redesk/rdp
+/core/crates/redesk-vnc/            @redesk/vnc-ssh
+/core/crates/redesk-ssh/            @redesk/vnc-ssh
+/core/crates/redesk-term/           @redesk/vnc-ssh
+/core/crates/platform-windows/      @redesk/windows
+/apps/windows/                      @redesk/windows
+# Two reviewers required (branch protection: required approvals = 2)
+/core/deny.toml                     @redesk/maintainers @redesk/security
+/core/supply-chain/                 @redesk/maintainers @redesk/security
+/.github/workflows/                 @redesk/maintainers @redesk/security

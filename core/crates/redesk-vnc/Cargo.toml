@@ -1,0 +1,14 @@
+[package]
+name = "redesk-vnc"
+description = "Clean-room RFB 3.8 (RFC 6143) client."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+redesk-core.workspace = true
+
+[lints]
+workspace = true

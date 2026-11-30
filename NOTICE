@@ -1,0 +1,15 @@
+redesk
+Copyright (c) 2026 The redesk contributors
+
+Licensed under either of the Apache License, Version 2.0 (LICENSE-APACHE)
+or the MIT license (LICENSE-MIT), at your option.
+
+redesk is a clean-room implementation. It contains no code derived from
+Remmina, FreeRDP, TigerVNC, xrdp, x11vnc or any other GPL/LGPL project.
+Third-party Rust and NuGet dependencies keep their own licenses; the license
+policy is enforced in CI (see docs/explanation/decisions/0005-license-policy-clean-room.md).
+
+The native core uses uniffi (https://github.com/mozilla/uniffi-rs) and the C#
+bindings are generated with uniffi-bindgen-cs
+(https://github.com/NordSecurity/uniffi-bindgen-cs). Both are licensed under the
+Mozilla Public License 2.0 and are used unmodified (ADR 0008).
