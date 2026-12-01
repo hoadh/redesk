@@ -3,12 +3,27 @@
     <Platform Name="x64" />
     <Platform Name="ARM64" />
   </Configurations>
+  <!-- Every project follows the solution platform one to one. Without these mappings the CLI
+       (`dotnet build Redesk.slnx -p:Platform=ARM64`) builds the projects as AnyCPU, which
+       Directory.Build.props turns into x64: a silent false green with no ARM64 output. -->
   <Folder Name="/src/">
-    <Project Path="src/Redesk.App/Redesk.App.csproj" />
-    <Project Path="src/Redesk.Core.Bindings/Redesk.Core.Bindings.csproj" />
+    <Project Path="src/Redesk.App/Redesk.App.csproj">
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+    </Project>
+    <Project Path="src/Redesk.Core.Bindings/Redesk.Core.Bindings.csproj">
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+    </Project>
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/Redesk.App.Tests/Redesk.App.Tests.csproj" />
-    <Project Path="tests/Redesk.Ffi.Tests/Redesk.Ffi.Tests.csproj" />
+    <Project Path="tests/Redesk.App.Tests/Redesk.App.Tests.csproj">
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+    </Project>
+    <Project Path="tests/Redesk.Ffi.Tests/Redesk.Ffi.Tests.csproj">
+      <Platform Solution="*|x64" Project="x64" />
+      <Platform Solution="*|ARM64" Project="ARM64" />
+    </Project>
   </Folder>
 </Solution>

@@ -23,7 +23,7 @@ The core stays portable so a later macOS client can reuse it.
 See [docs/how-to/build-from-source.md](docs/how-to/build-from-source.md).
 
 ```powershell
-cd core; cargo build --workspace; cargo test --workspace
+cd core; cargo build --workspace; cargo test --workspace --all-features
 dotnet build apps/windows/Redesk.slnx -c Debug -p:Platform=x64
 ```
 

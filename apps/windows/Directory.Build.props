@@ -23,6 +23,9 @@
     <!-- Separate outputs per diagnostics flag: a diagnostics app next to a plain bindings dll
          fails to load its types (seen as a silent self-test exit). -->
     <BaseOutputPath>bin\diag-$(RedeskDiagnostics)\</BaseOutputPath>
+    <!-- The SDK only excludes the CURRENT BaseOutputPath from item globs; exclude every flavour's
+         output, or one flavour's bin tree is globbed into the other's build (MAX_PATH failure). -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin\**</DefaultItemExcludes>
     <Company>The redesk contributors</Company>
     <Product>redesk</Product>
     <Copyright>Copyright (c) 2026 The redesk contributors. MIT OR Apache-2.0.</Copyright>

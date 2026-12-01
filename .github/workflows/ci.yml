@@ -43,7 +43,8 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with: { workspaces: core }
       - run: cargo build --workspace --exclude platform-windows
-      - run: cargo test --workspace --exclude platform-windows
+      # --all-features: also runs the feature-gated session / FFI suites (loopback connector).
+      - run: cargo test --workspace --exclude platform-windows --all-features
 
   integration-linux:
     runs-on: ubuntu-latest
@@ -124,6 +125,13 @@ jobs:
         run: ../../tools/install-uniffi-bindgen-cs.ps1
       - run: dotnet build Redesk.slnx -c Release -p:Platform=x64
       - run: dotnet build Redesk.slnx -c Release -p:Platform=ARM64
+      # Guard against a silent x64 fallback: the ARM64 solution build must produce win-arm64 output.
+      - shell: pwsh
+        run: |
+          foreach ($f in 'src/Redesk.App/bin/diag-false/ARM64/Release/net10.0-windows10.0.26100.0/win-arm64/Redesk.exe',
+                         'src/Redesk.App/bin/diag-false/ARM64/Release/net10.0-windows10.0.26100.0/win-arm64/redesk_ffi.dll') {
+            if (-not (Test-Path $f)) { throw "missing ARM64 output: $f" }
+          }
       # Diagnostics on for tests: Ffi.Tests cover G1 criteria 1-5 and the WARP presenter.
       - run: dotnet test --solution Redesk.slnx -c Release -p:Platform=x64 -p:RedeskDiagnostics=true
       # Whitespace only: style + analyzers are enforced at build (EnforceCodeStyleInBuild, warnings = errors).
