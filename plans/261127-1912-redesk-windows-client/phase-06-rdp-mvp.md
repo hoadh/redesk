@@ -92,6 +92,7 @@ Delete: `C:\Users\dev\workspace\redesk\spikes\ironrdp-capability\` (after merge)
 - [ ] crate pins + transport adapter
 - [ ] config mapping
 - [ ] trust hook + pins + prompt
+- [ ] credentials lazy: requested by connector after trust check (none before trust)
 - [ ] NLA creds flow + save-on-success
 - [ ] active session loop
 - [ ] graphics + pointer
@@ -103,6 +104,7 @@ Delete: `C:\Users\dev\workspace\redesk\spikes\ironrdp-capability\` (after merge)
 - [ ] limits.rs + fuzz targets + decode thread <!-- RT#14 -->
 - [ ] integration tests (xrdp, self-hosted NLA, lab)
 - [ ] idle CPU gate + observational metrics
+- [ ] apply G2a deny.toml + audit.toml (RUSTSEC-2023-0071) + ADR 0005 diff; validate vs real tree
 - [ ] docs rdp-session.md; spike dir deleted
 
 ## Success Criteria
@@ -132,3 +134,15 @@ Delete: `C:\Users\dev\workspace\redesk\spikes\ironrdp-capability\` (after merge)
 
 ## Next Steps
 - With 07/08 + thin P10 slice -> **v0.1 preview** (portable zip). Unblocks 09 (advanced, G2b per feature). <!-- RT#2 -->
+
+## Carry-over notes (2026-12-01, from P03 G2a)
+- **Credentials lazy**: P04 resolves credentials before connect. Connector must request them after trust check. No prompt before trust.
+- **X.224 `mstshash` cookie** sends username in clear before trust. Default empty for untrusted/tunneled hosts; keep only for brokers that need it. Product call pending (plan Q8).
+- **H.264 decode** blocks caller (`H264Decoder::decode` recv_timeout). Run session pump on dedicated thread, not a Tokio worker.
+- **`ironrdp-rdpfile`** takes `&str`. Caller decodes UTF-16LE + strips BOM (shim `decode_rdp_bytes` in spike). Needed in P10 importer.
+- **`ironrdp-mstsgu`** forces sspi `network_client` (reqwest/hyper) on whole graph. Gateway behind cargo feature unless plan Q9 says hard v1 requirement.
+- **Single crypto provider**: aws-lc-rs everywhere. Do not enable `ironrdp-tls/rustls-ring` next to mstsgu.
+- **Downgrade error** is `Reason(String)`. Match `Negotiation(_)` plus string; upstream typed-variant candidate.
+- **cliprdr init**: nothing starts until `initiate_copy` on format list. `WinClipboard` must live on STA/GUI thread (P09 note).
+- **Pinned**: connector =0.12.0, session =0.13.0, async/tokio =0.12.0, tls =0.3.0, cliprdr 0.9.0, displaycontrol 0.10.0, dvc 0.10.0, egfx 0.5.0, egfx-native 0.2.0, graphics 0.11.0, input 0.9.0, pdu 0.11.0, core 0.3.1, svc 0.10.0, rdpfile 0.1.1, mstsgu 0.1.0.
+- Source: `plans/261127-1912-redesk-windows-client/reports/g2a-ironrdp-capability-results.md`.

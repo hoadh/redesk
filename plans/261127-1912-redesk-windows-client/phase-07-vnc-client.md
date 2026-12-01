@@ -122,3 +122,7 @@ Modify (conditional): `C:\Users\dev\workspace\redesk\NOTICE` (only if vnc-rs cod
 
 ## Next Steps
 - Tunnel e2e (VNC over SSH) runs in phase 08 once both land. Part of v0.1 preview. Triggers P04 trait stabilization. <!-- RT#2 RT#3 -->
+
+## Carry-over notes (2026-12-01, from P04)
+- **Credentials lazy**: resolve secrets only when negotiated security type needs them. VNC `None` security must never prompt. Same rule as P06.
+- Trait stabilization (P04) waits for this phase to land.

@@ -20,8 +20,8 @@ Rust cargo workspace `core/` (IronRDP, own RFB crate, russh, alacritty_terminal)
 |-------|------|--------|
 | 01 | [Repo, Toolchain, CI, License Gate, Docs, Lab](./phase-01-repo-toolchain-ci-license-docs.md) | In Progress (local proof done; CI runs, lab, perf-HW pending) |
 | 02 | [FFI + Render Spike (Gate G1)](./phase-02-ffi-render-spike-gate-g1.md) | In Progress (G1 crit 1-5 pass dev-01; 5-min laptop runs pending) |
-| 03 | [IronRDP MVP Capability Spike (Gate G2a)](./phase-03-ironrdp-capability-spike-gate-g2.md) | Pending |
-| 04 | [Core Domain + FFI API](./phase-04-core-domain-ffi-contract.md) | Pending |
+| 03 | [IronRDP MVP Capability Spike (Gate G2a)](./phase-03-ironrdp-capability-spike-gate-g2.md) | In Progress (PENDING-LAB; leaning GO-with-fixes; 7/13 rows BLOCKED-LAB) |
+| 04 | [Core Domain + FFI API](./phase-04-core-domain-ffi-contract.md) | In Progress (all done except trait stabilization after P07) |
 | 05 | [Windows Platform Foundations + Session Host](./phase-05-windows-platform-session-host.md) | Pending |
 | 06 | [RDP MVP](./phase-06-rdp-mvp.md) | Pending |
 | 07 | [VNC Client](./phase-07-vnc-client.md) | Pending |
@@ -32,6 +32,8 @@ Rust cargo workspace `core/` (IronRDP, own RFB crate, russh, alacritty_terminal)
 | 12 | [Packaging, Signing, Update, Release](./phase-12-packaging-signing-release.md) | Pending |
 
 _Progress 2026-11-30: P01 + P02 In Progress. P01 local proof done; CI never run (no remote), lab + runner NOT DONE, perf-HW partial. P02 G1 crit 1-5 PASS on dev-01; crit 6 5-min runs on each x64 laptop pending, gate G1 not closed. Review: [reports/code-reviewer-261130-1944-phase-01-02-review.md](./reports/code-reviewer-261130-1944-phase-01-02-review.md)._
+
+_Progress 2026-12-01: CI green on main (repo public; Q4/Q5 resolved). P03 In Progress: G2a PENDING-LAB, xrdp evidence only (PASS 1, 9, 10; PARTIAL 3, 12; BLOCKED-LAB 2, 4-8, 11, 13). Row-12 deny/audit/ADR 0005 fixes deferred to P06. P04 In Progress: core + FFI + C# tests done, Rust 214 x8 green, 2 review rounds 0 critical; threat-model + schema-registry docs not on disk, trait stabilization after P07. Reports: [G2a](./reports/g2a-ironrdp-capability-results.md), [P04 domain review](../reports/code-reviewer-261201-1030-p04-domain-secrets-trust-review.md), [P04 session/FFI review](../reports/code-reviewer-261201-1030-p04-session-events-ffi-review.md), [tester P03+P04](../reports/tester-261201-1030-p03-p04-test-report.md)._
 
 ## Milestones <!-- RT#2 -->
 - **v0.1 preview**: 06 + 07 + 08 MVP + thin 10 slice + P12 part A. Portable zip, **unsigned** (SmartScreen warning documented in release notes), minisign-signed SHA256SUMS, no updater. W11 raw / **W14 buffered**. <!-- Updated: Validation Session 1 - unsigned previews -->
@@ -120,6 +122,11 @@ Propagated to: plan.md, P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11 (a
 1. Signing route + legal entity (+ GitHub org): decide at **G-SIGN, by v0.1** (W11 raw / W14 buffered). <!-- Updated: Validation Session 1 -->
 2. minisign release-key custody (holder, backups). Needed by **W9** (preview SHA256SUMS signed). <!-- RT#6 -->
 3. Self-hosted Win11 runner: host location + PR policy (maintainer-approved only). <!-- RT#3 -->
-4. GitHub remote not created: ci.yml, fuzz.yml, aws-lc-rs arm64, docker and WARP CI runs unverified. Who creates remote, and when? (2026-11-30)
-5. First commit: awaiting user approval. (2026-11-30)
+4. ~~GitHub remote not created~~ RESOLVED 2026-12-01: repo https://github.com/hoadh/redesk (public); CI green on main.
+5. ~~First commit: awaiting user approval~~ RESOLVED 2026-12-01: committed, CI green on main.
 6. P02 self-test silent exit: seen twice, not reproduced after bin split; root cause unknown. Track in P05. (2026-11-30)
+7. G2a decision: on xrdp evidence alone, or only after the Win11/WS2025 lab run? Rule says all 12 M rows PASS, so lab run is needed for GO. Owner: E2 + user. (2026-12-01)
+8. Default for X.224 `mstshash` cookie (username sent in clear before trust): recommend empty for untrusted/tunneled hosts. Owner: user (product). (2026-12-01)
+9. Is RD Gateway (`ironrdp-mstsgu`) a hard v1 requirement? If not, feature-gate it (drops ~43 HTTP crates from must-have tree). Owner: user. (2026-12-01)
+10. Who runs the row-11 H.264 laptop baseline and the 10-min minimized storm (P04)? Owner unassigned. (2026-12-01)
+11. Win11 lab CI job on every push to main blocks runs until a self-hosted runner exists. Gate it behind a repo variable? Owner: E3. (2026-12-01)

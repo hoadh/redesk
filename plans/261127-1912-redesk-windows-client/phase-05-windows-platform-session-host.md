@@ -106,6 +106,7 @@ Modify: `C:\Users\dev\workspace\redesk\apps\windows\src\Redesk.App\Services\Core
 - [ ] services/platform_wiring
 - [ ] C# SessionView, PromptDialog, DevQuickConnect, InstallCorrupted
 - [ ] key coverage matrix pass
+- [ ] D3D presenter-backed FrameSink (protocol frames -> presenter, never FFI)
 - [ ] metrics recorded
 
 ## Success Criteria
@@ -134,3 +135,10 @@ Modify: `C:\Users\dev\workspace\redesk\apps\windows\src\Redesk.App\Services\Core
 
 ## Next Steps
 - With P04 -> P06 (E2), P07 (E3), P08 (E1 W7).
+
+## Carry-over notes (2026-12-01, from P04)
+- `ReplaceFileW` not wired: `redesk-core/src/atomic_file.rs` uses `StdFileReplacer` (fs::rename). Platform crate plugs `ReplaceFileW` via the `FileReplacer` hook, with 5x backoff on sharing violations.
+- Release log level is a runtime clamp (`logging/mod.rs`). Compile-time `tracing/release_max_level_info` not enabled; app crate may enable it.
+- Already listed: SystemEvents platform impl (monitors, KLID, SystemEvents), CrashDumper (minidump opt-in).
+- Added todo: D3D presenter-backed `FrameSink`.
+- P02 self-test silent exit (plan Q6) still open: track here.

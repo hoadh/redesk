@@ -9,7 +9,7 @@
 
 ## Overview
 - Priority: P1
-- Status: Pending
+- Status: In Progress (core + FFI + C# tests + docs done; only trait stabilization after P07 pending)
 - Effort: ~4 eng-wk: E3 W2-W4 (after 2-day russh spike), E2 W3. Starts after P01; does not wait for G1 (FFI layer last, after G1). <!-- RT#3 -->
 - Portable domain: profiles, secrets, trust stores, prompt broker, session manager + traits, event bus, system events, logging/redaction, app settings, FFI API. No freeze tags, no pre-created stubs: traits are **provisional until P07 (VNC) lands**, then stabilized. Changes = small PRs reviewed via CODEOWNERS. <!-- RT#3 -->
 
@@ -116,19 +116,19 @@ Create C# tests: `C:\Users\dev\workspace\redesk\apps\windows\tests\Redesk.Ffi.Te
 14. After P07 merges: stabilize traits (review + doc), note in ADR 0002. <!-- RT#3 -->
 
 ## Todo List
-- [ ] error model (+ server_text)
-- [ ] profile model, additive schema, batch migration, store (ReplaceFileW)
-- [ ] descriptors
-- [ ] secrets crate (host-bound)
-- [ ] trust: pins, first-connect, security memory
-- [ ] prompt broker + server text
-- [ ] session manager, reconnect (jitter), SystemEvents
-- [ ] event bus (latest-state + critical lane)
-- [ ] logging (info max), redaction, panic hook
-- [ ] FFI API (uniffi 0.32.x) + docs
-- [ ] threat model + schema registry docs
-- [ ] tests green (Rust + C#)
-- [ ] trait stabilization after P07
+- [x] error model (+ server_text)
+- [x] profile model, additive schema, batch migration, store (ReplaceFileW) (migration journal done; ReplaceFileW wiring in P05, std rename now)
+- [x] descriptors
+- [x] secrets crate (host-bound)
+- [x] trust: pins, first-connect, security memory
+- [x] prompt broker + server text
+- [x] session manager, reconnect (jitter), SystemEvents
+- [x] event bus (latest-state + critical lane)
+- [x] logging (info max), redaction, panic hook (info clamp is runtime; compile feature in app, see P05)
+- [x] FFI API (uniffi 0.32.x) + docs (ffi-api.md; architecture.md, codebase-summary.md, ADR 0002 note, ADR 0004 Accepted — 2026-12-01)
+- [x] threat model + schema registry docs (docs/explanation/threat-model.md, docs/reference/profile-schema-registry.md — 2026-12-01)
+- [x] tests green (Rust + C#) (Rust 214 x8; C# 39/39 x3 + 20/20; 60 s stall and 10-min storm not run)
+- [ ] trait stabilization after P07 (pending by design)
 
 ## Success Criteria
 - Unit: profile round-trip property test (1k cases) incl. unknown fields preserved by an "older" reader/writer; batch migration survives kill at every step (no data loss); trust decision table full branch coverage incl. downgrade + first-connect; reconnect schedule within jitter bounds.
@@ -155,3 +155,32 @@ Create C# tests: `C:\Users\dev\workspace\redesk\apps\windows\tests\Redesk.Ffi.Te
 
 ## Next Steps
 - Unblocks P06 (E2 W4), P07 (E3 W5), P08; P11 portability check (E3 W4).
+
+## Progress — 2026-12-01
+**Done**
+- Core: error model, profile model + additive schema (unknown fields kept), batch migration with `profiles.migrating` crash-recovery journal, store, descriptors.
+- `redesk-secrets`: Credential Manager `CRED_PERSIST_LOCAL_MACHINE`, host-bound keys, `Secret<T>` redaction. Credential calls serialized by process-wide lock.
+- Trust (pin -> chain -> first-connect -> downgrade), prompt broker + server-text sanitizer, session manager + reconnect (jitter, reset only after 30 s stable) + SystemEvents fan-out, event bus (latest-state + critical lane), logging redaction, panic hook.
+- FFI: CoreApi, ProfileApi, SessionApi, PromptApi, TrustApi, SettingsApi, EventsApi. Blocking I/O off workers. No secrets or typed text in FFI records. ARM64 slnx build fixed (also in CI).
+- C# tests: ProfileApiTests, SessionApiTests, EventDeliveryMinimizedTests. CoreTestRig backlog fix.
+
+**Review**
+- Two rounds: domain 7.5/10, session+FFI 7/10. Critical 0. All High + Medium fixed.
+- Deferred Lows: domain L4-L9, L11-L12; session L5, L10.
+- Reports: `plans/reports/code-reviewer-261201-1030-p04-domain-secrets-trust-review.md`, `plans/reports/code-reviewer-261201-1030-p04-session-events-ffi-review.md`.
+
+**Verification**
+- Rust: 214 tests x8 green. clippy -D warnings, fmt, deny, audit, vet green. macOS target check OK.
+- C#: 39/39 (diagnostics) x3, 20/20 (plain). ARM64 Release slnx -> PE 0xAA64 verified.
+- G1 storm smoke: 100k events, 0 gaps.
+- Tester report: `plans/reports/tester-261201-1030-p03-p04-test-report.md`.
+
+**Remaining**
+- Docs: `docs/explanation/threat-model.md`, `docs/reference/profile-schema-registry.md` (not on disk yet). `architecture.md`, ADR 0004, ffi-api.md commit.
+- Trait stabilization after P07 (+ ADR 0002 note).
+- Success criteria: 60 s listener-stall test runs 2-3 s (const); 10-min minimized storm not run (opt-in); ARC-cookie canary pending P09; trust branch coverage not measured.
+- Tester items closed (verified 2026-12-01): C1 credential flake = real Windows race (concurrent CredWriteW/CredDeleteW in one process lose writes) -> process-wide vault lock, integration test 10/10 parallel; C2 docs/CI use `cargo test --workspace --all-features` (README, build-from-source, rust-portable); C4 `EnableTestConnector`/`StartTestCore` absent from release (diagfalse) bindings: grep = 0 hits.
+- Stays In Progress until docs + trait stabilization close.
+
+**Design decisions carried over**
+- Credentials lazy (after trust check): P06, P07. ReplaceFileW: P05. Release log clamp: P05. ZWJ/ZWNJ: P10.

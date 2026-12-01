@@ -141,3 +141,8 @@ Create docs: `C:\Users\dev\workspace\redesk\docs\reference\design-guidelines.md`
 
 ## Next Steps
 - Thin slice + P12A -> **v0.1 preview**. Rest feeds P12B (update consent/toggle in Settings/privacy). Stretch from unused buffer only: RAIL first (P09), then SFTP (08, cut-list 6). <!-- RT#2 RT#4 --> <!-- Updated: Validation Session 1 - stretch order -->
+
+## Carry-over notes (2026-12-01, from P04)
+- **ZWJ/ZWNJ** rejected in profile text (`profile/validation.rs`). Needs allow-list for Persian/Indic names.
+- **TrustStore has no `list()`**. Trusted-hosts page needs an additive change.
+- **.rdp import**: `ironrdp-rdpfile` takes `&str`. Decode UTF-16LE + strip BOM first (see P06 notes).

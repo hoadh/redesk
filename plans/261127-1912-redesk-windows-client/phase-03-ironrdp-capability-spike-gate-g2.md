@@ -10,7 +10,7 @@
 
 ## Overview
 - Priority: P1 (gate)
-- Status: Pending
+- Status: In Progress (PENDING-LAB; leaning GO-with-fixes, not GO)
 - Effort: ~1 wk (W2), E2. Lab already built in P01. Parallel with P02. <!-- RT#3 -->
 - Scope = **G2a only**: RDP MVP must-haves + dependency reality + SW H.264 CPU baseline + security-ordering feasibility. Advanced capabilities (gateway, reconnect, multimon, HW H.264, file clipboard, drive, RAIL stretch) move to **G2b**, a just-in-time 1-2 day check at the start of each P09 feature. <!-- RT#3 --> <!-- Updated: Validation Session 1 - Entra/AVD removed (v1.1) -->
 - Output: G2a GO/NO-GO, dependency report, ADR 0001 Accepted. <!-- Updated: Validation Session 1 - no Entra/AVD decision needed -->
@@ -75,13 +75,13 @@ Delete (after P06 merges): `C:\Users\dev\workspace\redesk\spikes\ironrdp-capabil
 7. Results report, upstream issues, ADR 0001 update, G2a review. <!-- Updated: Validation Session 1 - Entra/AVD decision removed -->
 
 ## Todo List
-- [ ] harness + report generator
-- [ ] dependency tree report + allowlist/crypto confirmed
-- [ ] trust order + downgrade rejection proven
-- [ ] rows 3-10 pass
-- [ ] SW H.264 CPU baseline recorded
-- [ ] Kerberos recorded
-- [ ] results report + ADR 0001; G2a decision signed off <!-- Updated: Validation Session 1 - Entra/AVD removed -->
+- [x] harness + report generator
+- [ ] dependency tree report + allowlist/crypto confirmed (report done; deny.toml fixes deferred to P06)
+- [ ] trust order + downgrade rejection proven (row 1 PASS xrdp; row 2 offline only, live NLA in lab)
+- [ ] rows 3-10 pass (PASS 1, 9, 10; PARTIAL 3; BLOCKED-LAB 4-8)
+- [x] SW H.264 CPU baseline recorded (dev-01 synthetic; laptop gating number pending row 11 lab)
+- [ ] Kerberos recorded (BLOCKED-LAB row 13; API present, NetworkClient not built)
+- [ ] results report + ADR 0001; G2a decision signed off (report + ADR 0001 Proposed-updated done; sign-off pending lab) <!-- Updated: Validation Session 1 - Entra/AVD removed -->
 
 ## Success Criteria
 - Report gives status + evidence for all 13 rows with exact versions.
@@ -105,3 +105,32 @@ Delete (after P06 merges): `C:\Users\dev\workspace\redesk\spikes\ironrdp-capabil
 
 ## Next Steps
 - GO -> P06 (E2, W4). G2b checks scheduled inside P09 tracks.
+
+## Progress — 2026-12-01
+**Done**
+- Harness `spikes/ironrdp-capability/` (spike tests 15/15, clippy -D warnings clean). Row 12 dep report.
+- G2a results report written. ADR 0001 updated with evidence (still Proposed).
+- Matrix: PASS 1, 9, 10 | PARTIAL 3 (xrdp 0.9.24 has no RDPEGFX), 12 (fixes proposed) | BLOCKED-LAB 2, 4, 5, 6, 7, 8, 11, 13.
+- Trust order proven on xrdp: no secret before decision; pin mismatch rejected, no chain fall-through.
+- Row 11 dev-01 micro-bench: 1080p30 SW decode ~72-76% of one core. Not the gating number.
+
+**Not done**
+- Row 12 fixes (`core/deny.toml` HTTP wrapper + portpicker license, `core/.cargo/audit.toml` RUSTSEC-2023-0071, ADR 0005) NOT applied. Deferred to P06 so they are validated against the real tree.
+
+**Decision**
+- G2a = PENDING-LAB. Not GO: rule needs all 12 M rows PASS. Tally: PASS 3, PARTIAL 2, BLOCKED-LAB 7.
+
+**Evidence**
+- `plans/261127-1912-redesk-windows-client/reports/g2a-ironrdp-capability-results.md`
+- `spikes/ironrdp-capability/evidence/xrdp-dev-01/`, `spikes/ironrdp-capability/deps/`
+- `plans/reports/tester-261201-1030-p03-p04-test-report.md` (spike rows 6a-6d)
+
+**Remaining (lab, Win11 + WS2025)**
+- Row 2: live NTLM for user / DOMAIN\user / UPN + NLA packet ordering (`--lab`).
+- Row 5: resize with DeactivateAll. Row 3: GFX/RFX on Windows. Rows 4, 6, 7, 8 acceptance (RDSH for 8).
+- Row 11: AVC420 gating number on a team laptop. Row 13: Kerberos (needs redesk `NetworkClient`).
+- Then G2a sign-off and ADR 0001 Accepted.
+
+**Blocker**
+- Owner E2. Lab (Win11/WS2025) not running; P01 lab item still open. Unblock: lab VMs + self-hosted runner (P01).
+- Carry-over findings for P06 in `phase-06-rdp-mvp.md` notes.
