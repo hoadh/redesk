@@ -1,0 +1,107 @@
+# cargo-deny policy (ADR 0005). Changes need two CODEOWNERS reviewers.
+[graph]
+all-features = false
+targets = [
+  "x86_64-pc-windows-msvc",
+  "aarch64-pc-windows-msvc",
+  "aarch64-apple-darwin",
+  "x86_64-unknown-linux-gnu",
+]
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = []
+
+[licenses]
+version = 2
+confidence-threshold = 0.93
+unused-allowed-license = "allow"
+# Permissive only. Copyleft (GPL/LGPL/AGPL/SSPL/EUPL/CDDL/MPL) is denied by omission.
+# MPL-2.0 may only be added through an ADR plus user approval.
+allow = [
+  "MIT",
+  "MIT-0",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "0BSD",
+  "BSL-1.0",
+  "CC0-1.0",
+  "Unicode-3.0",
+  "CDLA-Permissive-2.0",
+  # aws-lc-rs / aws-lc-sys expression "ISC AND (Apache-2.0 OR ISC) AND OpenSSL" (ADR 0005)
+  "OpenSSL",
+]
+
+# MPL-2.0 exception, crate-scoped (ADR 0008, user-approved 2026-11-28). uniffi is used
+# unmodified; MPL-2.0 stays denied for every other crate.
+[[licenses.exceptions]]
+crate = "uniffi"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_core"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_internal_macros"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_macros"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_meta"
+allow = ["MPL-2.0"]
+[[licenses.exceptions]]
+crate = "uniffi_pipeline"
+allow = ["MPL-2.0"]
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+# Telemetry guard: crate-scoped HTTP allowlist (plan RT#13).
+# `wrappers` = the only crates allowed to depend on the banned crate directly.
+# A new HTTP client path anywhere else fails CI. The updater is added by its own ADR (phase 12).
+deny = [
+  { crate = "reqwest", wrappers = ["sspi"], reason = "HTTP client: only sspi network_client (Kerberos KDC proxy)" },
+  { crate = "hyper-util", wrappers = ["ironrdp-mstsgu", "reqwest"], reason = "HTTP client: only RD Gateway" },
+  { crate = "hyper", wrappers = ["ironrdp-mstsgu", "hyper-util", "reqwest"], reason = "HTTP client: only RD Gateway" },
+  { crate = "ureq", reason = "HTTP client: no allowed path" },
+  { crate = "isahc", reason = "HTTP client: no allowed path" },
+  { crate = "curl", reason = "HTTP client: no allowed path" },
+  { crate = "attohttpc", reason = "HTTP client: no allowed path" },
+  { crate = "surf", reason = "HTTP client: no allowed path" },
+  { crate = "awc", reason = "HTTP client: no allowed path" },
+  { crate = "minreq", reason = "HTTP client: no allowed path" },
+  { crate = "http_req", reason = "HTTP client: no allowed path" },
+  { crate = "ehttp", reason = "HTTP client: no allowed path" },
+  { crate = "cyper", reason = "HTTP client: no allowed path" },
+  { crate = "nyquest", reason = "HTTP client: no allowed path" },
+  { crate = "sentry", reason = "Telemetry: never" },
+  { crate = "opentelemetry-otlp", reason = "Telemetry: never" },
+  { crate = "openssl-sys", reason = "Use rustls; no system OpenSSL" },
+]
+
+# The `windows` crates can reach OS HTTP stacks without any new crate: deny those features.
+# Residual risk (reviewed, ADR 0005): a crate depending on `sspi`/`ironrdp-mstsgu` gets HTTP
+# transitively; new dependents of those two need CODEOWNERS security review.
+[[bans.features]]
+crate = "windows"
+deny = ["Win32_Networking_WinHttp", "Win32_Networking_WinInet", "Web_Http", "Web_Http_Filters", "Web_Http_Headers"]
+
+[[bans.features]]
+crate = "windows-sys"
+deny = ["Win32_Networking_WinHttp", "Win32_Networking_WinInet"]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+# Org-owned, SHA-pinned, reviewed forks only (e.g. "https://github.com/redesk/IronRDP").
+allow-git = []

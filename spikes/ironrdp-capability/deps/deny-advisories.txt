@@ -1,0 +1,44 @@
+error[vulnerability]: Marvin Attack: potential key recovery through timing sidechannels
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:214:1
+    │
+214 │ rsa 0.10.0-rc.18 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ security vulnerability detected
+    │
+    ├ ID: RUSTSEC-2023-0071
+    ├ Advisory: https://rustsec.org/advisories/RUSTSEC-2023-0071
+    ├ ### Impact
+      Due to a non-constant-time implementation, information about the private key is leaked through timing information which is observable over the network. An attacker may be able to use that information to recover the key.
+      
+      ### Patches
+      The `rsa` v0.10 series includes a migration to `crypto-bigint` and constant-time mitigations recommended in `draft-irtf-cfrg-rsa-guidance`. Upgrading to this release should resolve all known constant-time issues.
+      
+      ### References
+      This vulnerability was discovered as part of the "[Marvin Attack]", which revealed several implementations of RSA including OpenSSL had not properly mitigated timing sidechannel attacks.
+      
+      [Marvin Attack]: https://people.redhat.com/~hkario/marvin/
+    ├ Announcement: https://github.com/RustCrypto/RSA/issues/626
+    ├ 3 dependents have version requirements that preclude updating:
+    ├ picky = 7.0.0-rc.26
+    ├   - rsa = '=0.10.0-rc.18'
+    ├ sspi = 0.23.0
+    ├   - rsa = '=0.10.0-rc.18'
+    ├ winscard = 0.4.0
+    ├   - rsa = '=0.10.0-rc.18'
+    ├ rsa v0.10.0-rc.18
+      ├── picky v7.0.0-rc.26
+      │   ├── ironrdp-connector v0.12.0
+      │   │   ├── ironrdp-async v0.12.0
+      │   │   │   ├── ironrdp-capability v0.0.0
+      │   │   │   └── ironrdp-tokio v0.12.0
+      │   │   │       └── ironrdp-capability v0.0.0 (*)
+      │   │   └── ironrdp-capability v0.0.0 (*)
+      │   ├── sspi v0.23.0
+      │   │   ├── ironrdp-connector v0.12.0 (*)
+      │   │   └── ironrdp-mstsgu v0.1.0
+      │   │       └── ironrdp-capability v0.0.0 (*)
+      │   └── winscard v0.4.0
+      │       └── sspi v0.23.0 (*)
+      ├── sspi v0.23.0 (*)
+      └── winscard v0.4.0 (*)
+
+advisories FAILED

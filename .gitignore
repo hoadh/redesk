@@ -28,3 +28,4 @@ TestResults/
 Thumbs.db
 .DS_Store
 /tools/ci/awslc-proof/target/
+/spikes/*/target/

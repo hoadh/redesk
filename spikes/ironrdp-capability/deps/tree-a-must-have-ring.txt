@@ -1,0 +1,1925 @@
+ironrdp-capability v0.0.0 (C:\Users\dev\workspace\redesk\spikes\ironrdp-capability)
+├── ironrdp-async feature "default"
+│   └── ironrdp-async v0.12.0
+│       ├── bytes feature "default"
+│       │   ├── bytes v1.12.2
+│       │   └── bytes feature "std"
+│       │       └── bytes v1.12.2
+│       ├── ironrdp-connector feature "default"
+│       │   └── ironrdp-connector v0.12.0
+│       │       ├── ironrdp-core feature "default"
+│       │       │   └── ironrdp-core v0.3.1
+│       │       │       └── ironrdp-error feature "default"
+│       │       │           └── ironrdp-error v0.2.1
+│       │       ├── ironrdp-error feature "default" (*)
+│       │       ├── ironrdp-pdu feature "default"
+│       │       │   └── ironrdp-pdu v0.11.0
+│       │       │       ├── hmac v0.12.1
+│       │       │       │   ├── digest feature "default"
+│       │       │       │   │   ├── digest v0.10.7
+│       │       │       │   │   │   ├── subtle v2.6.1
+│       │       │       │   │   │   ├── block-buffer feature "default"
+│       │       │       │   │   │   │   └── block-buffer v0.10.4
+│       │       │       │   │   │   │       └── generic-array feature "default"
+│       │       │       │   │   │   │           └── generic-array v0.14.7
+│       │       │       │   │   │   │               └── typenum feature "default"
+│       │       │       │   │   │   │                   └── typenum v1.20.1
+│       │       │       │   │   │   │               [build-dependencies]
+│       │       │       │   │   │   │               └── version_check feature "default"
+│       │       │       │   │   │   │                   └── version_check v0.9.5
+│       │       │       │   │   │   └── crypto-common feature "default"
+│       │       │       │   │   │       └── crypto-common v0.1.7
+│       │       │       │   │   │           ├── generic-array feature "default" (*)
+│       │       │       │   │   │           ├── generic-array feature "more_lengths"
+│       │       │       │   │   │           │   └── generic-array v0.14.7 (*)
+│       │       │       │   │   │           └── typenum feature "default" (*)
+│       │       │       │   │   └── digest feature "core-api"
+│       │       │       │   │       ├── digest v0.10.7 (*)
+│       │       │       │   │       └── digest feature "block-buffer"
+│       │       │       │   │           └── digest v0.10.7 (*)
+│       │       │       │   └── digest feature "mac"
+│       │       │       │       ├── digest v0.10.7 (*)
+│       │       │       │       └── digest feature "subtle"
+│       │       │       │           └── digest v0.10.7 (*)
+│       │       │       ├── ironrdp-core feature "default" (*)
+│       │       │       ├── ironrdp-core feature "std"
+│       │       │       │   ├── ironrdp-core v0.3.1 (*)
+│       │       │       │   ├── ironrdp-core feature "alloc"
+│       │       │       │   │   ├── ironrdp-core v0.3.1 (*)
+│       │       │       │   │   └── ironrdp-error feature "alloc"
+│       │       │       │   │       └── ironrdp-error v0.2.1
+│       │       │       │   └── ironrdp-error feature "std"
+│       │       │       │       ├── ironrdp-error v0.2.1
+│       │       │       │       └── ironrdp-error feature "alloc" (*)
+│       │       │       ├── ironrdp-error feature "default" (*)
+│       │       │       ├── bit_field feature "default"
+│       │       │       │   └── bit_field v0.10.4
+│       │       │       ├── bitflags feature "default"
+│       │       │       │   └── bitflags v2.13.2
+│       │       │       ├── byteorder feature "default"
+│       │       │       │   ├── byteorder v1.5.0
+│       │       │       │   └── byteorder feature "std"
+│       │       │       │       └── byteorder v1.5.0
+│       │       │       ├── der-parser feature "default"
+│       │       │       │   ├── der-parser v10.0.0
+│       │       │       │   │   ├── displaydoc v0.2.7 (proc-macro)
+│       │       │       │   │   │   ├── proc-macro2 feature "default"
+│       │       │       │   │   │   │   ├── proc-macro2 v1.0.107
+│       │       │       │   │   │   │   │   └── unicode-ident feature "default"
+│       │       │       │   │   │   │   │       └── unicode-ident v1.0.27
+│       │       │       │   │   │   │   └── proc-macro2 feature "proc-macro"
+│       │       │       │   │   │   │       └── proc-macro2 v1.0.107 (*)
+│       │       │       │   │   │   ├── quote feature "default"
+│       │       │       │   │   │   │   ├── quote v1.0.47
+│       │       │       │   │   │   │   │   └── proc-macro2 v1.0.107 (*)
+│       │       │       │   │   │   │   └── quote feature "proc-macro"
+│       │       │       │   │   │   │       ├── quote v1.0.47 (*)
+│       │       │       │   │   │   │       └── proc-macro2 feature "proc-macro" (*)
+│       │       │       │   │   │   └── syn feature "default"
+│       │       │       │   │   │       ├── syn v3.0.10
+│       │       │       │   │   │       │   ├── proc-macro2 v1.0.107 (*)
+│       │       │       │   │   │       │   ├── quote v1.0.47 (*)
+│       │       │       │   │   │       │   └── unicode-ident feature "default" (*)
+│       │       │       │   │   │       ├── syn feature "clone-impls"
+│       │       │       │   │   │       │   └── syn v3.0.10 (*)
+│       │       │       │   │   │       ├── syn feature "derive"
+│       │       │       │   │   │       │   └── syn v3.0.10 (*)
+│       │       │       │   │   │       ├── syn feature "parsing"
+│       │       │       │   │   │       │   └── syn v3.0.10 (*)
+│       │       │       │   │   │       ├── syn feature "printing"
+│       │       │       │   │   │       │   └── syn v3.0.10 (*)
+│       │       │       │   │   │       └── syn feature "proc-macro"
+│       │       │       │   │   │           ├── syn v3.0.10 (*)
+│       │       │       │   │   │           ├── proc-macro2 feature "proc-macro" (*)
+│       │       │       │   │   │           └── quote feature "proc-macro" (*)
+│       │       │       │   │   ├── asn1-rs feature "default"
+│       │       │       │   │   │   ├── asn1-rs v0.7.2
+│       │       │       │   │   │   │   ├── asn1-rs-derive feature "default"
+│       │       │       │   │   │   │   │   └── asn1-rs-derive v0.6.0 (proc-macro)
+│       │       │       │   │   │   │   │       ├── proc-macro2 feature "default" (*)
+│       │       │       │   │   │   │   │       ├── quote feature "default" (*)
+│       │       │       │   │   │   │   │       ├── syn feature "default"
+│       │       │       │   │   │   │   │       │   ├── syn v2.0.119
+│       │       │       │   │   │   │   │       │   │   ├── proc-macro2 v1.0.107 (*)
+│       │       │       │   │   │   │   │       │   │   ├── quote v1.0.47 (*)
+│       │       │       │   │   │   │   │       │   │   └── unicode-ident feature "default" (*)
+│       │       │       │   │   │   │   │       │   ├── syn feature "clone-impls"
+│       │       │       │   │   │   │   │       │   │   └── syn v2.0.119 (*)
+│       │       │       │   │   │   │   │       │   ├── syn feature "derive"
+│       │       │       │   │   │   │   │       │   │   └── syn v2.0.119 (*)
+│       │       │       │   │   │   │   │       │   ├── syn feature "parsing"
+│       │       │       │   │   │   │   │       │   │   └── syn v2.0.119 (*)
+│       │       │       │   │   │   │   │       │   ├── syn feature "printing"
+│       │       │       │   │   │   │   │       │   │   └── syn v2.0.119 (*)
+│       │       │       │   │   │   │   │       │   └── syn feature "proc-macro"
+│       │       │       │   │   │   │   │       │       ├── syn v2.0.119 (*)
+│       │       │       │   │   │   │   │       │       ├── proc-macro2 feature "proc-macro" (*)
+│       │       │       │   │   │   │   │       │       └── quote feature "proc-macro" (*)
+│       │       │       │   │   │   │   │       ├── syn feature "full"
+│       │       │       │   │   │   │   │       │   └── syn v2.0.119 (*)
+│       │       │       │   │   │   │   │       └── synstructure feature "default"
+│       │       │       │   │   │   │   │           ├── synstructure v0.13.2
+│       │       │       │   │   │   │   │           │   ├── proc-macro2 v1.0.107 (*)
+│       │       │       │   │   │   │   │           │   ├── quote v1.0.47 (*)
+│       │       │       │   │   │   │   │           │   ├── syn feature "clone-impls" (*)
+│       │       │       │   │   │   │   │           │   ├── syn feature "derive" (*)
+│       │       │       │   │   │   │   │           │   ├── syn feature "extra-traits"
+│       │       │       │   │   │   │   │           │   │   └── syn v2.0.119 (*)
+│       │       │       │   │   │   │   │           │   ├── syn feature "parsing" (*)
+│       │       │       │   │   │   │   │           │   ├── syn feature "printing" (*)
+│       │       │       │   │   │   │   │           │   └── syn feature "visit"
+│       │       │       │   │   │   │   │           │       └── syn v2.0.119 (*)
+│       │       │       │   │   │   │   │           └── synstructure feature "proc-macro"
+│       │       │       │   │   │   │   │               ├── synstructure v0.13.2 (*)
+│       │       │       │   │   │   │   │               ├── proc-macro2 feature "proc-macro" (*)
+│       │       │       │   │   │   │   │               ├── quote feature "proc-macro" (*)
+│       │       │       │   │   │   │   │               └── syn feature "proc-macro" (*)
+│       │       │       │   │   │   │   ├── asn1-rs-impl feature "default"
+│       │       │       │   │   │   │   │   └── asn1-rs-impl v0.2.0 (proc-macro)
+│       │       │       │   │   │   │   │       ├── proc-macro2 feature "default" (*)
+│       │       │       │   │   │   │   │       ├── quote feature "default" (*)
+│       │       │       │   │   │   │   │       └── syn feature "default" (*)
+│       │       │       │   │   │   │   ├── displaydoc feature "default"
+│       │       │       │   │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │       │       │   │   │   │   │   └── displaydoc feature "std"
+│       │       │       │   │   │   │   │       └── displaydoc v0.2.7 (proc-macro) (*)
+│       │       │       │   │   │   │   ├── nom feature "std"
+│       │       │       │   │   │   │   │   ├── nom v7.1.3
+│       │       │       │   │   │   │   │   │   ├── memchr v2.8.3
+│       │       │       │   │   │   │   │   │   └── minimal-lexical v0.2.1
+│       │       │       │   │   │   │   │   ├── nom feature "alloc"
+│       │       │       │   │   │   │   │   │   └── nom v7.1.3 (*)
+│       │       │       │   │   │   │   │   ├── memchr feature "std"
+│       │       │       │   │   │   │   │   │   ├── memchr v2.8.3
+│       │       │       │   │   │   │   │   │   └── memchr feature "alloc"
+│       │       │       │   │   │   │   │   │       └── memchr v2.8.3
+│       │       │       │   │   │   │   │   └── minimal-lexical feature "std"
+│       │       │       │   │   │   │   │       └── minimal-lexical v0.2.1
+│       │       │       │   │   │   │   ├── num-traits feature "default"
+│       │       │       │   │   │   │   │   ├── num-traits v0.2.19
+│       │       │       │   │   │   │   │   │   [build-dependencies]
+│       │       │       │   │   │   │   │   │   └── autocfg feature "default"
+│       │       │       │   │   │   │   │   │       └── autocfg v1.5.1
+│       │       │       │   │   │   │   │   └── num-traits feature "std"
+│       │       │       │   │   │   │   │       └── num-traits v0.2.19 (*)
+│       │       │       │   │   │   │   ├── rusticata-macros feature "default"
+│       │       │       │   │   │   │   │   └── rusticata-macros v4.1.0
+│       │       │       │   │   │   │   │       └── nom feature "std" (*)
+│       │       │       │   │   │   │   └── thiserror feature "default"
+│       │       │       │   │   │   │       ├── thiserror v2.0.21
+│       │       │       │   │   │   │       │   └── thiserror-impl feature "default"
+│       │       │       │   │   │   │       │       └── thiserror-impl v2.0.21 (proc-macro)
+│       │       │       │   │   │   │       │           ├── proc-macro2 feature "default" (*)
+│       │       │       │   │   │   │       │           ├── quote feature "default" (*)
+│       │       │       │   │   │   │       │           └── syn feature "default" (*)
+│       │       │       │   │   │   │       └── thiserror feature "std"
+│       │       │       │   │   │   │           └── thiserror v2.0.21 (*)
+│       │       │       │   │   │   └── asn1-rs feature "std"
+│       │       │       │   │   │       └── asn1-rs v0.7.2 (*)
+│       │       │       │   │   ├── nom feature "default"
+│       │       │       │   │   │   ├── nom v7.1.3 (*)
+│       │       │       │   │   │   └── nom feature "std" (*)
+│       │       │       │   │   ├── num-traits feature "default" (*)
+│       │       │       │   │   └── rusticata-macros feature "default" (*)
+│       │       │       │   └── der-parser feature "std"
+│       │       │       │       └── der-parser v10.0.0 (*)
+│       │       │       ├── num-traits feature "default" (*)
+│       │       │       ├── md-5 feature "default"
+│       │       │       │   ├── md-5 v0.10.6
+│       │       │       │   │   ├── digest feature "default" (*)
+│       │       │       │   │   └── cfg-if feature "default"
+│       │       │       │   │       └── cfg-if v1.0.5
+│       │       │       │   └── md-5 feature "std"
+│       │       │       │       ├── md-5 v0.10.6 (*)
+│       │       │       │       └── digest feature "std"
+│       │       │       │           ├── digest v0.10.7 (*)
+│       │       │       │           ├── digest feature "alloc"
+│       │       │       │           │   └── digest v0.10.7 (*)
+│       │       │       │           └── crypto-common feature "std"
+│       │       │       │               └── crypto-common v0.1.7 (*)
+│       │       │       ├── num-bigint feature "default"
+│       │       │       │   ├── num-bigint v0.4.8
+│       │       │       │   │   ├── num-traits feature "i128"
+│       │       │       │   │   │   └── num-traits v0.2.19 (*)
+│       │       │       │   │   └── num-integer feature "i128"
+│       │       │       │   │       └── num-integer v0.1.47
+│       │       │       │   │           └── num-traits feature "i128" (*)
+│       │       │       │   └── num-bigint feature "std"
+│       │       │       │       ├── num-bigint v0.4.8 (*)
+│       │       │       │       ├── num-traits feature "std" (*)
+│       │       │       │       └── num-integer feature "std"
+│       │       │       │           ├── num-integer v0.1.47 (*)
+│       │       │       │           └── num-traits feature "std" (*)
+│       │       │       ├── num-integer feature "default"
+│       │       │       │   ├── num-integer v0.1.47 (*)
+│       │       │       │   └── num-integer feature "std" (*)
+│       │       │       ├── num-derive feature "default"
+│       │       │       │   └── num-derive v0.5.1 (proc-macro)
+│       │       │       │       ├── proc-macro2 feature "default" (*)
+│       │       │       │       ├── quote feature "default" (*)
+│       │       │       │       └── syn feature "default" (*)
+│       │       │       ├── pkcs1 feature "default"
+│       │       │       │   └── pkcs1 v0.7.5
+│       │       │       │       ├── der feature "default"
+│       │       │       │       │   └── der v0.7.10
+│       │       │       │       │       ├── zeroize v1.9.2
+│       │       │       │       │       │   └── zeroize_derive feature "default"
+│       │       │       │       │       │       └── zeroize_derive v1.5.0 (proc-macro)
+│       │       │       │       │       │           ├── proc-macro2 feature "default" (*)
+│       │       │       │       │       │           ├── quote feature "default" (*)
+│       │       │       │       │       │           ├── syn feature "default" (*)
+│       │       │       │       │       │           ├── syn feature "extra-traits" (*)
+│       │       │       │       │       │           ├── syn feature "full" (*)
+│       │       │       │       │       │           └── syn feature "visit" (*)
+│       │       │       │       │       └── const-oid feature "default"
+│       │       │       │       │           └── const-oid v0.9.6
+│       │       │       │       ├── der feature "oid"
+│       │       │       │       │   └── der v0.7.10 (*)
+│       │       │       │       └── spki feature "default"
+│       │       │       │           └── spki v0.7.3
+│       │       │       │               ├── der feature "default" (*)
+│       │       │       │               └── der feature "oid" (*)
+│       │       │       ├── pkcs1 feature "std"
+│       │       │       │   ├── pkcs1 v0.7.5 (*)
+│       │       │       │   ├── pkcs1 feature "alloc"
+│       │       │       │   │   ├── pkcs1 v0.7.5 (*)
+│       │       │       │   │   ├── pkcs1 feature "zeroize"
+│       │       │       │   │   │   ├── pkcs1 v0.7.5 (*)
+│       │       │       │   │   │   └── der feature "zeroize"
+│       │       │       │   │   │       └── der v0.7.10 (*)
+│       │       │       │   │   └── der feature "alloc"
+│       │       │       │   │       ├── der v0.7.10 (*)
+│       │       │       │   │       └── zeroize feature "alloc"
+│       │       │       │   │           └── zeroize v1.9.2 (*)
+│       │       │       │   └── der feature "std"
+│       │       │       │       ├── der v0.7.10 (*)
+│       │       │       │       └── der feature "alloc" (*)
+│       │       │       ├── sha1 feature "default"
+│       │       │       │   ├── sha1 v0.11.0
+│       │       │       │   │   ├── cfg-if feature "default" (*)
+│       │       │       │   │   ├── cpufeatures feature "default"
+│       │       │       │   │   │   └── cpufeatures v0.3.1
+│       │       │       │   │   └── digest feature "default"
+│       │       │       │   │       ├── digest v0.11.3
+│       │       │       │   │       │   ├── block-buffer feature "default"
+│       │       │       │   │       │   │   └── block-buffer v0.12.1
+│       │       │       │   │       │   │       └── hybrid-array feature "default"
+│       │       │       │   │       │   │           └── hybrid-array v0.4.15
+│       │       │       │   │       │   │               ├── zeroize v1.9.2 (*)
+│       │       │       │   │       │   │               ├── typenum feature "const-generics"
+│       │       │       │   │       │   │               │   └── typenum v1.20.1
+│       │       │       │   │       │   │               ├── typenum feature "default" (*)
+│       │       │       │   │       │   │               └── subtle feature "const-generics"
+│       │       │       │   │       │   │                   └── subtle v2.6.1
+│       │       │       │   │       │   ├── const-oid feature "default"
+│       │       │       │   │       │   │   └── const-oid v0.10.3
+│       │       │       │   │       │   ├── crypto-common feature "default"
+│       │       │       │   │       │   │   └── crypto-common v0.2.2
+│       │       │       │   │       │   │       ├── hybrid-array feature "default" (*)
+│       │       │       │   │       │   │       ├── getrandom feature "default"
+│       │       │       │   │       │   │       │   └── getrandom v0.4.3
+│       │       │       │   │       │   │       │       ├── cfg-if feature "default" (*)
+│       │       │       │   │       │   │       │       └── rand_core feature "default"
+│       │       │       │   │       │   │       │           └── rand_core v0.10.1
+│       │       │       │   │       │   │       ├── getrandom feature "sys_rng"
+│       │       │       │   │       │   │       │   └── getrandom v0.4.3 (*)
+│       │       │       │   │       │   │       └── rand_core feature "default" (*)
+│       │       │       │   │       │   └── ctutils feature "default"
+│       │       │       │   │       │       └── ctutils v0.4.8
+│       │       │       │   │       │           ├── subtle v2.6.1
+│       │       │       │   │       │           └── cmov feature "default"
+│       │       │       │   │       │               └── cmov v0.5.4
+│       │       │       │   │       └── digest feature "block-api"
+│       │       │       │   │           └── digest v0.11.3 (*)
+│       │       │       │   ├── sha1 feature "alloc"
+│       │       │       │   │   ├── sha1 v0.11.0 (*)
+│       │       │       │   │   └── digest feature "alloc"
+│       │       │       │   │       └── digest v0.11.3 (*)
+│       │       │       │   └── sha1 feature "oid"
+│       │       │       │       ├── sha1 v0.11.0 (*)
+│       │       │       │       └── digest feature "oid"
+│       │       │       │           └── digest v0.11.3 (*)
+│       │       │       ├── tap feature "default"
+│       │       │       │   └── tap v1.0.1
+│       │       │       └── x509-cert feature "std"
+│       │       │           ├── x509-cert v0.3.1
+│       │       │           │   ├── const-oid feature "db"
+│       │       │           │   │   └── const-oid v0.10.3
+│       │       │           │   ├── const-oid feature "default" (*)
+│       │       │           │   ├── der feature "alloc"
+│       │       │           │   │   ├── der v0.8.3
+│       │       │           │   │   │   ├── zeroize v1.9.2 (*)
+│       │       │           │   │   │   ├── const-oid feature "default" (*)
+│       │       │           │   │   │   ├── der_derive feature "default"
+│       │       │           │   │   │   │   └── der_derive v0.8.0 (proc-macro)
+│       │       │           │   │   │   │       ├── proc-macro2 feature "default" (*)
+│       │       │           │   │   │   │       ├── quote feature "default" (*)
+│       │       │           │   │   │   │       ├── syn feature "default" (*)
+│       │       │           │   │   │   │       └── syn feature "extra-traits" (*)
+│       │       │           │   │   │   ├── flagset feature "default"
+│       │       │           │   │   │   │   └── flagset v0.4.7
+│       │       │           │   │   │   ├── pem-rfc7468 feature "alloc"
+│       │       │           │   │   │   │   ├── pem-rfc7468 v1.0.0
+│       │       │           │   │   │   │   │   └── base64ct feature "default"
+│       │       │           │   │   │   │   │       └── base64ct v1.8.3
+│       │       │           │   │   │   │   └── base64ct feature "alloc"
+│       │       │           │   │   │   │       └── base64ct v1.8.3
+│       │       │           │   │   │   └── pem-rfc7468 feature "default"
+│       │       │           │   │   │       └── pem-rfc7468 v1.0.0 (*)
+│       │       │           │   │   └── zeroize feature "alloc" (*)
+│       │       │           │   ├── der feature "default"
+│       │       │           │   │   └── der v0.8.3 (*)
+│       │       │           │   ├── der feature "derive"
+│       │       │           │   │   └── der v0.8.3 (*)
+│       │       │           │   ├── der feature "flagset"
+│       │       │           │   │   └── der v0.8.3 (*)
+│       │       │           │   ├── der feature "oid"
+│       │       │           │   │   └── der v0.8.3 (*)
+│       │       │           │   ├── spki feature "alloc"
+│       │       │           │   │   ├── spki v0.8.1
+│       │       │           │   │   │   ├── der feature "default" (*)
+│       │       │           │   │   │   └── der feature "oid" (*)
+│       │       │           │   │   └── der feature "alloc" (*)
+│       │       │           │   └── spki feature "default"
+│       │       │           │       └── spki v0.8.1 (*)
+│       │       │           ├── der feature "std"
+│       │       │           │   ├── der v0.8.3 (*)
+│       │       │           │   └── der feature "alloc" (*)
+│       │       │           └── spki feature "std"
+│       │       │               ├── spki v0.8.1 (*)
+│       │       │               ├── der feature "std" (*)
+│       │       │               └── spki feature "alloc" (*)
+│       │       ├── ironrdp-pdu feature "std"
+│       │       │   ├── ironrdp-pdu v0.11.0 (*)
+│       │       │   ├── ironrdp-core feature "std" (*)
+│       │       │   ├── ironrdp-error feature "std" (*)
+│       │       │   └── ironrdp-pdu feature "alloc"
+│       │       │       ├── ironrdp-pdu v0.11.0 (*)
+│       │       │       ├── ironrdp-core feature "alloc" (*)
+│       │       │       └── ironrdp-error feature "alloc" (*)
+│       │       ├── ironrdp-svc feature "default"
+│       │       │   └── ironrdp-svc v0.10.0
+│       │       │       ├── ironrdp-core feature "default" (*)
+│       │       │       ├── ironrdp-pdu feature "alloc" (*)
+│       │       │       ├── ironrdp-pdu feature "default" (*)
+│       │       │       ├── ironrdp-pdu feature "std" (*)
+│       │       │       └── bitflags feature "default" (*)
+│       │       ├── picky feature "default"
+│       │       │   ├── picky v7.0.0-rc.26
+│       │       │   │   ├── thiserror feature "default" (*)
+│       │       │   │   ├── zeroize feature "default"
+│       │       │   │   │   ├── zeroize v1.9.2 (*)
+│       │       │   │   │   └── zeroize feature "alloc" (*)
+│       │       │   │   ├── sha1 feature "default" (*)
+│       │       │   │   ├── sha1 feature "oid" (*)
+│       │       │   │   ├── digest feature "default" (*)
+│       │       │   │   ├── crypto-common feature "default" (*)
+│       │       │   │   ├── rand_core feature "default" (*)
+│       │       │   │   ├── aes feature "default"
+│       │       │   │   │   └── aes v0.9.4
+│       │       │   │   │       ├── cpufeatures feature "default" (*)
+│       │       │   │   │       ├── cipher feature "default"
+│       │       │   │   │       │   └── cipher v0.5.2
+│       │       │   │   │       │       ├── block-buffer feature "default" (*)
+│       │       │   │   │       │       ├── crypto-common feature "default" (*)
+│       │       │   │   │       │       └── inout feature "default"
+│       │       │   │   │       │           └── inout v0.2.6
+│       │       │   │   │       │               ├── hybrid-array feature "default" (*)
+│       │       │   │   │       │               └── block-padding feature "default"
+│       │       │   │   │       │                   └── block-padding v0.4.2
+│       │       │   │   │       │                       └── hybrid-array feature "default" (*)
+│       │       │   │   │       └── cpubits feature "default"
+│       │       │   │   │           └── cpubits v0.1.1
+│       │       │   │   ├── inout feature "default" (*)
+│       │       │   │   ├── aes-gcm feature "default"
+│       │       │   │   │   ├── aes-gcm v0.11.1
+│       │       │   │   │   │   ├── aead v0.6.1
+│       │       │   │   │   │   │   ├── crypto-common feature "default" (*)
+│       │       │   │   │   │   │   └── inout feature "default" (*)
+│       │       │   │   │   │   ├── ghash v0.6.0
+│       │       │   │   │   │   │   ├── polyval feature "default"
+│       │       │   │   │   │   │   │   └── polyval v0.7.3
+│       │       │   │   │   │   │   │       ├── cpufeatures feature "default" (*)
+│       │       │   │   │   │   │   │       ├── cpubits feature "default" (*)
+│       │       │   │   │   │   │   │       └── universal-hash feature "default"
+│       │       │   │   │   │   │   │           └── universal-hash v0.6.1
+│       │       │   │   │   │   │   │               ├── crypto-common feature "default" (*)
+│       │       │   │   │   │   │   │               └── ctutils feature "default" (*)
+│       │       │   │   │   │   │   └── polyval feature "hazmat"
+│       │       │   │   │   │   │       └── polyval v0.7.3 (*)
+│       │       │   │   │   │   ├── ctutils feature "default" (*)
+│       │       │   │   │   │   ├── aes feature "default" (*)
+│       │       │   │   │   │   ├── cipher feature "default" (*)
+│       │       │   │   │   │   └── ctr feature "default"
+│       │       │   │   │   │       └── ctr v0.10.1
+│       │       │   │   │   │           ├── cipher feature "default" (*)
+│       │       │   │   │   │           └── cipher feature "stream-wrapper"
+│       │       │   │   │   │               ├── cipher v0.5.2 (*)
+│       │       │   │   │   │               └── cipher feature "block-buffer"
+│       │       │   │   │   │                   └── cipher v0.5.2 (*)
+│       │       │   │   │   ├── aes-gcm feature "aes"
+│       │       │   │   │   │   └── aes-gcm v0.11.1 (*)
+│       │       │   │   │   ├── aes-gcm feature "alloc"
+│       │       │   │   │   │   ├── aes-gcm v0.11.1 (*)
+│       │       │   │   │   │   └── aead feature "alloc"
+│       │       │   │   │   │       └── aead v0.6.1 (*)
+│       │       │   │   │   └── aes-gcm feature "getrandom"
+│       │       │   │   │       ├── aes-gcm v0.11.1 (*)
+│       │       │   │   │       └── aead feature "getrandom"
+│       │       │   │   │           ├── aead v0.6.1 (*)
+│       │       │   │   │           ├── crypto-common feature "getrandom"
+│       │       │   │   │           │   ├── crypto-common v0.2.2 (*)
+│       │       │   │   │           │   └── crypto-common feature "rand_core"
+│       │       │   │   │           │       └── crypto-common v0.2.2 (*)
+│       │       │   │   │           └── aead feature "rand_core"
+│       │       │   │   │               ├── aead v0.6.1 (*)
+│       │       │   │   │               └── crypto-common feature "rand_core" (*)
+│       │       │   │   ├── ctr feature "default" (*)
+│       │       │   │   ├── aes-kw feature "default"
+│       │       │   │   │   ├── aes-kw v0.3.1
+│       │       │   │   │   │   ├── const-oid feature "default" (*)
+│       │       │   │   │   │   └── aes feature "default" (*)
+│       │       │   │   │   └── aes-kw feature "oid"
+│       │       │   │   │       └── aes-kw v0.3.1 (*)
+│       │       │   │   ├── base64 feature "default"
+│       │       │   │   │   ├── base64 v0.22.1
+│       │       │   │   │   └── base64 feature "std"
+│       │       │   │   │       ├── base64 v0.22.1
+│       │       │   │   │       └── base64 feature "alloc"
+│       │       │   │   │           └── base64 v0.22.1
+│       │       │   │   ├── cbc feature "alloc"
+│       │       │   │   │   ├── cbc v0.2.1
+│       │       │   │   │   │   └── cipher feature "default" (*)
+│       │       │   │   │   └── cipher feature "alloc"
+│       │       │   │   │       └── cipher v0.5.2 (*)
+│       │       │   │   ├── cbc feature "default"
+│       │       │   │   │   ├── cbc v0.2.1 (*)
+│       │       │   │   │   └── cbc feature "block-padding"
+│       │       │   │   │       ├── cbc v0.2.1 (*)
+│       │       │   │   │       └── cipher feature "block-padding"
+│       │       │   │   │           ├── cipher v0.5.2 (*)
+│       │       │   │   │           └── inout feature "block-padding"
+│       │       │   │   │               └── inout v0.2.6 (*)
+│       │       │   │   ├── crypto-bigint feature "default"
+│       │       │   │   │   ├── crypto-bigint v0.7.11
+│       │       │   │   │   │   ├── num-traits v0.2.19 (*)
+│       │       │   │   │   │   ├── rand_core v0.10.1
+│       │       │   │   │   │   ├── subtle v2.6.1
+│       │       │   │   │   │   ├── zeroize v1.9.2 (*)
+│       │       │   │   │   │   ├── hybrid-array feature "default" (*)
+│       │       │   │   │   │   ├── getrandom feature "default" (*)
+│       │       │   │   │   │   ├── getrandom feature "sys_rng" (*)
+│       │       │   │   │   │   ├── ctutils feature "default" (*)
+│       │       │   │   │   │   └── cpubits feature "default" (*)
+│       │       │   │   │   └── crypto-bigint feature "rand_core"
+│       │       │   │   │       └── crypto-bigint v0.7.11 (*)
+│       │       │   │   ├── des feature "default"
+│       │       │   │   │   └── des v0.9.0
+│       │       │   │   │       └── cipher feature "default" (*)
+│       │       │   │   ├── ed25519-dalek feature "default"
+│       │       │   │   │   ├── ed25519-dalek v3.0.0
+│       │       │   │   │   │   ├── ed25519 v3.0.0
+│       │       │   │   │   │   │   └── signature v3.0.0
+│       │       │   │   │   │   │       ├── digest v0.11.3 (*)
+│       │       │   │   │   │   │       └── rand_core v0.10.1
+│       │       │   │   │   │   ├── rand_core v0.10.1
+│       │       │   │   │   │   ├── sha2 v0.11.3
+│       │       │   │   │   │   │   ├── cfg-if feature "default" (*)
+│       │       │   │   │   │   │   ├── cpufeatures feature "default" (*)
+│       │       │   │   │   │   │   └── digest feature "default" (*)
+│       │       │   │   │   │   ├── signature v3.0.0 (*)
+│       │       │   │   │   │   ├── subtle v2.6.1
+│       │       │   │   │   │   ├── zeroize v1.9.2 (*)
+│       │       │   │   │   │   └── curve25519-dalek feature "digest"
+│       │       │   │   │   │       └── curve25519-dalek v5.1.0
+│       │       │   │   │   │           ├── rand_core v0.10.1
+│       │       │   │   │   │           ├── zeroize v1.9.2 (*)
+│       │       │   │   │   │           ├── subtle feature "const-generics" (*)
+│       │       │   │   │   │           ├── cfg-if feature "default" (*)
+│       │       │   │   │   │           ├── cpufeatures feature "default" (*)
+│       │       │   │   │   │           ├── digest feature "block-api" (*)
+│       │       │   │   │   │           └── curve25519-dalek-derive feature "default"
+│       │       │   │   │   │               └── curve25519-dalek-derive v0.1.1 (proc-macro)
+│       │       │   │   │   │                   ├── proc-macro2 feature "default" (*)
+│       │       │   │   │   │                   ├── quote feature "default" (*)
+│       │       │   │   │   │                   ├── syn feature "default" (*)
+│       │       │   │   │   │                   └── syn feature "full" (*)
+│       │       │   │   │   │           [build-dependencies]
+│       │       │   │   │   │           └── rustc_version feature "default"
+│       │       │   │   │   │               └── rustc_version v0.4.1
+│       │       │   │   │   │                   └── semver feature "default"
+│       │       │   │   │   │                       ├── semver v1.0.28
+│       │       │   │   │   │                       └── semver feature "std"
+│       │       │   │   │   │                           └── semver v1.0.28
+│       │       │   │   │   ├── ed25519-dalek feature "fast"
+│       │       │   │   │   │   ├── ed25519-dalek v3.0.0 (*)
+│       │       │   │   │   │   └── curve25519-dalek feature "precomputed-tables"
+│       │       │   │   │   │       └── curve25519-dalek v5.1.0 (*)
+│       │       │   │   │   └── ed25519-dalek feature "zeroize"
+│       │       │   │   │       ├── ed25519-dalek v3.0.0 (*)
+│       │       │   │   │       └── curve25519-dalek feature "zeroize"
+│       │       │   │   │           └── curve25519-dalek v5.1.0 (*)
+│       │       │   │   ├── ed25519-dalek feature "hazmat"
+│       │       │   │   │   └── ed25519-dalek v3.0.0 (*)
+│       │       │   │   ├── ed25519-dalek feature "rand_core"
+│       │       │   │   │   ├── ed25519-dalek v3.0.0 (*)
+│       │       │   │   │   ├── ed25519-dalek feature "signature"
+│       │       │   │   │   │   └── ed25519-dalek v3.0.0 (*)
+│       │       │   │   │   ├── curve25519-dalek feature "rand_core"
+│       │       │   │   │   │   ├── curve25519-dalek v5.1.0 (*)
+│       │       │   │   │   │   ├── digest feature "rand_core"
+│       │       │   │   │   │   │   ├── digest v0.11.3 (*)
+│       │       │   │   │   │   │   └── crypto-common feature "rand_core" (*)
+│       │       │   │   │   │   └── curve25519-dalek feature "digest" (*)
+│       │       │   │   │   └── signature feature "rand_core"
+│       │       │   │   │       └── signature v3.0.0 (*)
+│       │       │   │   ├── sha2 feature "default"
+│       │       │   │   │   ├── sha2 v0.11.3 (*)
+│       │       │   │   │   ├── sha2 feature "alloc"
+│       │       │   │   │   │   ├── sha2 v0.11.3 (*)
+│       │       │   │   │   │   └── digest feature "alloc" (*)
+│       │       │   │   │   └── sha2 feature "oid"
+│       │       │   │   │       ├── sha2 v0.11.3 (*)
+│       │       │   │   │       └── digest feature "oid" (*)
+│       │       │   │   ├── sha2 feature "oid" (*)
+│       │       │   │   ├── hex feature "default"
+│       │       │   │   │   ├── hex v0.4.3
+│       │       │   │   │   └── hex feature "std"
+│       │       │   │   │       ├── hex v0.4.3
+│       │       │   │   │       └── hex feature "alloc"
+│       │       │   │   │           └── hex v0.4.3
+│       │       │   │   ├── hmac feature "default"
+│       │       │   │   │   └── hmac v0.13.0
+│       │       │   │   │       ├── digest feature "default" (*)
+│       │       │   │   │       └── digest feature "mac"
+│       │       │   │   │           └── digest v0.11.3 (*)
+│       │       │   │   ├── http feature "default"
+│       │       │   │   │   ├── http v1.5.0
+│       │       │   │   │   │   ├── bytes feature "default" (*)
+│       │       │   │   │   │   └── itoa feature "default"
+│       │       │   │   │   │       └── itoa v1.0.19
+│       │       │   │   │   └── http feature "std"
+│       │       │   │   │       └── http v1.5.0 (*)
+│       │       │   │   ├── md-5 feature "default"
+│       │       │   │   │   ├── md-5 v0.11.0
+│       │       │   │   │   │   ├── cfg-if feature "default" (*)
+│       │       │   │   │   │   └── digest feature "default" (*)
+│       │       │   │   │   ├── md-5 feature "alloc"
+│       │       │   │   │   │   ├── md-5 v0.11.0 (*)
+│       │       │   │   │   │   └── digest feature "alloc" (*)
+│       │       │   │   │   └── md-5 feature "oid"
+│       │       │   │   │       ├── md-5 v0.11.0 (*)
+│       │       │   │   │       └── digest feature "oid" (*)
+│       │       │   │   ├── md-5 feature "oid" (*)
+│       │       │   │   ├── p256 feature "default"
+│       │       │   │   │   ├── p256 v0.14.0
+│       │       │   │   │   │   ├── sha2 v0.11.3 (*)
+│       │       │   │   │   │   ├── ecdsa feature "der"
+│       │       │   │   │   │   │   └── ecdsa v0.17.0
+│       │       │   │   │   │   │       ├── spki v0.8.1 (*)
+│       │       │   │   │   │   │       ├── zeroize v1.9.2 (*)
+│       │       │   │   │   │   │       ├── digest feature "oid" (*)
+│       │       │   │   │   │   │       ├── der feature "default" (*)
+│       │       │   │   │   │   │       ├── signature feature "rand_core" (*)
+│       │       │   │   │   │   │       ├── elliptic-curve feature "sec1"
+│       │       │   │   │   │   │       │   └── elliptic-curve v0.14.3
+│       │       │   │   │   │   │       │       ├── ff v0.14.0
+│       │       │   │   │   │   │       │       │   ├── rand_core v0.10.1
+│       │       │   │   │   │   │       │       │   └── subtle feature "i128"
+│       │       │   │   │   │   │       │       │       └── subtle v2.6.1
+│       │       │   │   │   │   │       │       ├── group v0.14.0
+│       │       │   │   │   │   │       │       │   ├── ff v0.14.0 (*)
+│       │       │   │   │   │   │       │       │   ├── rand_core v0.10.1
+│       │       │   │   │   │   │       │       │   └── subtle v2.6.1
+│       │       │   │   │   │   │       │       ├── hkdf v0.13.0
+│       │       │   │   │   │   │       │       │   └── hmac feature "default" (*)
+│       │       │   │   │   │   │       │       ├── pkcs8 v0.11.0
+│       │       │   │   │   │   │       │       │   ├── der feature "default" (*)
+│       │       │   │   │   │   │       │       │   ├── der feature "oid" (*)
+│       │       │   │   │   │   │       │       │   └── spki feature "default" (*)
+│       │       │   │   │   │   │       │       ├── rand_core v0.10.1
+│       │       │   │   │   │   │       │       ├── subtle v2.6.1
+│       │       │   │   │   │   │       │       ├── zeroize v1.9.2 (*)
+│       │       │   │   │   │   │       │       ├── digest feature "default" (*)
+│       │       │   │   │   │   │       │       ├── hybrid-array feature "zeroize"
+│       │       │   │   │   │   │       │       │   └── hybrid-array v0.4.15 (*)
+│       │       │   │   │   │   │       │       ├── crypto-common feature "default" (*)
+│       │       │   │   │   │   │       │       ├── crypto-common feature "rand_core" (*)
+│       │       │   │   │   │   │       │       ├── pem-rfc7468 feature "alloc" (*)
+│       │       │   │   │   │   │       │       ├── pem-rfc7468 feature "default" (*)
+│       │       │   │   │   │   │       │       ├── crypto-bigint feature "hybrid-array"
+│       │       │   │   │   │   │       │       │   └── crypto-bigint v0.7.11 (*)
+│       │       │   │   │   │   │       │       ├── crypto-bigint feature "rand_core" (*)
+│       │       │   │   │   │   │       │       ├── crypto-bigint feature "subtle"
+│       │       │   │   │   │   │       │       │   ├── crypto-bigint v0.7.11 (*)
+│       │       │   │   │   │   │       │       │   ├── hybrid-array feature "subtle"
+│       │       │   │   │   │   │       │       │   │   └── hybrid-array v0.4.15 (*)
+│       │       │   │   │   │   │       │       │   └── ctutils feature "subtle"
+│       │       │   │   │   │   │       │       │       └── ctutils v0.4.8 (*)
+│       │       │   │   │   │   │       │       ├── crypto-bigint feature "zeroize"
+│       │       │   │   │   │   │       │       │   └── crypto-bigint v0.7.11 (*)
+│       │       │   │   │   │   │       │       ├── base16ct feature "default"
+│       │       │   │   │   │   │       │       │   └── base16ct v1.0.0
+│       │       │   │   │   │   │       │       ├── sec1 feature "ctutils"
+│       │       │   │   │   │   │       │       │   └── sec1 v0.8.1
+│       │       │   │   │   │   │       │       │       ├── base16ct v1.0.0
+│       │       │   │   │   │   │       │       │       ├── hybrid-array v0.4.15 (*)
+│       │       │   │   │   │   │       │       │       ├── subtle v2.6.1
+│       │       │   │   │   │   │       │       │       ├── zeroize v1.9.2 (*)
+│       │       │   │   │   │   │       │       │       ├── ctutils feature "default" (*)
+│       │       │   │   │   │   │       │       │       ├── der feature "default" (*)
+│       │       │   │   │   │   │       │       │       └── der feature "oid" (*)
+│       │       │   │   │   │   │       │       ├── sec1 feature "default"
+│       │       │   │   │   │   │       │       │   ├── sec1 v0.8.1 (*)
+│       │       │   │   │   │   │       │       │   ├── sec1 feature "der"
+│       │       │   │   │   │   │       │       │   │   ├── sec1 v0.8.1 (*)
+│       │       │   │   │   │   │       │       │   │   └── sec1 feature "zeroize"
+│       │       │   │   │   │   │       │       │   │       ├── sec1 v0.8.1 (*)
+│       │       │   │   │   │   │       │       │   │       └── der feature "zeroize"
+│       │       │   │   │   │   │       │       │   │           └── der v0.8.3 (*)
+│       │       │   │   │   │   │       │       │   └── sec1 feature "point"
+│       │       │   │   │   │   │       │       │       └── sec1 v0.8.1 (*)
+│       │       │   │   │   │   │       │       ├── sec1 feature "subtle"
+│       │       │   │   │   │   │       │       │   └── sec1 v0.8.1 (*)
+│       │       │   │   │   │   │       │       └── sec1 feature "zeroize" (*)
+│       │       │   │   │   │   │       └── rfc6979 feature "default"
+│       │       │   │   │   │   │           └── rfc6979 v0.6.0
+│       │       │   │   │   │   │               ├── crypto-bigint v0.7.11 (*)
+│       │       │   │   │   │   │               └── hmac v0.13.0 (*)
+│       │       │   │   │   │   ├── elliptic-curve feature "sec1" (*)
+│       │       │   │   │   │   ├── primefield feature "default"
+│       │       │   │   │   │   │   └── primefield v0.14.0
+│       │       │   │   │   │   │       ├── ff v0.14.0 (*)
+│       │       │   │   │   │   │       ├── rand_core v0.10.1
+│       │       │   │   │   │   │       ├── zeroize v1.9.2 (*)
+│       │       │   │   │   │   │       ├── subtle feature "const-generics" (*)
+│       │       │   │   │   │   │       ├── crypto-common feature "default" (*)
+│       │       │   │   │   │   │       ├── crypto-common feature "rand_core" (*)
+│       │       │   │   │   │   │       ├── crypto-bigint feature "hybrid-array" (*)
+│       │       │   │   │   │   │       ├── crypto-bigint feature "rand_core" (*)
+│       │       │   │   │   │   │       └── crypto-bigint feature "subtle" (*)
+│       │       │   │   │   │   └── primeorder feature "default"
+│       │       │   │   │   │       └── primeorder v0.14.0
+│       │       │   │   │   │           ├── wnaf v0.14.1
+│       │       │   │   │   │           │   ├── ff v0.14.0 (*)
+│       │       │   │   │   │           │   ├── group v0.14.0 (*)
+│       │       │   │   │   │           │   ├── primefield v0.14.0 (*)
+│       │       │   │   │   │           │   └── hybrid-array feature "default" (*)
+│       │       │   │   │   │           ├── elliptic-curve feature "arithmetic"
+│       │       │   │   │   │           │   ├── elliptic-curve v0.14.3 (*)
+│       │       │   │   │   │           │   └── elliptic-curve feature "group"
+│       │       │   │   │   │           │       ├── elliptic-curve v0.14.3 (*)
+│       │       │   │   │   │           │       └── elliptic-curve feature "ff"
+│       │       │   │   │   │           │           └── elliptic-curve v0.14.3 (*)
+│       │       │   │   │   │           ├── elliptic-curve feature "sec1" (*)
+│       │       │   │   │   │           └── primefield feature "default" (*)
+│       │       │   │   │   ├── p256 feature "arithmetic"
+│       │       │   │   │   │   ├── p256 v0.14.0 (*)
+│       │       │   │   │   │   └── elliptic-curve feature "arithmetic" (*)
+│       │       │   │   │   ├── p256 feature "ecdsa"
+│       │       │   │   │   │   ├── p256 v0.14.0 (*)
+│       │       │   │   │   │   ├── p256 feature "arithmetic" (*)
+│       │       │   │   │   │   ├── p256 feature "ecdsa-core"
+│       │       │   │   │   │   │   └── p256 v0.14.0 (*)
+│       │       │   │   │   │   ├── p256 feature "sha256"
+│       │       │   │   │   │   │   ├── p256 v0.14.0 (*)
+│       │       │   │   │   │   │   ├── p256 feature "digest"
+│       │       │   │   │   │   │   │   ├── p256 v0.14.0 (*)
+│       │       │   │   │   │   │   │   ├── p256 feature "ecdsa-core" (*)
+│       │       │   │   │   │   │   │   └── ecdsa feature "digest"
+│       │       │   │   │   │   │   │       ├── ecdsa v0.17.0 (*)
+│       │       │   │   │   │   │   │       ├── signature feature "digest"
+│       │       │   │   │   │   │   │       │   └── signature v3.0.0 (*)
+│       │       │   │   │   │   │   │       └── elliptic-curve feature "digest"
+│       │       │   │   │   │   │   │           └── elliptic-curve v0.14.3 (*)
+│       │       │   │   │   │   │   └── p256 feature "sha2"
+│       │       │   │   │   │   │       └── p256 v0.14.0 (*)
+│       │       │   │   │   │   └── ecdsa feature "algorithm"
+│       │       │   │   │   │       ├── ecdsa v0.17.0 (*)
+│       │       │   │   │   │       ├── ecdsa feature "digest" (*)
+│       │       │   │   │   │       └── elliptic-curve feature "arithmetic" (*)
+│       │       │   │   │   ├── p256 feature "pem"
+│       │       │   │   │   │   ├── p256 v0.14.0 (*)
+│       │       │   │   │   │   ├── p256 feature "ecdsa-core" (*)
+│       │       │   │   │   │   ├── p256 feature "pkcs8"
+│       │       │   │   │   │   │   ├── p256 v0.14.0 (*)
+│       │       │   │   │   │   │   ├── ecdsa feature "pkcs8"
+│       │       │   │   │   │   │   │   ├── ecdsa v0.17.0 (*)
+│       │       │   │   │   │   │   │   ├── ecdsa feature "der" (*)
+│       │       │   │   │   │   │   │   ├── ecdsa feature "digest" (*)
+│       │       │   │   │   │   │   │   └── elliptic-curve feature "pkcs8"
+│       │       │   │   │   │   │   │       └── elliptic-curve v0.14.3 (*)
+│       │       │   │   │   │   │   └── elliptic-curve feature "pkcs8" (*)
+│       │       │   │   │   │   ├── ecdsa feature "pem"
+│       │       │   │   │   │   │   ├── ecdsa v0.17.0 (*)
+│       │       │   │   │   │   │   ├── ecdsa feature "pkcs8" (*)
+│       │       │   │   │   │   │   └── elliptic-curve feature "pem"
+│       │       │   │   │   │   │       ├── elliptic-curve v0.14.3 (*)
+│       │       │   │   │   │   │       ├── elliptic-curve feature "alloc"
+│       │       │   │   │   │   │       │   ├── elliptic-curve v0.14.3 (*)
+│       │       │   │   │   │   │       │   ├── zeroize feature "alloc" (*)
+│       │       │   │   │   │   │       │   ├── hybrid-array feature "alloc"
+│       │       │   │   │   │   │       │   │   └── hybrid-array v0.4.15 (*)
+│       │       │   │   │   │   │       │   ├── base16ct feature "alloc"
+│       │       │   │   │   │   │       │   │   └── base16ct v1.0.0
+│       │       │   │   │   │   │       │   ├── ff feature "alloc"
+│       │       │   │   │   │   │       │   │   └── ff v0.14.0 (*)
+│       │       │   │   │   │   │       │   ├── group feature "alloc"
+│       │       │   │   │   │   │       │   │   └── group v0.14.0 (*)
+│       │       │   │   │   │   │       │   ├── pkcs8 feature "alloc"
+│       │       │   │   │   │   │       │   │   ├── pkcs8 v0.11.0 (*)
+│       │       │   │   │   │   │       │   │   ├── der feature "alloc" (*)
+│       │       │   │   │   │   │       │   │   ├── der feature "zeroize" (*)
+│       │       │   │   │   │   │       │   │   └── spki feature "alloc" (*)
+│       │       │   │   │   │   │       │   └── sec1 feature "alloc"
+│       │       │   │   │   │   │       │       ├── sec1 v0.8.1 (*)
+│       │       │   │   │   │   │       │       ├── zeroize feature "alloc" (*)
+│       │       │   │   │   │   │       │       └── der feature "alloc" (*)
+│       │       │   │   │   │   │       ├── elliptic-curve feature "arithmetic" (*)
+│       │       │   │   │   │   │       ├── elliptic-curve feature "pkcs8" (*)
+│       │       │   │   │   │   │       ├── elliptic-curve feature "sec1" (*)
+│       │       │   │   │   │   │       ├── pkcs8 feature "pem"
+│       │       │   │   │   │   │       │   ├── pkcs8 v0.11.0 (*)
+│       │       │   │   │   │   │       │   ├── der feature "pem"
+│       │       │   │   │   │   │       │   │   ├── der v0.8.3 (*)
+│       │       │   │   │   │   │       │   │   ├── der feature "alloc" (*)
+│       │       │   │   │   │   │       │   │   └── der feature "zeroize" (*)
+│       │       │   │   │   │   │       │   ├── spki feature "pem"
+│       │       │   │   │   │   │       │   │   ├── spki v0.8.1 (*)
+│       │       │   │   │   │   │       │   │   ├── der feature "pem" (*)
+│       │       │   │   │   │   │       │   │   └── spki feature "alloc" (*)
+│       │       │   │   │   │   │       │   └── pkcs8 feature "alloc" (*)
+│       │       │   │   │   │   │       └── sec1 feature "pem"
+│       │       │   │   │   │   │           ├── sec1 v0.8.1 (*)
+│       │       │   │   │   │   │           ├── der feature "pem" (*)
+│       │       │   │   │   │   │           ├── sec1 feature "alloc" (*)
+│       │       │   │   │   │   │           └── sec1 feature "der" (*)
+│       │       │   │   │   │   └── elliptic-curve feature "pem" (*)
+│       │       │   │   │   ├── p256 feature "precomputed-tables"
+│       │       │   │   │   │   ├── p256 v0.14.0 (*)
+│       │       │   │   │   │   ├── p256 feature "arithmetic" (*)
+│       │       │   │   │   │   ├── p256 feature "primeorder"
+│       │       │   │   │   │   │   └── p256 v0.14.0 (*)
+│       │       │   │   │   │   └── primeorder feature "basepoint-table"
+│       │       │   │   │   │       └── primeorder v0.14.0 (*)
+│       │       │   │   │   └── p256 feature "std"
+│       │       │   │   │       ├── p256 v0.14.0 (*)
+│       │       │   │   │       ├── p256 feature "alloc"
+│       │       │   │   │       │   ├── p256 v0.14.0 (*)
+│       │       │   │   │       │   ├── ecdsa feature "alloc"
+│       │       │   │   │       │   │   ├── ecdsa v0.17.0 (*)
+│       │       │   │   │       │   │   ├── spki feature "alloc" (*)
+│       │       │   │   │       │   │   ├── signature feature "alloc"
+│       │       │   │   │       │   │   │   └── signature v3.0.0 (*)
+│       │       │   │   │       │   │   ├── ecdsa feature "spki"
+│       │       │   │   │       │   │   │   └── ecdsa v0.17.0 (*)
+│       │       │   │   │       │   │   └── elliptic-curve feature "alloc" (*)
+│       │       │   │   │       │   ├── elliptic-curve feature "alloc" (*)
+│       │       │   │   │       │   └── primeorder feature "alloc"
+│       │       │   │   │       │       ├── primeorder v0.14.0 (*)
+│       │       │   │   │       │       └── elliptic-curve feature "alloc" (*)
+│       │       │   │   │       ├── p256 feature "getrandom"
+│       │       │   │   │       │   ├── p256 v0.14.0 (*)
+│       │       │   │   │       │   └── elliptic-curve feature "getrandom"
+│       │       │   │   │       │       ├── elliptic-curve v0.14.3 (*)
+│       │       │   │   │       │       ├── crypto-common feature "getrandom" (*)
+│       │       │   │   │       │       ├── crypto-bigint feature "getrandom"
+│       │       │   │   │       │       │   ├── crypto-bigint v0.7.11 (*)
+│       │       │   │   │       │       │   └── crypto-bigint feature "rand_core" (*)
+│       │       │   │   │       │       └── elliptic-curve feature "arithmetic" (*)
+│       │       │   │   │       ├── ecdsa feature "std"
+│       │       │   │   │       │   ├── ecdsa v0.17.0 (*)
+│       │       │   │   │       │   ├── ecdsa feature "alloc" (*)
+│       │       │   │   │       │   └── elliptic-curve feature "std"
+│       │       │   │   │       │       ├── elliptic-curve v0.14.3 (*)
+│       │       │   │   │       │       ├── elliptic-curve feature "alloc" (*)
+│       │       │   │   │       │       ├── pkcs8 feature "std"
+│       │       │   │   │       │       │   ├── pkcs8 v0.11.0 (*)
+│       │       │   │   │       │       │   ├── der feature "std" (*)
+│       │       │   │   │       │       │   ├── spki feature "std" (*)
+│       │       │   │   │       │       │   └── pkcs8 feature "alloc" (*)
+│       │       │   │   │       │       └── sec1 feature "std"
+│       │       │   │   │       │           ├── sec1 v0.8.1 (*)
+│       │       │   │   │       │           ├── der feature "std" (*)
+│       │       │   │   │       │           └── sec1 feature "alloc" (*)
+│       │       │   │   │       ├── elliptic-curve feature "std" (*)
+│       │       │   │   │       └── primeorder feature "std"
+│       │       │   │   │           ├── primeorder v0.14.0 (*)
+│       │       │   │   │           ├── elliptic-curve feature "std" (*)
+│       │       │   │   │           └── primeorder feature "alloc" (*)
+│       │       │   │   ├── p256 feature "ecdh"
+│       │       │   │   │   ├── p256 v0.14.0 (*)
+│       │       │   │   │   ├── p256 feature "arithmetic" (*)
+│       │       │   │   │   └── elliptic-curve feature "ecdh"
+│       │       │   │   │       ├── elliptic-curve v0.14.3 (*)
+│       │       │   │   │       ├── elliptic-curve feature "arithmetic" (*)
+│       │       │   │   │       └── elliptic-curve feature "digest" (*)
+│       │       │   │   ├── p384 feature "default"
+│       │       │   │   │   ├── p384 v0.14.0
+│       │       │   │   │   │   ├── sha2 v0.11.3 (*)
+│       │       │   │   │   │   ├── ecdsa feature "der" (*)
+│       │       │   │   │   │   ├── elliptic-curve feature "sec1" (*)
+│       │       │   │   │   │   ├── primefield feature "default" (*)
+│       │       │   │   │   │   └── primeorder feature "default" (*)
+│       │       │   │   │   ├── p384 feature "arithmetic"
+│       │       │   │   │   │   ├── p384 v0.14.0 (*)
+│       │       │   │   │   │   ├── elliptic-curve feature "arithmetic" (*)
+│       │       │   │   │   │   └── elliptic-curve feature "digest" (*)
+│       │       │   │   │   ├── p384 feature "ecdsa"
+│       │       │   │   │   │   ├── p384 v0.14.0 (*)
+│       │       │   │   │   │   ├── ecdsa feature "algorithm" (*)
+│       │       │   │   │   │   ├── p384 feature "arithmetic" (*)
+│       │       │   │   │   │   ├── p384 feature "ecdsa-core"
+│       │       │   │   │   │   │   └── p384 v0.14.0 (*)
+│       │       │   │   │   │   └── p384 feature "sha384"
+│       │       │   │   │   │       ├── p384 v0.14.0 (*)
+│       │       │   │   │   │       ├── p384 feature "digest"
+│       │       │   │   │   │       │   ├── p384 v0.14.0 (*)
+│       │       │   │   │   │       │   ├── ecdsa feature "digest" (*)
+│       │       │   │   │   │       │   └── p384 feature "ecdsa-core" (*)
+│       │       │   │   │   │       └── p384 feature "sha2"
+│       │       │   │   │   │           └── p384 v0.14.0 (*)
+│       │       │   │   │   ├── p384 feature "pem"
+│       │       │   │   │   │   ├── p384 v0.14.0 (*)
+│       │       │   │   │   │   ├── ecdsa feature "pem" (*)
+│       │       │   │   │   │   ├── elliptic-curve feature "pem" (*)
+│       │       │   │   │   │   ├── p384 feature "ecdsa-core" (*)
+│       │       │   │   │   │   └── p384 feature "pkcs8"
+│       │       │   │   │   │       ├── p384 v0.14.0 (*)
+│       │       │   │   │   │       ├── ecdsa feature "pkcs8" (*)
+│       │       │   │   │   │       ├── elliptic-curve feature "pkcs8" (*)
+│       │       │   │   │   │       └── p384 feature "ecdsa-core" (*)
+│       │       │   │   │   ├── p384 feature "precomputed-tables"
+│       │       │   │   │   │   ├── p384 v0.14.0 (*)
+│       │       │   │   │   │   ├── primeorder feature "basepoint-table" (*)
+│       │       │   │   │   │   ├── p384 feature "arithmetic" (*)
+│       │       │   │   │   │   └── p384 feature "primeorder"
+│       │       │   │   │   │       └── p384 v0.14.0 (*)
+│       │       │   │   │   └── p384 feature "std"
+│       │       │   │   │       ├── p384 v0.14.0 (*)
+│       │       │   │   │       ├── ecdsa feature "std" (*)
+│       │       │   │   │       ├── elliptic-curve feature "std" (*)
+│       │       │   │   │       ├── primeorder feature "std" (*)
+│       │       │   │   │       ├── p384 feature "alloc"
+│       │       │   │   │       │   ├── p384 v0.14.0 (*)
+│       │       │   │   │       │   ├── ecdsa feature "alloc" (*)
+│       │       │   │   │       │   ├── elliptic-curve feature "alloc" (*)
+│       │       │   │   │       │   └── primeorder feature "alloc" (*)
+│       │       │   │   │       └── p384 feature "getrandom"
+│       │       │   │   │           ├── p384 v0.14.0 (*)
+│       │       │   │   │           ├── ecdsa feature "getrandom"
+│       │       │   │   │           │   ├── ecdsa v0.17.0 (*)
+│       │       │   │   │           │   └── elliptic-curve feature "getrandom" (*)
+│       │       │   │   │           └── elliptic-curve feature "getrandom" (*)
+│       │       │   │   ├── p384 feature "ecdh"
+│       │       │   │   │   ├── p384 v0.14.0 (*)
+│       │       │   │   │   ├── elliptic-curve feature "ecdh" (*)
+│       │       │   │   │   └── p384 feature "arithmetic" (*)
+│       │       │   │   ├── p521 feature "default"
+│       │       │   │   │   ├── p521 v0.14.0
+│       │       │   │   │   │   ├── sha2 v0.11.3 (*)
+│       │       │   │   │   │   ├── ecdsa feature "der" (*)
+│       │       │   │   │   │   ├── elliptic-curve feature "sec1" (*)
+│       │       │   │   │   │   ├── base16ct feature "default" (*)
+│       │       │   │   │   │   ├── primefield feature "default" (*)
+│       │       │   │   │   │   └── primeorder feature "default" (*)
+│       │       │   │   │   ├── p521 feature "arithmetic"
+│       │       │   │   │   │   └── p521 v0.14.0 (*)
+│       │       │   │   │   ├── p521 feature "ecdsa"
+│       │       │   │   │   │   ├── p521 v0.14.0 (*)
+│       │       │   │   │   │   ├── ecdsa feature "algorithm" (*)
+│       │       │   │   │   │   ├── p521 feature "arithmetic" (*)
+│       │       │   │   │   │   ├── p521 feature "ecdsa-core"
+│       │       │   │   │   │   │   └── p521 v0.14.0 (*)
+│       │       │   │   │   │   └── p521 feature "sha512"
+│       │       │   │   │   │       ├── p521 v0.14.0 (*)
+│       │       │   │   │   │       └── p521 feature "digest"
+│       │       │   │   │   │           ├── p521 v0.14.0 (*)
+│       │       │   │   │   │           ├── ecdsa feature "digest" (*)
+│       │       │   │   │   │           └── p521 feature "ecdsa-core" (*)
+│       │       │   │   │   ├── p521 feature "pem"
+│       │       │   │   │   │   ├── p521 v0.14.0 (*)
+│       │       │   │   │   │   ├── elliptic-curve feature "pem" (*)
+│       │       │   │   │   │   └── p521 feature "pkcs8"
+│       │       │   │   │   │       ├── p521 v0.14.0 (*)
+│       │       │   │   │   │       ├── ecdsa feature "pkcs8" (*)
+│       │       │   │   │   │       └── elliptic-curve feature "pkcs8" (*)
+│       │       │   │   │   ├── p521 feature "precomputed-tables"
+│       │       │   │   │   │   ├── p521 v0.14.0 (*)
+│       │       │   │   │   │   ├── primeorder feature "basepoint-table" (*)
+│       │       │   │   │   │   ├── p521 feature "arithmetic" (*)
+│       │       │   │   │   │   └── p521 feature "primeorder"
+│       │       │   │   │   │       └── p521 v0.14.0 (*)
+│       │       │   │   │   └── p521 feature "std"
+│       │       │   │   │       ├── p521 v0.14.0 (*)
+│       │       │   │   │       ├── ecdsa feature "std" (*)
+│       │       │   │   │       ├── elliptic-curve feature "std" (*)
+│       │       │   │   │       ├── primeorder feature "std" (*)
+│       │       │   │   │       ├── p521 feature "alloc"
+│       │       │   │   │       │   ├── p521 v0.14.0 (*)
+│       │       │   │   │       │   ├── ecdsa feature "alloc" (*)
+│       │       │   │   │       │   ├── elliptic-curve feature "alloc" (*)
+│       │       │   │   │       │   └── primeorder feature "alloc" (*)
+│       │       │   │   │       └── p521 feature "getrandom"
+│       │       │   │   │           ├── p521 v0.14.0 (*)
+│       │       │   │   │           ├── ecdsa feature "getrandom" (*)
+│       │       │   │   │           └── elliptic-curve feature "getrandom" (*)
+│       │       │   │   ├── p521 feature "ecdh"
+│       │       │   │   │   ├── p521 v0.14.0 (*)
+│       │       │   │   │   ├── elliptic-curve feature "ecdh" (*)
+│       │       │   │   │   └── p521 feature "arithmetic" (*)
+│       │       │   │   ├── pbkdf2 feature "default"
+│       │       │   │   │   ├── pbkdf2 v0.13.0
+│       │       │   │   │   │   ├── hmac v0.13.0 (*)
+│       │       │   │   │   │   ├── digest feature "default" (*)
+│       │       │   │   │   │   └── digest feature "mac" (*)
+│       │       │   │   │   └── pbkdf2 feature "hmac"
+│       │       │   │   │       └── pbkdf2 v0.13.0 (*)
+│       │       │   │   ├── picky-asn1 feature "default"
+│       │       │   │   │   └── picky-asn1 v0.10.2
+│       │       │   │   │       ├── zeroize feature "default" (*)
+│       │       │   │   │       ├── oid feature "serde_support"
+│       │       │   │   │       │   ├── oid v0.2.1
+│       │       │   │   │       │   │   └── serde v1.0.229
+│       │       │   │   │       │   │       ├── serde_core feature "result"
+│       │       │   │   │       │   │       │   └── serde_core v1.0.229
+│       │       │   │   │       │   │       └── serde_derive feature "default"
+│       │       │   │   │       │   │           └── serde_derive v1.0.229 (proc-macro)
+│       │       │   │   │       │   │               ├── proc-macro2 feature "proc-macro" (*)
+│       │       │   │   │       │   │               ├── quote feature "proc-macro" (*)
+│       │       │   │   │       │   │               ├── syn feature "clone-impls" (*)
+│       │       │   │   │       │   │               ├── syn feature "derive" (*)
+│       │       │   │   │       │   │               ├── syn feature "parsing" (*)
+│       │       │   │   │       │   │               ├── syn feature "printing" (*)
+│       │       │   │   │       │   │               └── syn feature "proc-macro" (*)
+│       │       │   │   │       │   └── oid feature "serde"
+│       │       │   │   │       │       └── oid v0.2.1 (*)
+│       │       │   │   │       ├── serde feature "derive"
+│       │       │   │   │       │   ├── serde v1.0.229 (*)
+│       │       │   │   │       │   └── serde feature "serde_derive"
+│       │       │   │   │       │       └── serde v1.0.229 (*)
+│       │       │   │   │       ├── serde_bytes feature "default"
+│       │       │   │   │       │   ├── serde_bytes v0.11.19
+│       │       │   │   │       │   │   └── serde_core v1.0.229
+│       │       │   │   │       │   └── serde_bytes feature "std"
+│       │       │   │   │       │       ├── serde_bytes v0.11.19 (*)
+│       │       │   │   │       │       └── serde_core feature "std"
+│       │       │   │   │       │           └── serde_core v1.0.229
+│       │       │   │   │       └── time feature "default"
+│       │       │   │   │           ├── time v0.3.55
+│       │       │   │   │           │   ├── powerfmt v0.2.1
+│       │       │   │   │           │   ├── deranged feature "default"
+│       │       │   │   │           │   │   └── deranged v0.5.9
+│       │       │   │   │           │   ├── num-conv feature "default"
+│       │       │   │   │           │   │   └── num-conv v0.2.2
+│       │       │   │   │           │   └── time-core feature "default"
+│       │       │   │   │           │       └── time-core v0.1.9
+│       │       │   │   │           └── time feature "std"
+│       │       │   │   │               ├── time v0.3.55 (*)
+│       │       │   │   │               └── time feature "alloc"
+│       │       │   │   │                   └── time v0.3.55 (*)
+│       │       │   │   ├── picky-asn1 feature "zeroize"
+│       │       │   │   │   └── picky-asn1 v0.10.2 (*)
+│       │       │   │   ├── serde feature "default"
+│       │       │   │   │   ├── serde v1.0.229 (*)
+│       │       │   │   │   └── serde feature "std"
+│       │       │   │   │       ├── serde v1.0.229 (*)
+│       │       │   │   │       └── serde_core feature "std" (*)
+│       │       │   │   ├── serde feature "derive" (*)
+│       │       │   │   ├── picky-asn1-der feature "default"
+│       │       │   │   │   └── picky-asn1-der v0.5.7
+│       │       │   │   │       ├── picky-asn1 feature "default" (*)
+│       │       │   │   │       ├── serde feature "derive" (*)
+│       │       │   │   │       └── serde_bytes feature "default" (*)
+│       │       │   │   ├── picky-asn1-x509 feature "default"
+│       │       │   │   │   └── picky-asn1-x509 v0.15.6
+│       │       │   │   │       ├── zeroize feature "default" (*)
+│       │       │   │   │       ├── crypto-bigint feature "alloc"
+│       │       │   │   │       │   └── crypto-bigint v0.7.11 (*)
+│       │       │   │   │       ├── picky-asn1 feature "default" (*)
+│       │       │   │   │       ├── oid feature "default"
+│       │       │   │   │       │   ├── oid v0.2.1 (*)
+│       │       │   │   │       │   └── oid feature "std"
+│       │       │   │   │       │       └── oid v0.2.1 (*)
+│       │       │   │   │       ├── oid feature "serde_support" (*)
+│       │       │   │   │       ├── serde feature "default" (*)
+│       │       │   │   │       ├── serde feature "derive" (*)
+│       │       │   │   │       ├── picky-asn1-der feature "default" (*)
+│       │       │   │   │       ├── base64 feature "default"
+│       │       │   │   │       │   ├── base64 v0.23.1
+│       │       │   │   │       │   ├── base64 feature "simd-unsafe"
+│       │       │   │   │       │   │   └── base64 v0.23.1
+│       │       │   │   │       │   └── base64 feature "std"
+│       │       │   │   │       │       ├── base64 v0.23.1
+│       │       │   │   │       │       └── base64 feature "alloc"
+│       │       │   │   │       │           └── base64 v0.23.1
+│       │       │   │   │       └── widestring feature "alloc"
+│       │       │   │   │           └── widestring v1.2.1
+│       │       │   │   ├── picky-asn1-x509 feature "legacy"
+│       │       │   │   │   ├── picky-asn1-x509 v0.15.6 (*)
+│       │       │   │   │   └── picky-asn1-x509 feature "crypto-bigint"
+│       │       │   │   │       └── picky-asn1-x509 v0.15.6 (*)
+│       │       │   │   ├── picky-asn1-x509 feature "zeroize"
+│       │       │   │   │   ├── picky-asn1-x509 v0.15.6 (*)
+│       │       │   │   │   └── picky-asn1 feature "zeroize" (*)
+│       │       │   │   ├── pkcs1 feature "default"
+│       │       │   │   │   └── pkcs1 v0.8.0-rc.4
+│       │       │   │   │       ├── der feature "default" (*)
+│       │       │   │   │       ├── der feature "oid" (*)
+│       │       │   │   │       └── spki feature "default" (*)
+│       │       │   │   ├── rand feature "default"
+│       │       │   │   │   ├── rand v0.10.4
+│       │       │   │   │   │   ├── rand_core v0.10.1
+│       │       │   │   │   │   ├── getrandom feature "default" (*)
+│       │       │   │   │   │   └── chacha20 feature "rng"
+│       │       │   │   │   │       └── chacha20 v0.10.2
+│       │       │   │   │   │           ├── rand_core v0.10.1
+│       │       │   │   │   │           ├── cfg-if feature "default" (*)
+│       │       │   │   │   │           └── cpufeatures feature "default" (*)
+│       │       │   │   │   ├── rand feature "std"
+│       │       │   │   │   │   ├── rand v0.10.4 (*)
+│       │       │   │   │   │   ├── getrandom feature "std"
+│       │       │   │   │   │   │   └── getrandom v0.4.3 (*)
+│       │       │   │   │   │   └── rand feature "alloc"
+│       │       │   │   │   │       └── rand v0.10.4 (*)
+│       │       │   │   │   ├── rand feature "std_rng"
+│       │       │   │   │   │   └── rand v0.10.4 (*)
+│       │       │   │   │   ├── rand feature "sys_rng"
+│       │       │   │   │   │   ├── rand v0.10.4 (*)
+│       │       │   │   │   │   ├── getrandom feature "sys_rng" (*)
+│       │       │   │   │   │   └── rand feature "getrandom"
+│       │       │   │   │   │       └── rand v0.10.4 (*)
+│       │       │   │   │   └── rand feature "thread_rng"
+│       │       │   │   │       ├── rand v0.10.4 (*)
+│       │       │   │   │       ├── rand feature "std" (*)
+│       │       │   │   │       ├── rand feature "std_rng" (*)
+│       │       │   │   │       └── rand feature "sys_rng" (*)
+│       │       │   │   ├── rc2 feature "default"
+│       │       │   │   │   └── rc2 v0.9.0
+│       │       │   │   │       └── cipher feature "default" (*)
+│       │       │   │   ├── rsa feature "default"
+│       │       │   │   │   ├── rsa v0.10.0-rc.18
+│       │       │   │   │   │   ├── const-oid v0.10.3
+│       │       │   │   │   │   ├── crypto-primes v0.7.2
+│       │       │   │   │   │   │   ├── rand_core v0.10.1
+│       │       │   │   │   │   │   └── crypto-bigint feature "rand_core" (*)
+│       │       │   │   │   │   ├── rand_core v0.10.1
+│       │       │   │   │   │   ├── zeroize feature "alloc" (*)
+│       │       │   │   │   │   ├── zeroize feature "default" (*)
+│       │       │   │   │   │   ├── digest feature "alloc" (*)
+│       │       │   │   │   │   ├── digest feature "oid" (*)
+│       │       │   │   │   │   ├── spki feature "alloc" (*)
+│       │       │   │   │   │   ├── crypto-bigint feature "alloc" (*)
+│       │       │   │   │   │   ├── crypto-bigint feature "zeroize" (*)
+│       │       │   │   │   │   ├── signature feature "alloc" (*)
+│       │       │   │   │   │   ├── signature feature "digest" (*)
+│       │       │   │   │   │   ├── signature feature "rand_core" (*)
+│       │       │   │   │   │   ├── pkcs8 feature "alloc" (*)
+│       │       │   │   │   │   ├── pkcs8 feature "pem" (*)
+│       │       │   │   │   │   ├── pkcs1 feature "alloc"
+│       │       │   │   │   │   │   ├── pkcs1 v0.8.0-rc.4 (*)
+│       │       │   │   │   │   │   ├── der feature "alloc" (*)
+│       │       │   │   │   │   │   └── pkcs1 feature "zeroize"
+│       │       │   │   │   │   │       ├── pkcs1 v0.8.0-rc.4 (*)
+│       │       │   │   │   │   │       └── der feature "zeroize" (*)
+│       │       │   │   │   │   └── pkcs1 feature "pem"
+│       │       │   │   │   │       ├── pkcs1 v0.8.0-rc.4 (*)
+│       │       │   │   │   │       ├── der feature "pem" (*)
+│       │       │   │   │   │       └── pkcs1 feature "alloc" (*)
+│       │       │   │   │   ├── rsa feature "encoding"
+│       │       │   │   │   │   └── rsa v0.10.0-rc.18 (*)
+│       │       │   │   │   └── rsa feature "std"
+│       │       │   │   │       ├── rsa v0.10.0-rc.18 (*)
+│       │       │   │   │       ├── pkcs8 feature "std" (*)
+│       │       │   │   │       └── pkcs1 feature "std"
+│       │       │   │   │           ├── pkcs1 v0.8.0-rc.4 (*)
+│       │       │   │   │           ├── der feature "std" (*)
+│       │       │   │   │           └── pkcs1 feature "alloc" (*)
+│       │       │   │   ├── rsa feature "std" (*)
+│       │       │   │   ├── serde_json feature "default"
+│       │       │   │   │   ├── serde_json v1.0.154
+│       │       │   │   │   │   ├── memchr v2.8.3
+│       │       │   │   │   │   ├── serde_core v1.0.229
+│       │       │   │   │   │   ├── itoa feature "default" (*)
+│       │       │   │   │   │   └── zmij feature "default"
+│       │       │   │   │   │       └── zmij v1.0.23
+│       │       │   │   │   └── serde_json feature "std"
+│       │       │   │   │       ├── serde_json v1.0.154 (*)
+│       │       │   │   │       ├── memchr feature "std" (*)
+│       │       │   │   │       └── serde_core feature "std" (*)
+│       │       │   │   ├── sha3 feature "default"
+│       │       │   │   │   ├── sha3 v0.12.0
+│       │       │   │   │   │   ├── digest v0.11.3 (*)
+│       │       │   │   │   │   ├── keccak feature "default"
+│       │       │   │   │   │   │   └── keccak v0.2.2
+│       │       │   │   │   │   │       └── cfg-if feature "default" (*)
+│       │       │   │   │   │   └── sponge-cursor feature "default"
+│       │       │   │   │   │       └── sponge-cursor v0.1.0
+│       │       │   │   │   ├── sha3 feature "alloc"
+│       │       │   │   │   │   ├── sha3 v0.12.0 (*)
+│       │       │   │   │   │   └── digest feature "alloc" (*)
+│       │       │   │   │   └── sha3 feature "oid"
+│       │       │   │   │       ├── sha3 v0.12.0 (*)
+│       │       │   │   │       └── digest feature "oid" (*)
+│       │       │   │   ├── sha3 feature "oid" (*)
+│       │       │   │   ├── x25519-dalek feature "default"
+│       │       │   │   │   ├── x25519-dalek v3.0.0
+│       │       │   │   │   │   ├── curve25519-dalek v5.1.0 (*)
+│       │       │   │   │   │   ├── rand_core v0.10.1
+│       │       │   │   │   │   └── zeroize v1.9.2 (*)
+│       │       │   │   │   ├── x25519-dalek feature "precomputed-tables"
+│       │       │   │   │   │   ├── x25519-dalek v3.0.0 (*)
+│       │       │   │   │   │   └── curve25519-dalek feature "precomputed-tables" (*)
+│       │       │   │   │   └── x25519-dalek feature "zeroize"
+│       │       │   │   │       ├── x25519-dalek v3.0.0 (*)
+│       │       │   │   │       └── curve25519-dalek feature "zeroize" (*)
+│       │       │   │   └── x25519-dalek feature "static_secrets"
+│       │       │   │       └── x25519-dalek v3.0.0 (*)
+│       │       │   ├── picky feature "http_signature"
+│       │       │   │   └── picky v7.0.0-rc.26 (*)
+│       │       │   ├── picky feature "http_trait_impl"
+│       │       │   │   └── picky v7.0.0-rc.26 (*)
+│       │       │   ├── picky feature "jose"
+│       │       │   │   └── picky v7.0.0-rc.26 (*)
+│       │       │   ├── picky feature "pkcs12"
+│       │       │   │   ├── picky v7.0.0-rc.26 (*)
+│       │       │   │   ├── picky feature "x509"
+│       │       │   │   │   └── picky v7.0.0-rc.26 (*)
+│       │       │   │   └── picky-asn1-x509 feature "pkcs12"
+│       │       │   │       └── picky-asn1-x509 v0.15.6 (*)
+│       │       │   └── picky feature "x509" (*)
+│       │       ├── picky-asn1-der feature "default" (*)
+│       │       ├── picky-asn1-x509 feature "default" (*)
+│       │       ├── serde_json feature "default" (*)
+│       │       ├── rand feature "default"
+│       │       │   ├── rand v0.9.5
+│       │       │   │   ├── rand_chacha v0.9.0
+│       │       │   │   │   ├── ppv-lite86 feature "simd"
+│       │       │   │   │   │   └── ppv-lite86 v0.2.21
+│       │       │   │   │   │       ├── zerocopy feature "default"
+│       │       │   │   │   │       │   └── zerocopy v0.8.66
+│       │       │   │   │   │       └── zerocopy feature "simd"
+│       │       │   │   │   │           └── zerocopy v0.8.66
+│       │       │   │   │   └── rand_core feature "default"
+│       │       │   │   │       └── rand_core v0.9.5
+│       │       │   │   │           └── getrandom feature "default"
+│       │       │   │   │               └── getrandom v0.3.4
+│       │       │   │   │                   └── cfg-if feature "default" (*)
+│       │       │   │   └── rand_core v0.9.5 (*)
+│       │       │   ├── rand feature "os_rng"
+│       │       │   │   ├── rand v0.9.5 (*)
+│       │       │   │   └── rand_core feature "os_rng"
+│       │       │   │       └── rand_core v0.9.5 (*)
+│       │       │   ├── rand feature "small_rng"
+│       │       │   │   └── rand v0.9.5 (*)
+│       │       │   ├── rand feature "std"
+│       │       │   │   ├── rand v0.9.5 (*)
+│       │       │   │   ├── rand feature "alloc"
+│       │       │   │   │   └── rand v0.9.5 (*)
+│       │       │   │   ├── rand_chacha feature "std"
+│       │       │   │   │   ├── rand_chacha v0.9.0 (*)
+│       │       │   │   │   ├── ppv-lite86 feature "std"
+│       │       │   │   │   │   └── ppv-lite86 v0.2.21 (*)
+│       │       │   │   │   └── rand_core feature "std"
+│       │       │   │   │       ├── rand_core v0.9.5 (*)
+│       │       │   │   │       └── getrandom feature "std"
+│       │       │   │   │           └── getrandom v0.3.4 (*)
+│       │       │   │   └── rand_core feature "std" (*)
+│       │       │   ├── rand feature "std_rng"
+│       │       │   │   └── rand v0.9.5 (*)
+│       │       │   └── rand feature "thread_rng"
+│       │       │       ├── rand v0.9.5 (*)
+│       │       │       ├── rand feature "os_rng" (*)
+│       │       │       ├── rand feature "std" (*)
+│       │       │       └── rand feature "std_rng" (*)
+│       │       ├── rand feature "std" (*)
+│       │       ├── sspi feature "default"
+│       │       │   ├── sspi v0.23.0
+│       │       │   │   ├── picky v7.0.0-rc.26 (*)
+│       │       │   │   ├── rsa v0.10.0-rc.18 (*)
+│       │       │   │   ├── sha1 v0.11.0 (*)
+│       │       │   │   ├── bitflags feature "default" (*)
+│       │       │   │   ├── byteorder feature "default" (*)
+│       │       │   │   ├── num-traits feature "default" (*)
+│       │       │   │   ├── cfg-if feature "default" (*)
+│       │       │   │   ├── num-derive feature "default" (*)
+│       │       │   │   ├── zeroize feature "default" (*)
+│       │       │   │   ├── zeroize feature "zeroize_derive"
+│       │       │   │   │   └── zeroize v1.9.2 (*)
+│       │       │   │   ├── rand_core feature "default" (*)
+│       │       │   │   ├── crypto-bigint feature "alloc" (*)
+│       │       │   │   ├── sha2 feature "default" (*)
+│       │       │   │   ├── hmac feature "default" (*)
+│       │       │   │   ├── md-5 feature "default" (*)
+│       │       │   │   ├── picky-asn1 feature "default" (*)
+│       │       │   │   ├── picky-asn1 feature "time_conversion"
+│       │       │   │   │   ├── picky-asn1 v0.10.2 (*)
+│       │       │   │   │   └── picky-asn1 feature "time"
+│       │       │   │   │       └── picky-asn1 v0.10.2 (*)
+│       │       │   │   ├── oid feature "default" (*)
+│       │       │   │   ├── serde feature "default" (*)
+│       │       │   │   ├── time feature "default" (*)
+│       │       │   │   ├── time feature "std" (*)
+│       │       │   │   ├── picky-asn1-der feature "default" (*)
+│       │       │   │   ├── picky-asn1-x509 feature "default" (*)
+│       │       │   │   ├── picky-asn1-x509 feature "pkcs7"
+│       │       │   │   │   ├── picky-asn1-x509 v0.15.6 (*)
+│       │       │   │   │   └── picky-asn1-x509 feature "widestring"
+│       │       │   │   │       └── picky-asn1-x509 v0.15.6 (*)
+│       │       │   │   ├── widestring feature "default"
+│       │       │   │   │   ├── widestring v1.2.1
+│       │       │   │   │   └── widestring feature "std"
+│       │       │   │   │       ├── widestring v1.2.1
+│       │       │   │   │       └── widestring feature "alloc" (*)
+│       │       │   │   ├── rand feature "default" (*)
+│       │       │   │   ├── getrandom feature "default" (*)
+│       │       │   │   ├── async-recursion feature "default"
+│       │       │   │   │   └── async-recursion v1.2.0 (proc-macro)
+│       │       │   │   │       ├── proc-macro2 v1.0.107 (*)
+│       │       │   │   │       ├── quote v1.0.47 (*)
+│       │       │   │   │       ├── syn feature "clone-impls" (*)
+│       │       │   │   │       ├── syn feature "full"
+│       │       │   │   │       │   └── syn v3.0.10 (*)
+│       │       │   │   │       ├── syn feature "parsing" (*)
+│       │       │   │   │       ├── syn feature "printing" (*)
+│       │       │   │   │       ├── syn feature "proc-macro" (*)
+│       │       │   │   │       └── syn feature "visit-mut"
+│       │       │   │   │           └── syn v3.0.10 (*)
+│       │       │   │   ├── bytemuck feature "default"
+│       │       │   │   │   └── bytemuck v1.25.2
+│       │       │   │   ├── crypto-mac feature "default"
+│       │       │   │   │   └── crypto-mac v0.11.0
+│       │       │   │   │       ├── subtle v2.6.1
+│       │       │   │   │       └── generic-array feature "default" (*)
+│       │       │   │   ├── cryptoki feature "default"
+│       │       │   │   │   └── cryptoki v0.12.1
+│       │       │   │   │       ├── bitflags feature "default" (*)
+│       │       │   │   │       ├── cryptoki-sys feature "default"
+│       │       │   │   │       │   └── cryptoki-sys v0.5.0
+│       │       │   │   │       │       └── libloading feature "default"
+│       │       │   │   │       │           └── libloading v0.8.9
+│       │       │   │   │       │               └── windows-link feature "default"
+│       │       │   │   │       │                   └── windows-link v0.2.1
+│       │       │   │   │       ├── libloading feature "default" (*)
+│       │       │   │   │       ├── log feature "default"
+│       │       │   │   │       │   └── log v0.4.35
+│       │       │   │   │       └── secrecy feature "default"
+│       │       │   │   │           └── secrecy v0.10.3
+│       │       │   │   │               └── zeroize feature "alloc" (*)
+│       │       │   │   ├── md4 feature "default"
+│       │       │   │   │   ├── md4 v0.11.0
+│       │       │   │   │   │   └── digest feature "default" (*)
+│       │       │   │   │   ├── md4 feature "alloc"
+│       │       │   │   │   │   ├── md4 v0.11.0 (*)
+│       │       │   │   │   │   └── digest feature "alloc" (*)
+│       │       │   │   │   └── md4 feature "oid"
+│       │       │   │   │       ├── md4 v0.11.0 (*)
+│       │       │   │   │       └── digest feature "oid" (*)
+│       │       │   │   ├── picky-krb feature "default"
+│       │       │   │   │   └── picky-krb v0.12.4
+│       │       │   │   │       ├── byteorder feature "default" (*)
+│       │       │   │   │       ├── thiserror feature "default" (*)
+│       │       │   │   │       ├── sha1 feature "default" (*)
+│       │       │   │   │       ├── rand_core feature "default" (*)
+│       │       │   │   │       ├── aes feature "default" (*)
+│       │       │   │   │       ├── cipher feature "default" (*)
+│       │       │   │   │       ├── inout feature "default" (*)
+│       │       │   │   │       ├── block-padding feature "default" (*)
+│       │       │   │   │       ├── cbc feature "default" (*)
+│       │       │   │   │       ├── crypto-bigint feature "alloc" (*)
+│       │       │   │   │       ├── crypto-bigint feature "default" (*)
+│       │       │   │   │       ├── des feature "default" (*)
+│       │       │   │   │       ├── hmac feature "default" (*)
+│       │       │   │   │       ├── pbkdf2 feature "default" (*)
+│       │       │   │   │       ├── picky-asn1 feature "default" (*)
+│       │       │   │   │       ├── oid feature "default" (*)
+│       │       │   │   │       ├── serde feature "default" (*)
+│       │       │   │   │       ├── serde feature "derive" (*)
+│       │       │   │   │       ├── picky-asn1-der feature "default" (*)
+│       │       │   │   │       ├── picky-asn1-x509 feature "default" (*)
+│       │       │   │   │       ├── rand feature "default" (*)
+│       │       │   │   │       └── uuid feature "serde"
+│       │       │   │   │           └── uuid v1.29.3
+│       │       │   │   │               ├── serde_core v1.0.229
+│       │       │   │   │               └── getrandom feature "default" (*)
+│       │       │   │   ├── uuid feature "default"
+│       │       │   │   │   ├── uuid v1.29.3 (*)
+│       │       │   │   │   └── uuid feature "std"
+│       │       │   │   │       └── uuid v1.29.3 (*)
+│       │       │   │   ├── uuid feature "v4"
+│       │       │   │   │   ├── uuid v1.29.3 (*)
+│       │       │   │   │   └── uuid feature "rng"
+│       │       │   │   │       └── uuid v1.29.3 (*)
+│       │       │   │   ├── tracing feature "default"
+│       │       │   │   │   ├── tracing v0.1.44
+│       │       │   │   │   │   ├── tracing-core v0.1.36
+│       │       │   │   │   │   │   └── once_cell feature "default"
+│       │       │   │   │   │   │       ├── once_cell v1.21.4
+│       │       │   │   │   │   │       └── once_cell feature "std"
+│       │       │   │   │   │   │           ├── once_cell v1.21.4
+│       │       │   │   │   │   │           └── once_cell feature "alloc"
+│       │       │   │   │   │   │               ├── once_cell v1.21.4
+│       │       │   │   │   │   │               └── once_cell feature "race"
+│       │       │   │   │   │   │                   └── once_cell v1.21.4
+│       │       │   │   │   │   ├── log feature "default" (*)
+│       │       │   │   │   │   ├── pin-project-lite feature "default"
+│       │       │   │   │   │   │   └── pin-project-lite v0.2.18
+│       │       │   │   │   │   └── tracing-attributes feature "default"
+│       │       │   │   │   │       └── tracing-attributes v0.1.31 (proc-macro)
+│       │       │   │   │   │           ├── proc-macro2 feature "default" (*)
+│       │       │   │   │   │           ├── quote feature "default" (*)
+│       │       │   │   │   │           ├── syn feature "clone-impls" (*)
+│       │       │   │   │   │           ├── syn feature "extra-traits" (*)
+│       │       │   │   │   │           ├── syn feature "full" (*)
+│       │       │   │   │   │           ├── syn feature "parsing" (*)
+│       │       │   │   │   │           ├── syn feature "printing" (*)
+│       │       │   │   │   │           ├── syn feature "proc-macro" (*)
+│       │       │   │   │   │           └── syn feature "visit-mut"
+│       │       │   │   │   │               └── syn v2.0.119 (*)
+│       │       │   │   │   ├── tracing feature "attributes"
+│       │       │   │   │   │   ├── tracing v0.1.44 (*)
+│       │       │   │   │   │   └── tracing feature "tracing-attributes"
+│       │       │   │   │   │       └── tracing v0.1.44 (*)
+│       │       │   │   │   └── tracing feature "std"
+│       │       │   │   │       ├── tracing v0.1.44 (*)
+│       │       │   │   │       └── tracing-core feature "std"
+│       │       │   │   │           ├── tracing-core v0.1.36 (*)
+│       │       │   │   │           └── tracing-core feature "once_cell"
+│       │       │   │   │               └── tracing-core v0.1.36 (*)
+│       │       │   │   ├── url feature "default"
+│       │       │   │   │   ├── url v2.5.9
+│       │       │   │   │   │   ├── form_urlencoded feature "alloc"
+│       │       │   │   │   │   │   ├── form_urlencoded v1.2.3
+│       │       │   │   │   │   │   │   └── percent-encoding v2.3.2
+│       │       │   │   │   │   │   └── percent-encoding feature "alloc"
+│       │       │   │   │   │   │       └── percent-encoding v2.3.2
+│       │       │   │   │   │   ├── percent-encoding feature "alloc" (*)
+│       │       │   │   │   │   ├── idna feature "alloc"
+│       │       │   │   │   │   │   └── idna v1.1.0
+│       │       │   │   │   │   │       ├── idna_adapter feature "default"
+│       │       │   │   │   │   │       │   └── idna_adapter v1.2.2
+│       │       │   │   │   │   │       │       ├── icu_normalizer v2.4.0
+│       │       │   │   │   │   │       │       │   ├── icu_collections v2.4.0
+│       │       │   │   │   │   │       │       │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │       │   │   │   │   │       │       │   │   ├── utf8_iter v1.1.0
+│       │       │   │   │   │   │       │       │   │   │   └── utf_types feature "default"
+│       │       │   │   │   │   │       │       │   │   │       └── utf_types v1.0.0
+│       │       │   │   │   │   │       │       │   │   ├── potential_utf feature "zerovec"
+│       │       │   │   │   │   │       │       │   │   │   └── potential_utf v0.1.6
+│       │       │   │   │   │   │       │       │   │   │       └── zerovec v0.11.9
+│       │       │   │   │   │   │       │       │   │   │           ├── yoke v0.8.4
+│       │       │   │   │   │   │       │       │   │   │           │   ├── stable_deref_trait v1.2.1
+│       │       │   │   │   │   │       │       │   │   │           │   ├── yoke-derive v0.8.4 (proc-macro)
+│       │       │   │   │   │   │       │       │   │   │           │   │   ├── proc-macro2 feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │   ├── quote feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │   ├── syn feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │   ├── syn feature "fold"
+│       │       │   │   │   │   │       │       │   │   │           │   │   │   └── syn v3.0.10 (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │   ├── syn feature "visit"
+│       │       │   │   │   │   │       │       │   │   │           │   │   │   └── syn v3.0.10 (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │   └── synstructure feature "default"
+│       │       │   │   │   │   │       │       │   │   │           │   │       ├── synstructure v0.14.0
+│       │       │   │   │   │   │       │       │   │   │           │   │       │   ├── proc-macro2 v1.0.107 (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │       │   ├── quote v1.0.47 (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │       │   ├── syn feature "clone-impls" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │       │   ├── syn feature "derive" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │       │   ├── syn feature "extra-traits"
+│       │       │   │   │   │   │       │       │   │   │           │   │       │   │   └── syn v3.0.10 (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │       │   ├── syn feature "parsing" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │       │   ├── syn feature "printing" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │       │   └── syn feature "visit" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │       └── synstructure feature "proc-macro"
+│       │       │   │   │   │   │       │       │   │   │           │   │           ├── synstructure v0.14.0 (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │           ├── proc-macro2 feature "proc-macro" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │           ├── quote feature "proc-macro" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   │           └── syn feature "proc-macro" (*)
+│       │       │   │   │   │   │       │       │   │   │           │   └── zerofrom v0.1.8
+│       │       │   │   │   │   │       │       │   │   │           │       └── zerofrom-derive v0.1.8 (proc-macro)
+│       │       │   │   │   │   │       │       │   │   │           │           ├── proc-macro2 feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │           │           ├── quote feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │           │           ├── syn feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │           │           ├── syn feature "fold" (*)
+│       │       │   │   │   │   │       │       │   │   │           │           ├── syn feature "visit" (*)
+│       │       │   │   │   │   │       │       │   │   │           │           └── synstructure feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │           ├── zerofrom v0.1.8 (*)
+│       │       │   │   │   │   │       │       │   │   │           └── zerovec-derive v0.11.7 (proc-macro)
+│       │       │   │   │   │   │       │       │   │   │               ├── proc-macro2 feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │               ├── quote feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │               ├── syn feature "default" (*)
+│       │       │   │   │   │   │       │       │   │   │               └── syn feature "extra-traits" (*)
+│       │       │   │   │   │   │       │       │   │   ├── zerovec feature "derive"
+│       │       │   │   │   │   │       │       │   │   │   └── zerovec v0.11.9 (*)
+│       │       │   │   │   │   │       │       │   │   ├── zerovec feature "yoke"
+│       │       │   │   │   │   │       │       │   │   │   └── zerovec v0.11.9 (*)
+│       │       │   │   │   │   │       │       │   │   ├── yoke feature "derive"
+│       │       │   │   │   │   │       │       │   │   │   ├── yoke v0.8.4 (*)
+│       │       │   │   │   │   │       │       │   │   │   ├── yoke feature "zerofrom"
+│       │       │   │   │   │   │       │       │   │   │   │   └── yoke v0.8.4 (*)
+│       │       │   │   │   │   │       │       │   │   │   └── zerofrom feature "derive"
+│       │       │   │   │   │   │       │       │   │   │       └── zerofrom v0.1.8 (*)
+│       │       │   │   │   │   │       │       │   │   └── zerofrom feature "derive" (*)
+│       │       │   │   │   │   │       │       │   ├── icu_normalizer_data v2.4.0
+│       │       │   │   │   │   │       │       │   ├── icu_provider v2.4.0
+│       │       │   │   │   │   │       │       │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │       │   │   │   │   │       │       │   │   ├── icu_locale_core v2.4.0
+│       │       │   │   │   │   │       │       │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │       │   │   │   │   │       │       │   │   │   ├── litemap v0.8.3
+│       │       │   │   │   │   │       │       │   │   │   ├── tinystr v0.8.5
+│       │       │   │   │   │   │       │       │   │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │       │   │   │   │   │       │       │   │   │   │   └── zerovec v0.11.9 (*)
+│       │       │   │   │   │   │       │       │   │   │   ├── writeable v0.6.4
+│       │       │   │   │   │   │       │       │   │   │   └── zerovec v0.11.9 (*)
+│       │       │   │   │   │   │       │       │   │   ├── writeable v0.6.4
+│       │       │   │   │   │   │       │       │   │   ├── zerotrie v0.2.5
+│       │       │   │   │   │   │       │       │   │   │   ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │       │   │   │   │   │       │       │   │   │   ├── zerofrom v0.1.8 (*)
+│       │       │   │   │   │   │       │       │   │   │   └── yoke feature "derive" (*)
+│       │       │   │   │   │   │       │       │   │   ├── zerovec feature "derive" (*)
+│       │       │   │   │   │   │       │       │   │   ├── yoke feature "derive" (*)
+│       │       │   │   │   │   │       │       │   │   └── zerofrom feature "derive" (*)
+│       │       │   │   │   │   │       │       │   ├── smallvec v1.16.6
+│       │       │   │   │   │   │       │       │   └── zerovec v0.11.9 (*)
+│       │       │   │   │   │   │       │       └── icu_properties v2.4.0
+│       │       │   │   │   │   │       │           ├── displaydoc v0.2.7 (proc-macro) (*)
+│       │       │   │   │   │   │       │           ├── icu_collections v2.4.0 (*)
+│       │       │   │   │   │   │       │           ├── icu_properties_data v2.4.0
+│       │       │   │   │   │   │       │           ├── icu_provider v2.4.0 (*)
+│       │       │   │   │   │   │       │           ├── zerovec feature "derive" (*)
+│       │       │   │   │   │   │       │           ├── zerovec feature "yoke" (*)
+│       │       │   │   │   │   │       │           ├── icu_locale_core feature "zerovec"
+│       │       │   │   │   │   │       │           │   ├── icu_locale_core v2.4.0 (*)
+│       │       │   │   │   │   │       │           │   └── tinystr feature "zerovec"
+│       │       │   │   │   │   │       │           │       └── tinystr v0.8.5 (*)
+│       │       │   │   │   │   │       │           ├── zerotrie feature "yoke"
+│       │       │   │   │   │   │       │           │   └── zerotrie v0.2.5 (*)
+│       │       │   │   │   │   │       │           └── zerotrie feature "zerofrom"
+│       │       │   │   │   │   │       │               └── zerotrie v0.2.5 (*)
+│       │       │   │   │   │   │       ├── utf8_iter feature "default"
+│       │       │   │   │   │   │       │   └── utf8_iter v1.1.0 (*)
+│       │       │   │   │   │   │       ├── smallvec feature "const_generics"
+│       │       │   │   │   │   │       │   └── smallvec v1.16.6
+│       │       │   │   │   │   │       └── smallvec feature "default"
+│       │       │   │   │   │   │           └── smallvec v1.16.6
+│       │       │   │   │   │   └── idna feature "compiled_data"
+│       │       │   │   │   │       ├── idna v1.1.0 (*)
+│       │       │   │   │   │       └── idna_adapter feature "compiled_data"
+│       │       │   │   │   │           ├── idna_adapter v1.2.2 (*)
+│       │       │   │   │   │           ├── icu_normalizer feature "compiled_data"
+│       │       │   │   │   │           │   ├── icu_normalizer v2.4.0 (*)
+│       │       │   │   │   │           │   └── icu_provider feature "baked"
+│       │       │   │   │   │           │       └── icu_provider v2.4.0 (*)
+│       │       │   │   │   │           └── icu_properties feature "compiled_data"
+│       │       │   │   │   │               ├── icu_properties v2.4.0 (*)
+│       │       │   │   │   │               └── icu_provider feature "baked" (*)
+│       │       │   │   │   └── url feature "std"
+│       │       │   │   │       ├── url v2.5.9 (*)
+│       │       │   │   │       ├── form_urlencoded feature "std"
+│       │       │   │   │       │   ├── form_urlencoded v1.2.3 (*)
+│       │       │   │   │       │   ├── form_urlencoded feature "alloc" (*)
+│       │       │   │   │       │   └── percent-encoding feature "std"
+│       │       │   │   │       │       ├── percent-encoding v2.3.2
+│       │       │   │   │       │       └── percent-encoding feature "alloc" (*)
+│       │       │   │   │       ├── percent-encoding feature "std" (*)
+│       │       │   │   │       └── idna feature "std"
+│       │       │   │   │           ├── idna v1.1.0 (*)
+│       │       │   │   │           └── idna feature "alloc" (*)
+│       │       │   │   ├── windows feature "Win32_Foundation"
+│       │       │   │   │   ├── windows v0.62.2
+│       │       │   │   │   │   ├── windows-collections v0.3.2
+│       │       │   │   │   │   │   └── windows-core v0.62.2
+│       │       │   │   │   │   │       ├── windows-implement v0.60.2 (proc-macro)
+│       │       │   │   │   │   │       │   ├── proc-macro2 v1.0.107 (*)
+│       │       │   │   │   │   │       │   ├── quote v1.0.47 (*)
+│       │       │   │   │   │   │       │   ├── syn feature "clone-impls" (*)
+│       │       │   │   │   │   │       │   ├── syn feature "full" (*)
+│       │       │   │   │   │   │       │   ├── syn feature "parsing" (*)
+│       │       │   │   │   │   │       │   ├── syn feature "printing" (*)
+│       │       │   │   │   │   │       │   └── syn feature "proc-macro" (*)
+│       │       │   │   │   │   │       ├── windows-interface v0.59.3 (proc-macro)
+│       │       │   │   │   │   │       │   ├── proc-macro2 v1.0.107 (*)
+│       │       │   │   │   │   │       │   ├── quote v1.0.47 (*)
+│       │       │   │   │   │   │       │   ├── syn feature "clone-impls" (*)
+│       │       │   │   │   │   │       │   ├── syn feature "full" (*)
+│       │       │   │   │   │   │       │   ├── syn feature "parsing" (*)
+│       │       │   │   │   │   │       │   ├── syn feature "printing" (*)
+│       │       │   │   │   │   │       │   └── syn feature "proc-macro" (*)
+│       │       │   │   │   │   │       ├── windows-link v0.2.1
+│       │       │   │   │   │   │       ├── windows-result v0.4.1
+│       │       │   │   │   │   │       │   └── windows-link v0.2.1
+│       │       │   │   │   │   │       └── windows-strings v0.5.1
+│       │       │   │   │   │   │           └── windows-link v0.2.1
+│       │       │   │   │   │   ├── windows-core v0.62.2 (*)
+│       │       │   │   │   │   ├── windows-future v0.3.2
+│       │       │   │   │   │   │   ├── windows-core v0.62.2 (*)
+│       │       │   │   │   │   │   ├── windows-link v0.2.1
+│       │       │   │   │   │   │   └── windows-threading v0.2.1
+│       │       │   │   │   │   │       └── windows-link v0.2.1
+│       │       │   │   │   │   └── windows-numerics v0.3.1
+│       │       │   │   │   │       ├── windows-core v0.62.2 (*)
+│       │       │   │   │   │       └── windows-link v0.2.1
+│       │       │   │   │   └── windows feature "Win32"
+│       │       │   │   │       ├── windows v0.62.2 (*)
+│       │       │   │   │       └── windows feature "Win32_Foundation" (*)
+│       │       │   │   ├── windows feature "Win32_NetworkManagement_Dns"
+│       │       │   │   │   ├── windows v0.62.2 (*)
+│       │       │   │   │   └── windows feature "Win32_NetworkManagement"
+│       │       │   │   │       ├── windows v0.62.2 (*)
+│       │       │   │   │       └── windows feature "Win32" (*)
+│       │       │   │   ├── windows feature "Win32_Security_Cryptography"
+│       │       │   │   │   ├── windows v0.62.2 (*)
+│       │       │   │   │   └── windows feature "Win32_Security"
+│       │       │   │   │       ├── windows v0.62.2 (*)
+│       │       │   │   │       └── windows feature "Win32" (*)
+│       │       │   │   ├── windows feature "Win32_System"
+│       │       │   │   │   ├── windows v0.62.2 (*)
+│       │       │   │   │   └── windows feature "Win32" (*)
+│       │       │   │   ├── windows feature "default"
+│       │       │   │   │   ├── windows v0.62.2 (*)
+│       │       │   │   │   └── windows feature "std"
+│       │       │   │   │       ├── windows v0.62.2 (*)
+│       │       │   │   │       ├── windows-collections feature "std"
+│       │       │   │   │       │   ├── windows-collections v0.3.2 (*)
+│       │       │   │   │       │   └── windows-core feature "std"
+│       │       │   │   │       │       ├── windows-core v0.62.2 (*)
+│       │       │   │   │       │       ├── windows-result feature "std"
+│       │       │   │   │       │       │   └── windows-result v0.4.1 (*)
+│       │       │   │   │       │       └── windows-strings feature "std"
+│       │       │   │   │       │           └── windows-strings v0.5.1 (*)
+│       │       │   │   │       ├── windows-core feature "std" (*)
+│       │       │   │   │       ├── windows-future feature "std"
+│       │       │   │   │       │   ├── windows-future v0.3.2 (*)
+│       │       │   │   │       │   └── windows-core feature "std" (*)
+│       │       │   │   │       └── windows-numerics feature "std"
+│       │       │   │   │           ├── windows-numerics v0.3.1 (*)
+│       │       │   │   │           └── windows-core feature "std" (*)
+│       │       │   │   ├── windows-registry feature "default"
+│       │       │   │   │   ├── windows-registry v0.6.1
+│       │       │   │   │   │   ├── windows-link v0.2.1
+│       │       │   │   │   │   ├── windows-result v0.4.1 (*)
+│       │       │   │   │   │   └── windows-strings v0.5.1 (*)
+│       │       │   │   │   └── windows-registry feature "std"
+│       │       │   │   │       ├── windows-registry v0.6.1 (*)
+│       │       │   │   │       ├── windows-result feature "std" (*)
+│       │       │   │   │       └── windows-strings feature "std" (*)
+│       │       │   │   └── winscard feature "default"
+│       │       │   │       └── winscard v0.4.0
+│       │       │   │           ├── flate2 v1.1.11
+│       │       │   │           │   ├── crc32fast v1.5.6
+│       │       │   │           │   │   └── cfg-if feature "default" (*)
+│       │       │   │           │   └── libz-sys v1.1.33
+│       │       │   │           │       [build-dependencies]
+│       │       │   │           │       ├── cc feature "default"
+│       │       │   │           │       │   └── cc v1.12.0
+│       │       │   │           │       │       ├── find-msvc-tools feature "default"
+│       │       │   │           │       │       │   └── find-msvc-tools v0.1.16
+│       │       │   │           │       │       └── shlex feature "default"
+│       │       │   │           │       │           ├── shlex v2.0.1
+│       │       │   │           │       │           └── shlex feature "std"
+│       │       │   │           │       │               └── shlex v2.0.1
+│       │       │   │           │       ├── pkg-config feature "default"
+│       │       │   │           │       │   └── pkg-config v0.3.34
+│       │       │   │           │       └── vcpkg feature "default"
+│       │       │   │           │           └── vcpkg v0.2.15
+│       │       │   │           ├── num-traits v0.2.19 (*)
+│       │       │   │           ├── sha1 v0.11.0 (*)
+│       │       │   │           ├── uuid v1.29.3 (*)
+│       │       │   │           ├── bitflags feature "default" (*)
+│       │       │   │           ├── num-derive feature "default" (*)
+│       │       │   │           ├── picky feature "x509" (*)
+│       │       │   │           ├── crypto-bigint feature "alloc" (*)
+│       │       │   │           ├── time feature "formatting"
+│       │       │   │           │   ├── time v0.3.55 (*)
+│       │       │   │           │   └── time feature "std" (*)
+│       │       │   │           ├── picky-asn1-x509 feature "default" (*)
+│       │       │   │           ├── widestring feature "default" (*)
+│       │       │   │           ├── rsa feature "hazmat"
+│       │       │   │           │   └── rsa v0.10.0-rc.18 (*)
+│       │       │   │           ├── tracing feature "attributes" (*)
+│       │       │   │           ├── flate2 feature "zlib"
+│       │       │   │           │   ├── flate2 v1.1.11 (*)
+│       │       │   │           │   ├── flate2 feature "any_c_zlib"
+│       │       │   │           │   │   ├── flate2 v1.1.11 (*)
+│       │       │   │           │   │   └── flate2 feature "any_zlib"
+│       │       │   │           │   │       ├── flate2 v1.1.11 (*)
+│       │       │   │           │   │       └── flate2 feature "any_impl"
+│       │       │   │           │   │           └── flate2 v1.1.11 (*)
+│       │       │   │           │   └── flate2 feature "libz-sys"
+│       │       │   │           │       └── flate2 v1.1.11 (*)
+│       │       │   │           ├── iso7816 feature "default"
+│       │       │   │           │   └── iso7816 v0.1.4
+│       │       │   │           │       └── heapless feature "default"
+│       │       │   │           │           ├── heapless v0.7.17
+│       │       │   │           │           │   ├── stable_deref_trait v1.2.1
+│       │       │   │           │           │   ├── hash32 feature "default"
+│       │       │   │           │           │   │   └── hash32 v0.2.1
+│       │       │   │           │           │   │       └── byteorder v1.5.0
+│       │       │   │           │           │   └── spin feature "default"
+│       │       │   │           │           │       ├── spin v0.9.9
+│       │       │   │           │           │       │   └── lock_api feature "default"
+│       │       │   │           │           │       │       ├── lock_api v0.4.14
+│       │       │   │           │           │       │       │   └── scopeguard v1.2.0
+│       │       │   │           │           │       │       └── lock_api feature "atomic_usize"
+│       │       │   │           │           │       │           └── lock_api v0.4.14 (*)
+│       │       │   │           │           │       ├── spin feature "barrier"
+│       │       │   │           │           │       │   ├── spin v0.9.9 (*)
+│       │       │   │           │           │       │   └── spin feature "mutex"
+│       │       │   │           │           │       │       └── spin v0.9.9 (*)
+│       │       │   │           │           │       ├── spin feature "lazy"
+│       │       │   │           │           │       │   ├── spin v0.9.9 (*)
+│       │       │   │           │           │       │   └── spin feature "once"
+│       │       │   │           │           │       │       └── spin v0.9.9 (*)
+│       │       │   │           │           │       ├── spin feature "lock_api"
+│       │       │   │           │           │       │   ├── spin v0.9.9 (*)
+│       │       │   │           │           │       │   └── spin feature "lock_api_crate"
+│       │       │   │           │           │       │       └── spin v0.9.9 (*)
+│       │       │   │           │           │       ├── spin feature "mutex" (*)
+│       │       │   │           │           │       ├── spin feature "once" (*)
+│       │       │   │           │           │       ├── spin feature "rwlock"
+│       │       │   │           │           │       │   └── spin v0.9.9 (*)
+│       │       │   │           │           │       └── spin feature "spin_mutex"
+│       │       │   │           │           │           ├── spin v0.9.9 (*)
+│       │       │   │           │           │           └── spin feature "mutex" (*)
+│       │       │   │           │           │   [build-dependencies]
+│       │       │   │           │           │   └── rustc_version feature "default" (*)
+│       │       │   │           │           └── heapless feature "cas"
+│       │       │   │           │               ├── heapless v0.7.17 (*)
+│       │       │   │           │               └── heapless feature "atomic-polyfill"
+│       │       │   │           │                   └── heapless v0.7.17 (*)
+│       │       │   │           └── iso7816-tlv feature "default"
+│       │       │   │               └── iso7816-tlv v0.4.4
+│       │       │   │                   └── untrusted feature "default"
+│       │       │   │                       └── untrusted v0.9.0
+│       │       │   └── sspi feature "aws-lc-rs"
+│       │       │       ├── sspi v0.23.0 (*)
+│       │       │       └── sspi feature "__install-crypto-provider"
+│       │       │           └── sspi v0.23.0 (*)
+│       │       ├── sspi feature "scard"
+│       │       │   └── sspi v0.23.0 (*)
+│       │       ├── tracing feature "default" (*)
+│       │       ├── tracing feature "log"
+│       │       │   └── tracing v0.1.44 (*)
+│       │       └── url feature "default" (*)
+│       ├── ironrdp-core feature "alloc" (*)
+│       ├── ironrdp-core feature "default" (*)
+│       ├── ironrdp-pdu feature "default" (*)
+│       ├── tracing feature "default" (*)
+│       ├── tracing feature "log" (*)
+│       └── web-time feature "default"
+│           └── web-time v1.1.0
+├── ironrdp-connector feature "default" (*)
+├── ironrdp-core feature "default" (*)
+├── ironrdp-pdu feature "default" (*)
+├── ironrdp-svc feature "default" (*)
+├── ironrdp-cliprdr feature "default"
+│   └── ironrdp-cliprdr v0.9.0
+│       ├── ironrdp-core feature "default" (*)
+│       ├── ironrdp-pdu feature "default" (*)
+│       ├── bitflags feature "default" (*)
+│       ├── ironrdp-svc feature "default" (*)
+│       ├── tracing feature "default" (*)
+│       └── tracing feature "log" (*)
+├── ironrdp-displaycontrol feature "default"
+│   └── ironrdp-displaycontrol v0.10.0
+│       ├── ironrdp-core feature "default" (*)
+│       ├── ironrdp-pdu feature "default" (*)
+│       ├── ironrdp-svc feature "default" (*)
+│       ├── tracing feature "default" (*)
+│       ├── tracing feature "log" (*)
+│       └── ironrdp-dvc feature "default"
+│           └── ironrdp-dvc v0.10.0
+│               ├── ironrdp-core feature "alloc" (*)
+│               ├── ironrdp-core feature "default" (*)
+│               ├── ironrdp-pdu feature "alloc" (*)
+│               ├── ironrdp-pdu feature "default" (*)
+│               ├── ironrdp-svc feature "default" (*)
+│               ├── tracing feature "default" (*)
+│               ├── tracing feature "log" (*)
+│               └── ironrdp-bulk feature "alloc"
+│                   └── ironrdp-bulk v0.2.0
+├── ironrdp-dvc feature "default" (*)
+├── ironrdp-egfx feature "default"
+│   └── ironrdp-egfx v0.5.0
+│       ├── ironrdp-core feature "default" (*)
+│       ├── ironrdp-pdu feature "default" (*)
+│       ├── bit_field feature "default" (*)
+│       ├── bitflags feature "default" (*)
+│       ├── tracing feature "default" (*)
+│       ├── tracing feature "log" (*)
+│       ├── ironrdp-dvc feature "default" (*)
+│       └── ironrdp-graphics feature "default"
+│           └── ironrdp-graphics v0.11.0
+│               ├── ironrdp-core feature "default" (*)
+│               ├── ironrdp-pdu feature "default" (*)
+│               ├── ironrdp-pdu feature "std" (*)
+│               ├── bit_field feature "default" (*)
+│               ├── bitflags feature "default" (*)
+│               ├── byteorder feature "default" (*)
+│               ├── num-traits feature "default" (*)
+│               ├── num-derive feature "default" (*)
+│               ├── bitvec feature "default"
+│               │   ├── bitvec v1.1.1
+│               │   │   ├── funty v2.0.0
+│               │   │   ├── wyz v0.5.1
+│               │   │   │   └── tap feature "default" (*)
+│               │   │   ├── tap feature "default" (*)
+│               │   │   └── radium feature "default"
+│               │   │       └── radium v0.7.0
+│               │   ├── bitvec feature "atomic"
+│               │   │   └── bitvec v1.1.1 (*)
+│               │   └── bitvec feature "std"
+│               │       ├── bitvec v1.1.1 (*)
+│               │       └── bitvec feature "alloc"
+│               │           └── bitvec v1.1.1 (*)
+│               ├── wide feature "default"
+│               │   ├── wide v0.7.33
+│               │   │   ├── bytemuck feature "default" (*)
+│               │   │   ├── safe_arch feature "bytemuck"
+│               │   │   │   └── safe_arch v0.7.4
+│               │   │   │       └── bytemuck feature "default" (*)
+│               │   │   └── safe_arch feature "default"
+│               │   │       └── safe_arch v0.7.4 (*)
+│               │   └── wide feature "std"
+│               │       └── wide v0.7.33 (*)
+│               ├── yuv feature "default"
+│               │   ├── yuv v0.8.21
+│               │   │   └── num-traits feature "default" (*)
+│               │   ├── yuv feature "avx"
+│               │   │   └── yuv v0.8.21 (*)
+│               │   ├── yuv feature "rdm"
+│               │   │   └── yuv v0.8.21 (*)
+│               │   └── yuv feature "sse"
+│               │       └── yuv v0.8.21 (*)
+│               └── yuv feature "rdp"
+│                   └── yuv v0.8.21 (*)
+├── ironrdp-graphics feature "default" (*)
+├── ironrdp-egfx-native feature "default"
+│   └── ironrdp-egfx-native v0.2.0
+│       ├── tracing feature "default" (*)
+│       ├── tracing feature "log" (*)
+│       ├── windows feature "Win32_Foundation" (*)
+│       ├── windows feature "Win32_Media_MediaFoundation"
+│       │   ├── windows v0.62.2 (*)
+│       │   └── windows feature "Win32_Media"
+│       │       ├── windows v0.62.2 (*)
+│       │       └── windows feature "Win32" (*)
+│       ├── windows feature "Win32_System_Com"
+│       │   ├── windows v0.62.2 (*)
+│       │   └── windows feature "Win32_System" (*)
+│       ├── windows feature "default" (*)
+│       └── ironrdp-egfx feature "default" (*)
+├── ironrdp-input feature "default"
+│   └── ironrdp-input v0.9.0
+│       ├── ironrdp-pdu feature "default" (*)
+│       ├── smallvec feature "default" (*)
+│       └── bitvec feature "default" (*)
+├── ironrdp-rdpfile feature "default"
+│   └── ironrdp-rdpfile v0.1.1
+│       └── ironrdp-propertyset feature "default"
+│           └── ironrdp-propertyset v0.1.1
+├── ironrdp-session feature "default"
+│   └── ironrdp-session v0.13.0
+│       ├── ironrdp-core feature "default" (*)
+│       ├── ironrdp-error feature "default" (*)
+│       ├── ironrdp-pdu feature "default" (*)
+│       ├── ironrdp-pdu feature "std" (*)
+│       ├── ironrdp-svc feature "default" (*)
+│       ├── tracing feature "default" (*)
+│       ├── tracing feature "log" (*)
+│       ├── ironrdp-displaycontrol feature "default" (*)
+│       ├── ironrdp-dvc feature "default" (*)
+│       ├── ironrdp-bulk feature "default"
+│       │   ├── ironrdp-bulk v0.2.0
+│       │   └── ironrdp-bulk feature "std"
+│       │       ├── ironrdp-bulk v0.2.0
+│       │       └── ironrdp-bulk feature "alloc" (*)
+│       ├── ironrdp-egfx feature "default" (*)
+│       ├── ironrdp-graphics feature "default" (*)
+│       └── ironrdp-rdpei feature "default"
+│           └── ironrdp-rdpei v0.3.0
+│               ├── ironrdp-core feature "default" (*)
+│               ├── ironrdp-pdu feature "default" (*)
+│               ├── bitflags feature "default" (*)
+│               ├── ironrdp-svc feature "default" (*)
+│               ├── tracing feature "default" (*)
+│               ├── tracing feature "log" (*)
+│               └── ironrdp-dvc feature "default" (*)
+├── ironrdp-tls feature "rustls-ring"
+│   ├── ironrdp-tls v0.3.0
+│   │   ├── tokio-rustls v0.26.6
+│   │   │   ├── tokio feature "default"
+│   │   │   │   └── tokio v1.54.1
+│   │   │   │       ├── bytes feature "default" (*)
+│   │   │   │       └── pin-project-lite feature "default" (*)
+│   │   │   └── rustls feature "std"
+│   │   │       ├── rustls v0.23.46
+│   │   │       │   ├── subtle v2.6.1
+│   │   │       │   ├── zeroize feature "default" (*)
+│   │   │       │   ├── log feature "default" (*)
+│   │   │       │   ├── once_cell feature "alloc" (*)
+│   │   │       │   ├── once_cell feature "race" (*)
+│   │   │       │   ├── rustls-pki-types feature "alloc"
+│   │   │       │   │   └── rustls-pki-types v1.16.0
+│   │   │       │   │       └── zeroize feature "default" (*)
+│   │   │       │   ├── rustls-pki-types feature "default"
+│   │   │       │   │   ├── rustls-pki-types v1.16.0 (*)
+│   │   │       │   │   └── rustls-pki-types feature "alloc" (*)
+│   │   │       │   ├── ring feature "default"
+│   │   │       │   │   ├── ring v0.17.14
+│   │   │       │   │   │   ├── cfg-if v1.0.5
+│   │   │       │   │   │   ├── untrusted feature "default" (*)
+│   │   │       │   │   │   └── getrandom feature "default"
+│   │   │       │   │   │       └── getrandom v0.2.17
+│   │   │       │   │   │           └── cfg-if feature "default" (*)
+│   │   │       │   │   │   [build-dependencies]
+│   │   │       │   │   │   └── cc v1.12.0 (*)
+│   │   │       │   │   ├── ring feature "alloc"
+│   │   │       │   │   │   └── ring v0.17.14 (*)
+│   │   │       │   │   └── ring feature "dev_urandom_fallback"
+│   │   │       │   │       └── ring v0.17.14 (*)
+│   │   │       │   └── rustls-webpki feature "alloc"
+│   │   │       │       ├── rustls-webpki v0.103.17
+│   │   │       │       │   ├── ring v0.17.14 (*)
+│   │   │       │       │   ├── rustls-pki-types v1.16.0 (*)
+│   │   │       │       │   └── untrusted feature "default" (*)
+│   │   │       │       ├── rustls-pki-types feature "alloc" (*)
+│   │   │       │       └── ring feature "alloc" (*)
+│   │   │       ├── once_cell feature "std" (*)
+│   │   │       ├── rustls-pki-types feature "std"
+│   │   │       │   ├── rustls-pki-types v1.16.0 (*)
+│   │   │       │   └── rustls-pki-types feature "alloc" (*)
+│   │   │       └── rustls-webpki feature "std"
+│   │   │           ├── rustls-webpki v0.103.17 (*)
+│   │   │           ├── rustls-pki-types feature "std" (*)
+│   │   │           └── rustls-webpki feature "alloc" (*)
+│   │   ├── x509-cert feature "std" (*)
+│   │   ├── rustls-native-certs feature "default"
+│   │   │   └── rustls-native-certs v0.8.5
+│   │   │       ├── rustls-pki-types feature "default" (*)
+│   │   │       ├── rustls-pki-types feature "std" (*)
+│   │   │       └── schannel feature "default"
+│   │   │           └── schannel v0.1.30
+│   │   │               ├── windows-sys feature "Win32_Foundation"
+│   │   │               │   ├── windows-sys v0.61.2
+│   │   │               │   │   └── windows-link v0.2.1
+│   │   │               │   └── windows-sys feature "Win32"
+│   │   │               │       ├── windows-sys v0.61.2 (*)
+│   │   │               │       └── windows-sys feature "Win32_Foundation" (*)
+│   │   │               ├── windows-sys feature "Win32_Security_Authentication_Identity"
+│   │   │               │   ├── windows-sys v0.61.2 (*)
+│   │   │               │   └── windows-sys feature "Win32_Security_Authentication"
+│   │   │               │       ├── windows-sys v0.61.2 (*)
+│   │   │               │       └── windows-sys feature "Win32_Security"
+│   │   │               │           ├── windows-sys v0.61.2 (*)
+│   │   │               │           └── windows-sys feature "Win32" (*)
+│   │   │               ├── windows-sys feature "Win32_Security_Credentials"
+│   │   │               │   ├── windows-sys v0.61.2 (*)
+│   │   │               │   └── windows-sys feature "Win32_Security" (*)
+│   │   │               ├── windows-sys feature "Win32_Security_Cryptography"
+│   │   │               │   ├── windows-sys v0.61.2 (*)
+│   │   │               │   └── windows-sys feature "Win32_Security" (*)
+│   │   │               ├── windows-sys feature "Win32_System_LibraryLoader"
+│   │   │               │   ├── windows-sys v0.61.2 (*)
+│   │   │               │   └── windows-sys feature "Win32_System"
+│   │   │               │       ├── windows-sys v0.61.2 (*)
+│   │   │               │       └── windows-sys feature "Win32" (*)
+│   │   │               ├── windows-sys feature "Win32_System_Memory"
+│   │   │               │   ├── windows-sys v0.61.2 (*)
+│   │   │               │   └── windows-sys feature "Win32_System" (*)
+│   │   │               ├── windows-sys feature "Win32_System_SystemInformation"
+│   │   │               │   ├── windows-sys v0.61.2 (*)
+│   │   │               │   └── windows-sys feature "Win32_System" (*)
+│   │   │               └── windows-sys feature "default"
+│   │   │                   └── windows-sys v0.61.2 (*)
+│   │   └── tokio feature "default" (*)
+│   ├── ironrdp-tls feature "rustls-no-provider"
+│   │   ├── ironrdp-tls v0.3.0 (*)
+│   │   ├── ironrdp-tls feature "rustls-verifier"
+│   │   │   ├── ironrdp-tls v0.3.0 (*)
+│   │   │   ├── ironrdp-tls feature "tokio-rustls"
+│   │   │   │   └── ironrdp-tls v0.3.0 (*)
+│   │   │   ├── tokio-rustls feature "logging"
+│   │   │   │   ├── tokio-rustls v0.26.6 (*)
+│   │   │   │   └── rustls feature "logging"
+│   │   │   │       ├── rustls v0.23.46 (*)
+│   │   │   │       └── rustls feature "log"
+│   │   │   │           └── rustls v0.23.46 (*)
+│   │   │   └── tokio-rustls feature "tls12"
+│   │   │       ├── tokio-rustls v0.26.6 (*)
+│   │   │       └── rustls feature "tls12"
+│   │   │           └── rustls v0.23.46 (*)
+│   │   └── tokio feature "io-util"
+│   │       ├── tokio v1.54.1 (*)
+│   │       └── tokio feature "bytes"
+│   │           └── tokio v1.54.1 (*)
+│   ├── ironrdp-tls feature "tokio-rustls" (*)
+│   └── tokio-rustls feature "ring"
+│       ├── tokio-rustls v0.26.6 (*)
+│       └── rustls feature "ring"
+│           ├── rustls v0.23.46 (*)
+│           └── rustls-webpki feature "ring"
+│               └── rustls-webpki v0.103.17 (*)
+└── ironrdp-tokio feature "default"
+    └── ironrdp-tokio v0.12.0
+        ├── ironrdp-async feature "default" (*)
+        ├── tokio feature "default" (*)
+        └── tokio feature "io-util" (*)

@@ -1,0 +1,3187 @@
+warning[license-exception-not-encountered]: license exception was not encountered
+   ┌─ C:\Users\dev\workspace\redesk\spikes/ironrdp-capability/deps/deny-b-proposed.toml:45:10
+   │
+45 │ crate = "uniffi"
+   │          ━━━━━━ unmatched license exception
+
+warning[license-exception-not-encountered]: license exception was not encountered
+   ┌─ C:\Users\dev\workspace\redesk\spikes/ironrdp-capability/deps/deny-b-proposed.toml:48:10
+   │
+48 │ crate = "uniffi_core"
+   │          ━━━━━━━━━━━ unmatched license exception
+
+warning[license-exception-not-encountered]: license exception was not encountered
+   ┌─ C:\Users\dev\workspace\redesk\spikes/ironrdp-capability/deps/deny-b-proposed.toml:51:10
+   │
+51 │ crate = "uniffi_internal_macros"
+   │          ━━━━━━━━━━━━━━━━━━━━━━ unmatched license exception
+
+warning[license-exception-not-encountered]: license exception was not encountered
+   ┌─ C:\Users\dev\workspace\redesk\spikes/ironrdp-capability/deps/deny-b-proposed.toml:54:10
+   │
+54 │ crate = "uniffi_macros"
+   │          ━━━━━━━━━━━━━ unmatched license exception
+
+warning[license-exception-not-encountered]: license exception was not encountered
+   ┌─ C:\Users\dev\workspace\redesk\spikes/ironrdp-capability/deps/deny-b-proposed.toml:57:10
+   │
+57 │ crate = "uniffi_meta"
+   │          ━━━━━━━━━━━ unmatched license exception
+
+warning[license-exception-not-encountered]: license exception was not encountered
+   ┌─ C:\Users\dev\workspace\redesk\spikes/ironrdp-capability/deps/deny-b-proposed.toml:60:10
+   │
+60 │ crate = "uniffi_pipeline"
+   │          ━━━━━━━━━━━━━━━ unmatched license exception
+
+warning[duplicate]: found 2 duplicate entries for crate 'base64'
+   ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:17:1
+   │  
+17 │ ╭ base64 0.22.1 registry+https://github.com/rust-lang/crates.io-index
+18 │ │ base64 0.23.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ base64 v0.22.1
+     ├── ironrdp-mstsgu v0.1.0
+     │   └── ironrdp-capability v0.0.0
+     ├── picky v7.0.0-rc.26
+     │   ├── ironrdp-connector v0.12.0
+     │   │   ├── ironrdp-async v0.12.0
+     │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   └── ironrdp-tokio v0.12.0
+     │   │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │   └── ironrdp-capability v0.0.0 (*)
+     │   ├── sspi v0.23.0
+     │   │   ├── ironrdp-connector v0.12.0 (*)
+     │   │   └── ironrdp-mstsgu v0.1.0 (*)
+     │   └── winscard v0.4.0
+     │       └── sspi v0.23.0 (*)
+     └── reqwest v0.12.28
+         └── sspi v0.23.0 (*)
+   ├ base64 v0.23.1
+     ├── hyper-util v0.1.21
+     │   ├── hyper-rustls v0.27.10
+     │   │   └── reqwest v0.12.28
+     │   │       └── sspi v0.23.0
+     │   │           ├── ironrdp-connector v0.12.0
+     │   │           │   ├── ironrdp-async v0.12.0
+     │   │           │   │   ├── ironrdp-capability v0.0.0
+     │   │           │   │   └── ironrdp-tokio v0.12.0
+     │   │           │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │           │   └── ironrdp-capability v0.0.0 (*)
+     │   │           └── ironrdp-mstsgu v0.1.0
+     │   │               └── ironrdp-capability v0.0.0 (*)
+     │   ├── ironrdp-mstsgu v0.1.0 (*)
+     │   └── reqwest v0.12.28 (*)
+     └── picky-asn1-x509 v0.15.6
+         ├── ironrdp-connector v0.12.0 (*)
+         ├── picky v7.0.0-rc.26
+         │   ├── ironrdp-connector v0.12.0 (*)
+         │   ├── sspi v0.23.0 (*)
+         │   └── winscard v0.4.0
+         │       └── sspi v0.23.0 (*)
+         ├── picky-krb v0.12.4
+         │   └── sspi v0.23.0 (*)
+         ├── sspi v0.23.0 (*)
+         └── winscard v0.4.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'bitflags'
+   ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:21:1
+   │  
+21 │ ╭ bitflags 1.3.2 registry+https://github.com/rust-lang/crates.io-index
+22 │ │ bitflags 2.13.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ bitflags v1.3.2
+     ├── async-dnssd v0.5.1
+     │   └── sspi v0.23.0
+     │       ├── ironrdp-connector v0.12.0
+     │       │   ├── ironrdp-async v0.12.0
+     │       │   │   ├── ironrdp-capability v0.0.0
+     │       │   │   └── ironrdp-tokio v0.12.0
+     │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │       │   └── ironrdp-capability v0.0.0 (*)
+     │       └── ironrdp-mstsgu v0.1.0
+     │           └── ironrdp-capability v0.0.0 (*)
+     └── png v0.17.16
+         └── ironrdp-capability v0.0.0 (*)
+   ├ bitflags v2.13.2
+     ├── cryptoki v0.12.1
+     │   └── sspi v0.23.0
+     │       ├── ironrdp-connector v0.12.0
+     │       │   ├── ironrdp-async v0.12.0
+     │       │   │   ├── ironrdp-capability v0.0.0
+     │       │   │   └── ironrdp-tokio v0.12.0
+     │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │       │   └── ironrdp-capability v0.0.0 (*)
+     │       └── ironrdp-mstsgu v0.1.0
+     │           └── ironrdp-capability v0.0.0 (*)
+     ├── ironrdp-cliprdr v0.9.0
+     │   └── ironrdp-capability v0.0.0 (*)
+     ├── ironrdp-egfx v0.5.0
+     │   ├── ironrdp-capability v0.0.0 (*)
+     │   ├── ironrdp-egfx-native v0.2.0
+     │   │   └── ironrdp-capability v0.0.0 (*)
+     │   └── ironrdp-session v0.13.0
+     │       └── ironrdp-capability v0.0.0 (*)
+     ├── ironrdp-graphics v0.11.0
+     │   ├── ironrdp-capability v0.0.0 (*)
+     │   ├── ironrdp-egfx v0.5.0 (*)
+     │   └── ironrdp-session v0.13.0 (*)
+     ├── ironrdp-mstsgu v0.1.0 (*)
+     ├── ironrdp-pdu v0.11.0
+     │   ├── ironrdp-async v0.12.0 (*)
+     │   ├── ironrdp-capability v0.0.0 (*)
+     │   ├── ironrdp-cliprdr v0.9.0 (*)
+     │   ├── ironrdp-connector v0.12.0 (*)
+     │   ├── ironrdp-displaycontrol v0.10.0
+     │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   └── ironrdp-session v0.13.0 (*)
+     │   ├── ironrdp-dvc v0.10.0
+     │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │   ├── ironrdp-rdpei v0.3.0
+     │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   └── ironrdp-session v0.13.0 (*)
+     │   ├── ironrdp-egfx v0.5.0 (*)
+     │   ├── ironrdp-graphics v0.11.0 (*)
+     │   ├── ironrdp-input v0.9.0
+     │   │   └── ironrdp-capability v0.0.0 (*)
+     │   ├── ironrdp-rdpei v0.3.0 (*)
+     │   ├── ironrdp-session v0.13.0 (*)
+     │   └── ironrdp-svc v0.10.0
+     │       ├── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-cliprdr v0.9.0 (*)
+     │       ├── ironrdp-connector v0.12.0 (*)
+     │       ├── ironrdp-displaycontrol v0.10.0 (*)
+     │       ├── ironrdp-dvc v0.10.0 (*)
+     │       ├── ironrdp-rdpei v0.3.0 (*)
+     │       └── ironrdp-session v0.13.0 (*)
+     ├── ironrdp-rdpei v0.3.0 (*)
+     ├── ironrdp-svc v0.10.0 (*)
+     ├── security-framework v3.7.0
+     │   └── rustls-native-certs v0.8.5
+     │       ├── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-tls v0.3.0
+     │       │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   └── ironrdp-mstsgu v0.1.0 (*)
+     │       ├── sspi v0.23.0 (*)
+     │       └── tokio-tungstenite v0.29.0
+     │           └── ironrdp-mstsgu v0.1.0 (*)
+     ├── sspi v0.23.0 (*)
+     ├── tower-http v0.6.11
+     │   └── reqwest v0.12.28
+     │       └── sspi v0.23.0 (*)
+     └── winscard v0.4.0
+         └── sspi v0.23.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'block-buffer'
+   ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:24:1
+   │  
+24 │ ╭ block-buffer 0.10.4 registry+https://github.com/rust-lang/crates.io-index
+25 │ │ block-buffer 0.12.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ block-buffer v0.10.4
+     └── digest v0.10.7
+         ├── hmac v0.12.1
+         │   └── ironrdp-pdu v0.11.0
+         │       ├── ironrdp-async v0.12.0
+         │       │   ├── ironrdp-capability v0.0.0
+         │       │   └── ironrdp-tokio v0.12.0
+         │       │       └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-cliprdr v0.9.0
+         │       │   └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-connector v0.12.0
+         │       │   ├── ironrdp-async v0.12.0 (*)
+         │       │   └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-displaycontrol v0.10.0
+         │       │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   └── ironrdp-session v0.13.0
+         │       │       └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-dvc v0.10.0
+         │       │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   ├── ironrdp-displaycontrol v0.10.0 (*)
+         │       │   ├── ironrdp-egfx v0.5.0
+         │       │   │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   │   ├── ironrdp-egfx-native v0.2.0
+         │       │   │   │   └── ironrdp-capability v0.0.0 (*)
+         │       │   │   └── ironrdp-session v0.13.0 (*)
+         │       │   ├── ironrdp-rdpei v0.3.0
+         │       │   │   └── ironrdp-session v0.13.0 (*)
+         │       │   └── ironrdp-session v0.13.0 (*)
+         │       ├── ironrdp-egfx v0.5.0 (*)
+         │       ├── ironrdp-graphics v0.11.0
+         │       │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   ├── ironrdp-egfx v0.5.0 (*)
+         │       │   └── ironrdp-session v0.13.0 (*)
+         │       ├── ironrdp-input v0.9.0
+         │       │   └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-rdpei v0.3.0 (*)
+         │       ├── ironrdp-session v0.13.0 (*)
+         │       └── ironrdp-svc v0.10.0
+         │           ├── ironrdp-capability v0.0.0 (*)
+         │           ├── ironrdp-cliprdr v0.9.0 (*)
+         │           ├── ironrdp-connector v0.12.0 (*)
+         │           ├── ironrdp-displaycontrol v0.10.0 (*)
+         │           ├── ironrdp-dvc v0.10.0 (*)
+         │           ├── ironrdp-rdpei v0.3.0 (*)
+         │           └── ironrdp-session v0.13.0 (*)
+         ├── md-5 v0.10.6
+         │   └── ironrdp-pdu v0.11.0 (*)
+         └── sha1 v0.10.7
+             └── tungstenite v0.29.0
+                 └── tokio-tungstenite v0.29.0
+                     └── ironrdp-mstsgu v0.1.0
+                         └── ironrdp-capability v0.0.0 (*)
+   ├ block-buffer v0.12.1
+     ├── cipher v0.5.2
+     │   ├── aes v0.9.4
+     │   │   ├── aes-gcm v0.11.1
+     │   │   │   └── picky v7.0.0-rc.26
+     │   │   │       ├── ironrdp-connector v0.12.0
+     │   │   │       │   ├── ironrdp-async v0.12.0
+     │   │   │       │   │   ├── ironrdp-capability v0.0.0
+     │   │   │       │   │   └── ironrdp-tokio v0.12.0
+     │   │   │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │   │       │   └── ironrdp-capability v0.0.0 (*)
+     │   │   │       ├── sspi v0.23.0
+     │   │   │       │   ├── ironrdp-connector v0.12.0 (*)
+     │   │   │       │   └── ironrdp-mstsgu v0.1.0
+     │   │   │       │       └── ironrdp-capability v0.0.0 (*)
+     │   │   │       └── winscard v0.4.0
+     │   │   │           └── sspi v0.23.0 (*)
+     │   │   ├── aes-kw v0.3.1
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── picky-krb v0.12.4
+     │   │       └── sspi v0.23.0 (*)
+     │   ├── aes-gcm v0.11.1 (*)
+     │   ├── cbc v0.2.1
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── picky-krb v0.12.4 (*)
+     │   ├── ctr v0.10.1
+     │   │   ├── aes-gcm v0.11.1 (*)
+     │   │   └── picky v7.0.0-rc.26 (*)
+     │   ├── des v0.9.0
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── picky-krb v0.12.4 (*)
+     │   ├── picky-krb v0.12.4 (*)
+     │   └── rc2 v0.9.0
+     │       └── picky v7.0.0-rc.26 (*)
+     └── digest v0.11.3
+         ├── curve25519-dalek v5.1.0
+         │   ├── ed25519-dalek v3.0.0
+         │   │   └── picky v7.0.0-rc.26 (*)
+         │   └── x25519-dalek v3.0.0
+         │       └── picky v7.0.0-rc.26 (*)
+         ├── ecdsa v0.17.0
+         │   ├── p256 v0.14.0
+         │   │   └── picky v7.0.0-rc.26 (*)
+         │   ├── p384 v0.14.0
+         │   │   └── picky v7.0.0-rc.26 (*)
+         │   └── p521 v0.14.0
+         │       └── picky v7.0.0-rc.26 (*)
+         ├── elliptic-curve v0.14.3
+         │   ├── ecdsa v0.17.0 (*)
+         │   ├── p256 v0.14.0 (*)
+         │   ├── p384 v0.14.0 (*)
+         │   ├── p521 v0.14.0 (*)
+         │   └── primeorder v0.14.0
+         │       ├── p256 v0.14.0 (*)
+         │       ├── p384 v0.14.0 (*)
+         │       └── p521 v0.14.0 (*)
+         ├── hmac v0.13.0
+         │   ├── hkdf v0.13.0
+         │   │   └── elliptic-curve v0.14.3 (*)
+         │   ├── pbkdf2 v0.13.0
+         │   │   ├── picky v7.0.0-rc.26 (*)
+         │   │   └── picky-krb v0.12.4 (*)
+         │   ├── picky v7.0.0-rc.26 (*)
+         │   ├── picky-krb v0.12.4 (*)
+         │   ├── rfc6979 v0.6.0
+         │   │   └── ecdsa v0.17.0 (*)
+         │   └── sspi v0.23.0 (*)
+         ├── md-5 v0.11.0
+         │   ├── picky v7.0.0-rc.26 (*)
+         │   └── sspi v0.23.0 (*)
+         ├── md4 v0.11.0
+         │   └── sspi v0.23.0 (*)
+         ├── pbkdf2 v0.13.0 (*)
+         ├── picky v7.0.0-rc.26 (*)
+         ├── rsa v0.10.0-rc.18
+         │   ├── picky v7.0.0-rc.26 (*)
+         │   ├── sspi v0.23.0 (*)
+         │   └── winscard v0.4.0 (*)
+         ├── sha1 v0.11.0
+         │   ├── ironrdp-pdu v0.11.0
+         │   │   ├── ironrdp-async v0.12.0 (*)
+         │   │   ├── ironrdp-capability v0.0.0 (*)
+         │   │   ├── ironrdp-cliprdr v0.9.0
+         │   │   │   └── ironrdp-capability v0.0.0 (*)
+         │   │   ├── ironrdp-connector v0.12.0 (*)
+         │   │   ├── ironrdp-displaycontrol v0.10.0
+         │   │   │   ├── ironrdp-capability v0.0.0 (*)
+         │   │   │   └── ironrdp-session v0.13.0
+         │   │   │       └── ironrdp-capability v0.0.0 (*)
+         │   │   ├── ironrdp-dvc v0.10.0
+         │   │   │   ├── ironrdp-capability v0.0.0 (*)
+         │   │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+         │   │   │   ├── ironrdp-egfx v0.5.0
+         │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+         │   │   │   │   ├── ironrdp-egfx-native v0.2.0
+         │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+         │   │   │   │   └── ironrdp-session v0.13.0 (*)
+         │   │   │   ├── ironrdp-rdpei v0.3.0
+         │   │   │   │   └── ironrdp-session v0.13.0 (*)
+         │   │   │   └── ironrdp-session v0.13.0 (*)
+         │   │   ├── ironrdp-egfx v0.5.0 (*)
+         │   │   ├── ironrdp-graphics v0.11.0
+         │   │   │   ├── ironrdp-capability v0.0.0 (*)
+         │   │   │   ├── ironrdp-egfx v0.5.0 (*)
+         │   │   │   └── ironrdp-session v0.13.0 (*)
+         │   │   ├── ironrdp-input v0.9.0
+         │   │   │   └── ironrdp-capability v0.0.0 (*)
+         │   │   ├── ironrdp-rdpei v0.3.0 (*)
+         │   │   ├── ironrdp-session v0.13.0 (*)
+         │   │   └── ironrdp-svc v0.10.0
+         │   │       ├── ironrdp-capability v0.0.0 (*)
+         │   │       ├── ironrdp-cliprdr v0.9.0 (*)
+         │   │       ├── ironrdp-connector v0.12.0 (*)
+         │   │       ├── ironrdp-displaycontrol v0.10.0 (*)
+         │   │       ├── ironrdp-dvc v0.10.0 (*)
+         │   │       ├── ironrdp-rdpei v0.3.0 (*)
+         │   │       └── ironrdp-session v0.13.0 (*)
+         │   ├── picky v7.0.0-rc.26 (*)
+         │   ├── picky-krb v0.12.4 (*)
+         │   ├── sspi v0.23.0 (*)
+         │   └── winscard v0.4.0 (*)
+         ├── sha2 v0.11.3
+         │   ├── ed25519-dalek v3.0.0 (*)
+         │   ├── ironrdp-capability v0.0.0 (*)
+         │   ├── p256 v0.14.0 (*)
+         │   ├── p384 v0.14.0 (*)
+         │   ├── p521 v0.14.0 (*)
+         │   ├── picky v7.0.0-rc.26 (*)
+         │   └── sspi v0.23.0 (*)
+         ├── sha3 v0.12.0
+         │   └── picky v7.0.0-rc.26 (*)
+         └── signature v3.0.0
+             ├── ecdsa v0.17.0 (*)
+             ├── ed25519 v3.0.0
+             │   └── ed25519-dalek v3.0.0 (*)
+             ├── ed25519-dalek v3.0.0 (*)
+             └── rsa v0.10.0-rc.18 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'const-oid'
+   ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:37:1
+   │  
+37 │ ╭ const-oid 0.9.6 registry+https://github.com/rust-lang/crates.io-index
+38 │ │ const-oid 0.10.3 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ const-oid v0.9.6
+     └── der v0.7.10
+         ├── pkcs1 v0.7.5
+         │   └── ironrdp-pdu v0.11.0
+         │       ├── ironrdp-async v0.12.0
+         │       │   ├── ironrdp-capability v0.0.0
+         │       │   └── ironrdp-tokio v0.12.0
+         │       │       └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-cliprdr v0.9.0
+         │       │   └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-connector v0.12.0
+         │       │   ├── ironrdp-async v0.12.0 (*)
+         │       │   └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-displaycontrol v0.10.0
+         │       │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   └── ironrdp-session v0.13.0
+         │       │       └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-dvc v0.10.0
+         │       │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   ├── ironrdp-displaycontrol v0.10.0 (*)
+         │       │   ├── ironrdp-egfx v0.5.0
+         │       │   │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   │   ├── ironrdp-egfx-native v0.2.0
+         │       │   │   │   └── ironrdp-capability v0.0.0 (*)
+         │       │   │   └── ironrdp-session v0.13.0 (*)
+         │       │   ├── ironrdp-rdpei v0.3.0
+         │       │   │   └── ironrdp-session v0.13.0 (*)
+         │       │   └── ironrdp-session v0.13.0 (*)
+         │       ├── ironrdp-egfx v0.5.0 (*)
+         │       ├── ironrdp-graphics v0.11.0
+         │       │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   ├── ironrdp-egfx v0.5.0 (*)
+         │       │   └── ironrdp-session v0.13.0 (*)
+         │       ├── ironrdp-input v0.9.0
+         │       │   └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-rdpei v0.3.0 (*)
+         │       ├── ironrdp-session v0.13.0 (*)
+         │       └── ironrdp-svc v0.10.0
+         │           ├── ironrdp-capability v0.0.0 (*)
+         │           ├── ironrdp-cliprdr v0.9.0 (*)
+         │           ├── ironrdp-connector v0.12.0 (*)
+         │           ├── ironrdp-displaycontrol v0.10.0 (*)
+         │           ├── ironrdp-dvc v0.10.0 (*)
+         │           ├── ironrdp-rdpei v0.3.0 (*)
+         │           └── ironrdp-session v0.13.0 (*)
+         └── spki v0.7.3
+             └── pkcs1 v0.7.5 (*)
+   ├ const-oid v0.10.3
+     ├── aes-kw v0.3.1
+     │   └── picky v7.0.0-rc.26
+     │       ├── ironrdp-connector v0.12.0
+     │       │   ├── ironrdp-async v0.12.0
+     │       │   │   ├── ironrdp-capability v0.0.0
+     │       │   │   └── ironrdp-tokio v0.12.0
+     │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │       │   └── ironrdp-capability v0.0.0 (*)
+     │       ├── sspi v0.23.0
+     │       │   ├── ironrdp-connector v0.12.0 (*)
+     │       │   └── ironrdp-mstsgu v0.1.0
+     │       │       └── ironrdp-capability v0.0.0 (*)
+     │       └── winscard v0.4.0
+     │           └── sspi v0.23.0 (*)
+     ├── der v0.8.3
+     │   ├── ecdsa v0.17.0
+     │   │   ├── p256 v0.14.0
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   ├── p384 v0.14.0
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   └── p521 v0.14.0
+     │   │       └── picky v7.0.0-rc.26 (*)
+     │   ├── pkcs1 v0.8.0-rc.4
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   ├── rsa v0.10.0-rc.18
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   ├── sspi v0.23.0 (*)
+     │   │   │   └── winscard v0.4.0 (*)
+     │   │   └── sspi v0.23.0 (*)
+     │   ├── pkcs8 v0.11.0
+     │   │   ├── elliptic-curve v0.14.3
+     │   │   │   ├── ecdsa v0.17.0 (*)
+     │   │   │   ├── p256 v0.14.0 (*)
+     │   │   │   ├── p384 v0.14.0 (*)
+     │   │   │   ├── p521 v0.14.0 (*)
+     │   │   │   └── primeorder v0.14.0
+     │   │   │       ├── p256 v0.14.0 (*)
+     │   │   │       ├── p384 v0.14.0 (*)
+     │   │   │       └── p521 v0.14.0 (*)
+     │   │   └── rsa v0.10.0-rc.18 (*)
+     │   ├── sec1 v0.8.1
+     │   │   └── elliptic-curve v0.14.3 (*)
+     │   ├── spki v0.8.1
+     │   │   ├── ecdsa v0.17.0 (*)
+     │   │   ├── pkcs1 v0.8.0-rc.4 (*)
+     │   │   ├── pkcs8 v0.11.0 (*)
+     │   │   ├── rsa v0.10.0-rc.18 (*)
+     │   │   └── x509-cert v0.3.1
+     │   │       ├── ironrdp-capability v0.0.0 (*)
+     │   │       ├── ironrdp-pdu v0.11.0
+     │   │       │   ├── ironrdp-async v0.12.0 (*)
+     │   │       │   ├── ironrdp-capability v0.0.0 (*)
+     │   │       │   ├── ironrdp-cliprdr v0.9.0
+     │   │       │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │       │   ├── ironrdp-connector v0.12.0 (*)
+     │   │       │   ├── ironrdp-displaycontrol v0.10.0
+     │   │       │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │       │   │   └── ironrdp-session v0.13.0
+     │   │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │       │   ├── ironrdp-dvc v0.10.0
+     │   │       │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │       │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │       │   │   ├── ironrdp-egfx v0.5.0
+     │   │       │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │       │   │   │   ├── ironrdp-egfx-native v0.2.0
+     │   │       │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │       │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │       │   │   ├── ironrdp-rdpei v0.3.0
+     │   │       │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │       │   │   └── ironrdp-session v0.13.0 (*)
+     │   │       │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │       │   ├── ironrdp-graphics v0.11.0
+     │   │       │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │       │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │       │   │   └── ironrdp-session v0.13.0 (*)
+     │   │       │   ├── ironrdp-input v0.9.0
+     │   │       │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │       │   ├── ironrdp-rdpei v0.3.0 (*)
+     │   │       │   ├── ironrdp-session v0.13.0 (*)
+     │   │       │   └── ironrdp-svc v0.10.0
+     │   │       │       ├── ironrdp-capability v0.0.0 (*)
+     │   │       │       ├── ironrdp-cliprdr v0.9.0 (*)
+     │   │       │       ├── ironrdp-connector v0.12.0 (*)
+     │   │       │       ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │       │       ├── ironrdp-dvc v0.10.0 (*)
+     │   │       │       ├── ironrdp-rdpei v0.3.0 (*)
+     │   │       │       └── ironrdp-session v0.13.0 (*)
+     │   │       └── ironrdp-tls v0.3.0
+     │   │           ├── ironrdp-capability v0.0.0 (*)
+     │   │           └── ironrdp-mstsgu v0.1.0 (*)
+     │   └── x509-cert v0.3.1 (*)
+     ├── digest v0.11.3
+     │   ├── curve25519-dalek v5.1.0
+     │   │   ├── ed25519-dalek v3.0.0
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   └── x25519-dalek v3.0.0
+     │   │       └── picky v7.0.0-rc.26 (*)
+     │   ├── ecdsa v0.17.0 (*)
+     │   ├── elliptic-curve v0.14.3 (*)
+     │   ├── hmac v0.13.0
+     │   │   ├── hkdf v0.13.0
+     │   │   │   └── elliptic-curve v0.14.3 (*)
+     │   │   ├── pbkdf2 v0.13.0
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   └── picky-krb v0.12.4
+     │   │   │       └── sspi v0.23.0 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   ├── picky-krb v0.12.4 (*)
+     │   │   ├── rfc6979 v0.6.0
+     │   │   │   └── ecdsa v0.17.0 (*)
+     │   │   └── sspi v0.23.0 (*)
+     │   ├── md-5 v0.11.0
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── sspi v0.23.0 (*)
+     │   ├── md4 v0.11.0
+     │   │   └── sspi v0.23.0 (*)
+     │   ├── pbkdf2 v0.13.0 (*)
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── rsa v0.10.0-rc.18 (*)
+     │   ├── sha1 v0.11.0
+     │   │   ├── ironrdp-pdu v0.11.0 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   ├── picky-krb v0.12.4 (*)
+     │   │   ├── sspi v0.23.0 (*)
+     │   │   └── winscard v0.4.0 (*)
+     │   ├── sha2 v0.11.3
+     │   │   ├── ed25519-dalek v3.0.0 (*)
+     │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   ├── p256 v0.14.0 (*)
+     │   │   ├── p384 v0.14.0 (*)
+     │   │   ├── p521 v0.14.0 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── sspi v0.23.0 (*)
+     │   ├── sha3 v0.12.0
+     │   │   └── picky v7.0.0-rc.26 (*)
+     │   └── signature v3.0.0
+     │       ├── ecdsa v0.17.0 (*)
+     │       ├── ed25519 v3.0.0
+     │       │   └── ed25519-dalek v3.0.0 (*)
+     │       ├── ed25519-dalek v3.0.0 (*)
+     │       └── rsa v0.10.0-rc.18 (*)
+     ├── rsa v0.10.0-rc.18 (*)
+     └── x509-cert v0.3.1 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'cpufeatures'
+   ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:42:1
+   │  
+42 │ ╭ cpufeatures 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+43 │ │ cpufeatures 0.3.1 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ cpufeatures v0.2.17
+     └── sha1 v0.10.7
+         └── tungstenite v0.29.0
+             └── tokio-tungstenite v0.29.0
+                 └── ironrdp-mstsgu v0.1.0
+                     └── ironrdp-capability v0.0.0
+   ├ cpufeatures v0.3.1
+     ├── aes v0.9.4
+     │   ├── aes-gcm v0.11.1
+     │   │   └── picky v7.0.0-rc.26
+     │   │       ├── ironrdp-connector v0.12.0
+     │   │       │   ├── ironrdp-async v0.12.0
+     │   │       │   │   ├── ironrdp-capability v0.0.0
+     │   │       │   │   └── ironrdp-tokio v0.12.0
+     │   │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │       │   └── ironrdp-capability v0.0.0 (*)
+     │   │       ├── sspi v0.23.0
+     │   │       │   ├── ironrdp-connector v0.12.0 (*)
+     │   │       │   └── ironrdp-mstsgu v0.1.0
+     │   │       │       └── ironrdp-capability v0.0.0 (*)
+     │   │       └── winscard v0.4.0
+     │   │           └── sspi v0.23.0 (*)
+     │   ├── aes-kw v0.3.1
+     │   │   └── picky v7.0.0-rc.26 (*)
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   └── picky-krb v0.12.4
+     │       └── sspi v0.23.0 (*)
+     ├── chacha20 v0.10.2
+     │   └── rand v0.10.4
+     │       ├── picky v7.0.0-rc.26 (*)
+     │       ├── picky-krb v0.12.4 (*)
+     │       └── sspi v0.23.0 (*)
+     ├── curve25519-dalek v5.1.0
+     │   ├── ed25519-dalek v3.0.0
+     │   │   └── picky v7.0.0-rc.26 (*)
+     │   └── x25519-dalek v3.0.0
+     │       └── picky v7.0.0-rc.26 (*)
+     ├── keccak v0.2.2
+     │   └── sha3 v0.12.0
+     │       └── picky v7.0.0-rc.26 (*)
+     ├── polyval v0.7.3
+     │   └── ghash v0.6.0
+     │       └── aes-gcm v0.11.1 (*)
+     ├── sha1 v0.11.0
+     │   ├── ironrdp-pdu v0.11.0
+     │   │   ├── ironrdp-async v0.12.0 (*)
+     │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   ├── ironrdp-cliprdr v0.9.0
+     │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   ├── ironrdp-connector v0.12.0 (*)
+     │   │   ├── ironrdp-displaycontrol v0.10.0
+     │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   └── ironrdp-session v0.13.0
+     │   │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │   ├── ironrdp-dvc v0.10.0
+     │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │   │   ├── ironrdp-egfx v0.5.0
+     │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   ├── ironrdp-egfx-native v0.2.0
+     │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   ├── ironrdp-rdpei v0.3.0
+     │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │   ├── ironrdp-graphics v0.11.0
+     │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   ├── ironrdp-input v0.9.0
+     │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   ├── ironrdp-rdpei v0.3.0 (*)
+     │   │   ├── ironrdp-session v0.13.0 (*)
+     │   │   └── ironrdp-svc v0.10.0
+     │   │       ├── ironrdp-capability v0.0.0 (*)
+     │   │       ├── ironrdp-cliprdr v0.9.0 (*)
+     │   │       ├── ironrdp-connector v0.12.0 (*)
+     │   │       ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │       ├── ironrdp-dvc v0.10.0 (*)
+     │   │       ├── ironrdp-rdpei v0.3.0 (*)
+     │   │       └── ironrdp-session v0.13.0 (*)
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── picky-krb v0.12.4 (*)
+     │   ├── sspi v0.23.0 (*)
+     │   └── winscard v0.4.0 (*)
+     └── sha2 v0.11.3
+         ├── ed25519-dalek v3.0.0 (*)
+         ├── ironrdp-capability v0.0.0 (*)
+         ├── p256 v0.14.0
+         │   └── picky v7.0.0-rc.26 (*)
+         ├── p384 v0.14.0
+         │   └── picky v7.0.0-rc.26 (*)
+         ├── p521 v0.14.0
+         │   └── picky v7.0.0-rc.26 (*)
+         ├── picky v7.0.0-rc.26 (*)
+         └── sspi v0.23.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'crypto-common'
+   ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:46:1
+   │  
+46 │ ╭ crypto-common 0.1.7 registry+https://github.com/rust-lang/crates.io-index
+47 │ │ crypto-common 0.2.2 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ crypto-common v0.1.7
+     └── digest v0.10.7
+         ├── hmac v0.12.1
+         │   └── ironrdp-pdu v0.11.0
+         │       ├── ironrdp-async v0.12.0
+         │       │   ├── ironrdp-capability v0.0.0
+         │       │   └── ironrdp-tokio v0.12.0
+         │       │       └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-cliprdr v0.9.0
+         │       │   └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-connector v0.12.0
+         │       │   ├── ironrdp-async v0.12.0 (*)
+         │       │   └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-displaycontrol v0.10.0
+         │       │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   └── ironrdp-session v0.13.0
+         │       │       └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-dvc v0.10.0
+         │       │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   ├── ironrdp-displaycontrol v0.10.0 (*)
+         │       │   ├── ironrdp-egfx v0.5.0
+         │       │   │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   │   ├── ironrdp-egfx-native v0.2.0
+         │       │   │   │   └── ironrdp-capability v0.0.0 (*)
+         │       │   │   └── ironrdp-session v0.13.0 (*)
+         │       │   ├── ironrdp-rdpei v0.3.0
+         │       │   │   └── ironrdp-session v0.13.0 (*)
+         │       │   └── ironrdp-session v0.13.0 (*)
+         │       ├── ironrdp-egfx v0.5.0 (*)
+         │       ├── ironrdp-graphics v0.11.0
+         │       │   ├── ironrdp-capability v0.0.0 (*)
+         │       │   ├── ironrdp-egfx v0.5.0 (*)
+         │       │   └── ironrdp-session v0.13.0 (*)
+         │       ├── ironrdp-input v0.9.0
+         │       │   └── ironrdp-capability v0.0.0 (*)
+         │       ├── ironrdp-rdpei v0.3.0 (*)
+         │       ├── ironrdp-session v0.13.0 (*)
+         │       └── ironrdp-svc v0.10.0
+         │           ├── ironrdp-capability v0.0.0 (*)
+         │           ├── ironrdp-cliprdr v0.9.0 (*)
+         │           ├── ironrdp-connector v0.12.0 (*)
+         │           ├── ironrdp-displaycontrol v0.10.0 (*)
+         │           ├── ironrdp-dvc v0.10.0 (*)
+         │           ├── ironrdp-rdpei v0.3.0 (*)
+         │           └── ironrdp-session v0.13.0 (*)
+         ├── md-5 v0.10.6
+         │   └── ironrdp-pdu v0.11.0 (*)
+         └── sha1 v0.10.7
+             └── tungstenite v0.29.0
+                 └── tokio-tungstenite v0.29.0
+                     └── ironrdp-mstsgu v0.1.0
+                         └── ironrdp-capability v0.0.0 (*)
+   ├ crypto-common v0.2.2
+     ├── aead v0.6.1
+     │   └── aes-gcm v0.11.1
+     │       └── picky v7.0.0-rc.26
+     │           ├── ironrdp-connector v0.12.0
+     │           │   ├── ironrdp-async v0.12.0
+     │           │   │   ├── ironrdp-capability v0.0.0
+     │           │   │   └── ironrdp-tokio v0.12.0
+     │           │   │       └── ironrdp-capability v0.0.0 (*)
+     │           │   └── ironrdp-capability v0.0.0 (*)
+     │           ├── sspi v0.23.0
+     │           │   ├── ironrdp-connector v0.12.0 (*)
+     │           │   └── ironrdp-mstsgu v0.1.0
+     │           │       └── ironrdp-capability v0.0.0 (*)
+     │           └── winscard v0.4.0
+     │               └── sspi v0.23.0 (*)
+     ├── cipher v0.5.2
+     │   ├── aes v0.9.4
+     │   │   ├── aes-gcm v0.11.1 (*)
+     │   │   ├── aes-kw v0.3.1
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── picky-krb v0.12.4
+     │   │       └── sspi v0.23.0 (*)
+     │   ├── aes-gcm v0.11.1 (*)
+     │   ├── cbc v0.2.1
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── picky-krb v0.12.4 (*)
+     │   ├── ctr v0.10.1
+     │   │   ├── aes-gcm v0.11.1 (*)
+     │   │   └── picky v7.0.0-rc.26 (*)
+     │   ├── des v0.9.0
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── picky-krb v0.12.4 (*)
+     │   ├── picky-krb v0.12.4 (*)
+     │   └── rc2 v0.9.0
+     │       └── picky v7.0.0-rc.26 (*)
+     ├── digest v0.11.3
+     │   ├── curve25519-dalek v5.1.0
+     │   │   ├── ed25519-dalek v3.0.0
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   └── x25519-dalek v3.0.0
+     │   │       └── picky v7.0.0-rc.26 (*)
+     │   ├── ecdsa v0.17.0
+     │   │   ├── p256 v0.14.0
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   ├── p384 v0.14.0
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   └── p521 v0.14.0
+     │   │       └── picky v7.0.0-rc.26 (*)
+     │   ├── elliptic-curve v0.14.3
+     │   │   ├── ecdsa v0.17.0 (*)
+     │   │   ├── p256 v0.14.0 (*)
+     │   │   ├── p384 v0.14.0 (*)
+     │   │   ├── p521 v0.14.0 (*)
+     │   │   └── primeorder v0.14.0
+     │   │       ├── p256 v0.14.0 (*)
+     │   │       ├── p384 v0.14.0 (*)
+     │   │       └── p521 v0.14.0 (*)
+     │   ├── hmac v0.13.0
+     │   │   ├── hkdf v0.13.0
+     │   │   │   └── elliptic-curve v0.14.3 (*)
+     │   │   ├── pbkdf2 v0.13.0
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   └── picky-krb v0.12.4 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   ├── picky-krb v0.12.4 (*)
+     │   │   ├── rfc6979 v0.6.0
+     │   │   │   └── ecdsa v0.17.0 (*)
+     │   │   └── sspi v0.23.0 (*)
+     │   ├── md-5 v0.11.0
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── sspi v0.23.0 (*)
+     │   ├── md4 v0.11.0
+     │   │   └── sspi v0.23.0 (*)
+     │   ├── pbkdf2 v0.13.0 (*)
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── rsa v0.10.0-rc.18
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   ├── sspi v0.23.0 (*)
+     │   │   └── winscard v0.4.0 (*)
+     │   ├── sha1 v0.11.0
+     │   │   ├── ironrdp-pdu v0.11.0
+     │   │   │   ├── ironrdp-async v0.12.0 (*)
+     │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   ├── ironrdp-cliprdr v0.9.0
+     │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   │   ├── ironrdp-connector v0.12.0 (*)
+     │   │   │   ├── ironrdp-displaycontrol v0.10.0
+     │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   └── ironrdp-session v0.13.0
+     │   │   │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │   │   ├── ironrdp-dvc v0.10.0
+     │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │   │   │   ├── ironrdp-egfx v0.5.0
+     │   │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   │   ├── ironrdp-egfx-native v0.2.0
+     │   │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   │   ├── ironrdp-rdpei v0.3.0
+     │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │   │   ├── ironrdp-graphics v0.11.0
+     │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   ├── ironrdp-input v0.9.0
+     │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   │   ├── ironrdp-rdpei v0.3.0 (*)
+     │   │   │   ├── ironrdp-session v0.13.0 (*)
+     │   │   │   └── ironrdp-svc v0.10.0
+     │   │   │       ├── ironrdp-capability v0.0.0 (*)
+     │   │   │       ├── ironrdp-cliprdr v0.9.0 (*)
+     │   │   │       ├── ironrdp-connector v0.12.0 (*)
+     │   │   │       ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │   │       ├── ironrdp-dvc v0.10.0 (*)
+     │   │   │       ├── ironrdp-rdpei v0.3.0 (*)
+     │   │   │       └── ironrdp-session v0.13.0 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   ├── picky-krb v0.12.4 (*)
+     │   │   ├── sspi v0.23.0 (*)
+     │   │   └── winscard v0.4.0 (*)
+     │   ├── sha2 v0.11.3
+     │   │   ├── ed25519-dalek v3.0.0 (*)
+     │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   ├── p256 v0.14.0 (*)
+     │   │   ├── p384 v0.14.0 (*)
+     │   │   ├── p521 v0.14.0 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── sspi v0.23.0 (*)
+     │   ├── sha3 v0.12.0
+     │   │   └── picky v7.0.0-rc.26 (*)
+     │   └── signature v3.0.0
+     │       ├── ecdsa v0.17.0 (*)
+     │       ├── ed25519 v3.0.0
+     │       │   └── ed25519-dalek v3.0.0 (*)
+     │       ├── ed25519-dalek v3.0.0 (*)
+     │       └── rsa v0.10.0-rc.18 (*)
+     ├── elliptic-curve v0.14.3 (*)
+     ├── picky v7.0.0-rc.26 (*)
+     ├── primefield v0.14.0
+     │   ├── p256 v0.14.0 (*)
+     │   ├── p384 v0.14.0 (*)
+     │   ├── p521 v0.14.0 (*)
+     │   ├── primeorder v0.14.0 (*)
+     │   └── wnaf v0.14.1
+     │       └── primeorder v0.14.0 (*)
+     └── universal-hash v0.6.1
+         └── polyval v0.7.3
+             └── ghash v0.6.0
+                 └── aes-gcm v0.11.1 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'der'
+   ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:57:1
+   │  
+57 │ ╭ der 0.7.10 registry+https://github.com/rust-lang/crates.io-index
+58 │ │ der 0.8.3 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ der v0.7.10
+     ├── pkcs1 v0.7.5
+     │   └── ironrdp-pdu v0.11.0
+     │       ├── ironrdp-async v0.12.0
+     │       │   ├── ironrdp-capability v0.0.0
+     │       │   └── ironrdp-tokio v0.12.0
+     │       │       └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-cliprdr v0.9.0
+     │       │   └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-connector v0.12.0
+     │       │   ├── ironrdp-async v0.12.0 (*)
+     │       │   └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-displaycontrol v0.10.0
+     │       │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   └── ironrdp-session v0.13.0
+     │       │       └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-dvc v0.10.0
+     │       │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   ├── ironrdp-displaycontrol v0.10.0 (*)
+     │       │   ├── ironrdp-egfx v0.5.0
+     │       │   │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   │   ├── ironrdp-egfx-native v0.2.0
+     │       │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │       │   │   └── ironrdp-session v0.13.0 (*)
+     │       │   ├── ironrdp-rdpei v0.3.0
+     │       │   │   └── ironrdp-session v0.13.0 (*)
+     │       │   └── ironrdp-session v0.13.0 (*)
+     │       ├── ironrdp-egfx v0.5.0 (*)
+     │       ├── ironrdp-graphics v0.11.0
+     │       │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   ├── ironrdp-egfx v0.5.0 (*)
+     │       │   └── ironrdp-session v0.13.0 (*)
+     │       ├── ironrdp-input v0.9.0
+     │       │   └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-rdpei v0.3.0 (*)
+     │       ├── ironrdp-session v0.13.0 (*)
+     │       └── ironrdp-svc v0.10.0
+     │           ├── ironrdp-capability v0.0.0 (*)
+     │           ├── ironrdp-cliprdr v0.9.0 (*)
+     │           ├── ironrdp-connector v0.12.0 (*)
+     │           ├── ironrdp-displaycontrol v0.10.0 (*)
+     │           ├── ironrdp-dvc v0.10.0 (*)
+     │           ├── ironrdp-rdpei v0.3.0 (*)
+     │           └── ironrdp-session v0.13.0 (*)
+     └── spki v0.7.3
+         └── pkcs1 v0.7.5 (*)
+   ├ der v0.8.3
+     ├── ecdsa v0.17.0
+     │   ├── p256 v0.14.0
+     │   │   └── picky v7.0.0-rc.26
+     │   │       ├── ironrdp-connector v0.12.0
+     │   │       │   ├── ironrdp-async v0.12.0
+     │   │       │   │   ├── ironrdp-capability v0.0.0
+     │   │       │   │   └── ironrdp-tokio v0.12.0
+     │   │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │       │   └── ironrdp-capability v0.0.0 (*)
+     │   │       ├── sspi v0.23.0
+     │   │       │   ├── ironrdp-connector v0.12.0 (*)
+     │   │       │   └── ironrdp-mstsgu v0.1.0
+     │   │       │       └── ironrdp-capability v0.0.0 (*)
+     │   │       └── winscard v0.4.0
+     │   │           └── sspi v0.23.0 (*)
+     │   ├── p384 v0.14.0
+     │   │   └── picky v7.0.0-rc.26 (*)
+     │   └── p521 v0.14.0
+     │       └── picky v7.0.0-rc.26 (*)
+     ├── pkcs1 v0.8.0-rc.4
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── rsa v0.10.0-rc.18
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   ├── sspi v0.23.0 (*)
+     │   │   └── winscard v0.4.0 (*)
+     │   └── sspi v0.23.0 (*)
+     ├── pkcs8 v0.11.0
+     │   ├── elliptic-curve v0.14.3
+     │   │   ├── ecdsa v0.17.0 (*)
+     │   │   ├── p256 v0.14.0 (*)
+     │   │   ├── p384 v0.14.0 (*)
+     │   │   ├── p521 v0.14.0 (*)
+     │   │   └── primeorder v0.14.0
+     │   │       ├── p256 v0.14.0 (*)
+     │   │       ├── p384 v0.14.0 (*)
+     │   │       └── p521 v0.14.0 (*)
+     │   └── rsa v0.10.0-rc.18 (*)
+     ├── sec1 v0.8.1
+     │   └── elliptic-curve v0.14.3 (*)
+     ├── spki v0.8.1
+     │   ├── ecdsa v0.17.0 (*)
+     │   ├── pkcs1 v0.8.0-rc.4 (*)
+     │   ├── pkcs8 v0.11.0 (*)
+     │   ├── rsa v0.10.0-rc.18 (*)
+     │   └── x509-cert v0.3.1
+     │       ├── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-pdu v0.11.0
+     │       │   ├── ironrdp-async v0.12.0 (*)
+     │       │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   ├── ironrdp-cliprdr v0.9.0
+     │       │   │   └── ironrdp-capability v0.0.0 (*)
+     │       │   ├── ironrdp-connector v0.12.0 (*)
+     │       │   ├── ironrdp-displaycontrol v0.10.0
+     │       │   │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   │   └── ironrdp-session v0.13.0
+     │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │       │   ├── ironrdp-dvc v0.10.0
+     │       │   │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+     │       │   │   ├── ironrdp-egfx v0.5.0
+     │       │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   │   │   ├── ironrdp-egfx-native v0.2.0
+     │       │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │       │   │   │   └── ironrdp-session v0.13.0 (*)
+     │       │   │   ├── ironrdp-rdpei v0.3.0
+     │       │   │   │   └── ironrdp-session v0.13.0 (*)
+     │       │   │   └── ironrdp-session v0.13.0 (*)
+     │       │   ├── ironrdp-egfx v0.5.0 (*)
+     │       │   ├── ironrdp-graphics v0.11.0
+     │       │   │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │       │   │   └── ironrdp-session v0.13.0 (*)
+     │       │   ├── ironrdp-input v0.9.0
+     │       │   │   └── ironrdp-capability v0.0.0 (*)
+     │       │   ├── ironrdp-rdpei v0.3.0 (*)
+     │       │   ├── ironrdp-session v0.13.0 (*)
+     │       │   └── ironrdp-svc v0.10.0
+     │       │       ├── ironrdp-capability v0.0.0 (*)
+     │       │       ├── ironrdp-cliprdr v0.9.0 (*)
+     │       │       ├── ironrdp-connector v0.12.0 (*)
+     │       │       ├── ironrdp-displaycontrol v0.10.0 (*)
+     │       │       ├── ironrdp-dvc v0.10.0 (*)
+     │       │       ├── ironrdp-rdpei v0.3.0 (*)
+     │       │       └── ironrdp-session v0.13.0 (*)
+     │       └── ironrdp-tls v0.3.0
+     │           ├── ironrdp-capability v0.0.0 (*)
+     │           └── ironrdp-mstsgu v0.1.0 (*)
+     └── x509-cert v0.3.1 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'digest'
+   ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:63:1
+   │  
+63 │ ╭ digest 0.10.7 registry+https://github.com/rust-lang/crates.io-index
+64 │ │ digest 0.11.3 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ digest v0.10.7
+     ├── hmac v0.12.1
+     │   └── ironrdp-pdu v0.11.0
+     │       ├── ironrdp-async v0.12.0
+     │       │   ├── ironrdp-capability v0.0.0
+     │       │   └── ironrdp-tokio v0.12.0
+     │       │       └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-cliprdr v0.9.0
+     │       │   └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-connector v0.12.0
+     │       │   ├── ironrdp-async v0.12.0 (*)
+     │       │   └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-displaycontrol v0.10.0
+     │       │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   └── ironrdp-session v0.13.0
+     │       │       └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-dvc v0.10.0
+     │       │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   ├── ironrdp-displaycontrol v0.10.0 (*)
+     │       │   ├── ironrdp-egfx v0.5.0
+     │       │   │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   │   ├── ironrdp-egfx-native v0.2.0
+     │       │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │       │   │   └── ironrdp-session v0.13.0 (*)
+     │       │   ├── ironrdp-rdpei v0.3.0
+     │       │   │   └── ironrdp-session v0.13.0 (*)
+     │       │   └── ironrdp-session v0.13.0 (*)
+     │       ├── ironrdp-egfx v0.5.0 (*)
+     │       ├── ironrdp-graphics v0.11.0
+     │       │   ├── ironrdp-capability v0.0.0 (*)
+     │       │   ├── ironrdp-egfx v0.5.0 (*)
+     │       │   └── ironrdp-session v0.13.0 (*)
+     │       ├── ironrdp-input v0.9.0
+     │       │   └── ironrdp-capability v0.0.0 (*)
+     │       ├── ironrdp-rdpei v0.3.0 (*)
+     │       ├── ironrdp-session v0.13.0 (*)
+     │       └── ironrdp-svc v0.10.0
+     │           ├── ironrdp-capability v0.0.0 (*)
+     │           ├── ironrdp-cliprdr v0.9.0 (*)
+     │           ├── ironrdp-connector v0.12.0 (*)
+     │           ├── ironrdp-displaycontrol v0.10.0 (*)
+     │           ├── ironrdp-dvc v0.10.0 (*)
+     │           ├── ironrdp-rdpei v0.3.0 (*)
+     │           └── ironrdp-session v0.13.0 (*)
+     ├── md-5 v0.10.6
+     │   └── ironrdp-pdu v0.11.0 (*)
+     └── sha1 v0.10.7
+         └── tungstenite v0.29.0
+             └── tokio-tungstenite v0.29.0
+                 └── ironrdp-mstsgu v0.1.0
+                     └── ironrdp-capability v0.0.0 (*)
+   ├ digest v0.11.3
+     ├── curve25519-dalek v5.1.0
+     │   ├── ed25519-dalek v3.0.0
+     │   │   └── picky v7.0.0-rc.26
+     │   │       ├── ironrdp-connector v0.12.0
+     │   │       │   ├── ironrdp-async v0.12.0
+     │   │       │   │   ├── ironrdp-capability v0.0.0
+     │   │       │   │   └── ironrdp-tokio v0.12.0
+     │   │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │       │   └── ironrdp-capability v0.0.0 (*)
+     │   │       ├── sspi v0.23.0
+     │   │       │   ├── ironrdp-connector v0.12.0 (*)
+     │   │       │   └── ironrdp-mstsgu v0.1.0
+     │   │       │       └── ironrdp-capability v0.0.0 (*)
+     │   │       └── winscard v0.4.0
+     │   │           └── sspi v0.23.0 (*)
+     │   └── x25519-dalek v3.0.0
+     │       └── picky v7.0.0-rc.26 (*)
+     ├── ecdsa v0.17.0
+     │   ├── p256 v0.14.0
+     │   │   └── picky v7.0.0-rc.26 (*)
+     │   ├── p384 v0.14.0
+     │   │   └── picky v7.0.0-rc.26 (*)
+     │   └── p521 v0.14.0
+     │       └── picky v7.0.0-rc.26 (*)
+     ├── elliptic-curve v0.14.3
+     │   ├── ecdsa v0.17.0 (*)
+     │   ├── p256 v0.14.0 (*)
+     │   ├── p384 v0.14.0 (*)
+     │   ├── p521 v0.14.0 (*)
+     │   └── primeorder v0.14.0
+     │       ├── p256 v0.14.0 (*)
+     │       ├── p384 v0.14.0 (*)
+     │       └── p521 v0.14.0 (*)
+     ├── hmac v0.13.0
+     │   ├── hkdf v0.13.0
+     │   │   └── elliptic-curve v0.14.3 (*)
+     │   ├── pbkdf2 v0.13.0
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   └── picky-krb v0.12.4
+     │   │       └── sspi v0.23.0 (*)
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── picky-krb v0.12.4 (*)
+     │   ├── rfc6979 v0.6.0
+     │   │   └── ecdsa v0.17.0 (*)
+     │   └── sspi v0.23.0 (*)
+     ├── md-5 v0.11.0
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   └── sspi v0.23.0 (*)
+     ├── md4 v0.11.0
+     │   └── sspi v0.23.0 (*)
+     ├── pbkdf2 v0.13.0 (*)
+     ├── picky v7.0.0-rc.26 (*)
+     ├── rsa v0.10.0-rc.18
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── sspi v0.23.0 (*)
+     │   └── winscard v0.4.0 (*)
+     ├── sha1 v0.11.0
+     │   ├── ironrdp-pdu v0.11.0
+     │   │   ├── ironrdp-async v0.12.0 (*)
+     │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   ├── ironrdp-cliprdr v0.9.0
+     │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   ├── ironrdp-connector v0.12.0 (*)
+     │   │   ├── ironrdp-displaycontrol v0.10.0
+     │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   └── ironrdp-session v0.13.0
+     │   │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │   ├── ironrdp-dvc v0.10.0
+     │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │   │   ├── ironrdp-egfx v0.5.0
+     │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   ├── ironrdp-egfx-native v0.2.0
+     │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   ├── ironrdp-rdpei v0.3.0
+     │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │   ├── ironrdp-graphics v0.11.0
+     │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   ├── ironrdp-input v0.9.0
+     │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   ├── ironrdp-rdpei v0.3.0 (*)
+     │   │   ├── ironrdp-session v0.13.0 (*)
+     │   │   └── ironrdp-svc v0.10.0
+     │   │       ├── ironrdp-capability v0.0.0 (*)
+     │   │       ├── ironrdp-cliprdr v0.9.0 (*)
+     │   │       ├── ironrdp-connector v0.12.0 (*)
+     │   │       ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │       ├── ironrdp-dvc v0.10.0 (*)
+     │   │       ├── ironrdp-rdpei v0.3.0 (*)
+     │   │       └── ironrdp-session v0.13.0 (*)
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── picky-krb v0.12.4 (*)
+     │   ├── sspi v0.23.0 (*)
+     │   └── winscard v0.4.0 (*)
+     ├── sha2 v0.11.3
+     │   ├── ed25519-dalek v3.0.0 (*)
+     │   ├── ironrdp-capability v0.0.0 (*)
+     │   ├── p256 v0.14.0 (*)
+     │   ├── p384 v0.14.0 (*)
+     │   ├── p521 v0.14.0 (*)
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   └── sspi v0.23.0 (*)
+     ├── sha3 v0.12.0
+     │   └── picky v7.0.0-rc.26 (*)
+     └── signature v3.0.0
+         ├── ecdsa v0.17.0 (*)
+         ├── ed25519 v3.0.0
+         │   └── ed25519-dalek v3.0.0 (*)
+         ├── ed25519-dalek v3.0.0 (*)
+         └── rsa v0.10.0-rc.18 (*)
+
+warning[duplicate]: found 3 duplicate entries for crate 'getrandom'
+   ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:91:1
+   │  
+91 │ ╭ getrandom 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+92 │ │ getrandom 0.3.4 registry+https://github.com/rust-lang/crates.io-index
+93 │ │ getrandom 0.4.3 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰─────────────────────────────────────────────────────────────────────┘ lock entries
+   │  
+   ├ getrandom v0.2.17
+     └── rand_core v0.6.4
+         ├── rand v0.8.8
+         │   └── portpicker v0.1.1
+         │       └── sspi v0.23.0
+         │           ├── ironrdp-connector v0.12.0
+         │           │   ├── ironrdp-async v0.12.0
+         │           │   │   ├── ironrdp-capability v0.0.0
+         │           │   │   └── ironrdp-tokio v0.12.0
+         │           │   │       └── ironrdp-capability v0.0.0 (*)
+         │           │   └── ironrdp-capability v0.0.0 (*)
+         │           └── ironrdp-mstsgu v0.1.0
+         │               └── ironrdp-capability v0.0.0 (*)
+         └── rand_chacha v0.3.1
+             └── rand v0.8.8 (*)
+   ├ getrandom v0.3.4
+     ├── rand_core v0.9.5
+     │   ├── rand v0.9.5
+     │   │   ├── ironrdp-connector v0.12.0
+     │   │   │   ├── ironrdp-async v0.12.0
+     │   │   │   │   ├── ironrdp-capability v0.0.0
+     │   │   │   │   └── ironrdp-tokio v0.12.0
+     │   │   │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   └── tungstenite v0.29.0
+     │   │       └── tokio-tungstenite v0.29.0
+     │   │           └── ironrdp-mstsgu v0.1.0
+     │   │               └── ironrdp-capability v0.0.0 (*)
+     │   └── rand_chacha v0.9.0
+     │       └── rand v0.9.5 (*)
+     └── sspi v0.23.0
+         ├── ironrdp-connector v0.12.0 (*)
+         └── ironrdp-mstsgu v0.1.0 (*)
+   ├ getrandom v0.4.3
+     ├── crypto-bigint v0.7.11
+     │   ├── crypto-primes v0.7.2
+     │   │   └── rsa v0.10.0-rc.18
+     │   │       ├── picky v7.0.0-rc.26
+     │   │       │   ├── ironrdp-connector v0.12.0
+     │   │       │   │   ├── ironrdp-async v0.12.0
+     │   │       │   │   │   ├── ironrdp-capability v0.0.0
+     │   │       │   │   │   └── ironrdp-tokio v0.12.0
+     │   │       │   │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │       │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │       │   ├── sspi v0.23.0
+     │   │       │   │   ├── ironrdp-connector v0.12.0 (*)
+     │   │       │   │   └── ironrdp-mstsgu v0.1.0
+     │   │       │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │       │   └── winscard v0.4.0
+     │   │       │       └── sspi v0.23.0 (*)
+     │   │       ├── sspi v0.23.0 (*)
+     │   │       └── winscard v0.4.0 (*)
+     │   ├── elliptic-curve v0.14.3
+     │   │   ├── ecdsa v0.17.0
+     │   │   │   ├── p256 v0.14.0
+     │   │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   │   ├── p384 v0.14.0
+     │   │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   │   └── p521 v0.14.0
+     │   │   │       └── picky v7.0.0-rc.26 (*)
+     │   │   ├── p256 v0.14.0 (*)
+     │   │   ├── p384 v0.14.0 (*)
+     │   │   ├── p521 v0.14.0 (*)
+     │   │   └── primeorder v0.14.0
+     │   │       ├── p256 v0.14.0 (*)
+     │   │       ├── p384 v0.14.0 (*)
+     │   │       └── p521 v0.14.0 (*)
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── picky-asn1-x509 v0.15.6
+     │   │   ├── ironrdp-connector v0.12.0 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   ├── picky-krb v0.12.4
+     │   │   │   └── sspi v0.23.0 (*)
+     │   │   ├── sspi v0.23.0 (*)
+     │   │   └── winscard v0.4.0 (*)
+     │   ├── picky-krb v0.12.4 (*)
+     │   ├── primefield v0.14.0
+     │   │   ├── p256 v0.14.0 (*)
+     │   │   ├── p384 v0.14.0 (*)
+     │   │   ├── p521 v0.14.0 (*)
+     │   │   ├── primeorder v0.14.0 (*)
+     │   │   └── wnaf v0.14.1
+     │   │       └── primeorder v0.14.0 (*)
+     │   ├── rfc6979 v0.6.0
+     │   │   └── ecdsa v0.17.0 (*)
+     │   ├── rsa v0.10.0-rc.18 (*)
+     │   ├── sspi v0.23.0 (*)
+     │   └── winscard v0.4.0 (*)
+     ├── crypto-common v0.2.2
+     │   ├── aead v0.6.1
+     │   │   └── aes-gcm v0.11.1
+     │   │       └── picky v7.0.0-rc.26 (*)
+     │   ├── cipher v0.5.2
+     │   │   ├── aes v0.9.4
+     │   │   │   ├── aes-gcm v0.11.1 (*)
+     │   │   │   ├── aes-kw v0.3.1
+     │   │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   └── picky-krb v0.12.4 (*)
+     │   │   ├── aes-gcm v0.11.1 (*)
+     │   │   ├── cbc v0.2.1
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   └── picky-krb v0.12.4 (*)
+     │   │   ├── ctr v0.10.1
+     │   │   │   ├── aes-gcm v0.11.1 (*)
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   ├── des v0.9.0
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   └── picky-krb v0.12.4 (*)
+     │   │   ├── picky-krb v0.12.4 (*)
+     │   │   └── rc2 v0.9.0
+     │   │       └── picky v7.0.0-rc.26 (*)
+     │   ├── digest v0.11.3
+     │   │   ├── curve25519-dalek v5.1.0
+     │   │   │   ├── ed25519-dalek v3.0.0
+     │   │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   │   └── x25519-dalek v3.0.0
+     │   │   │       └── picky v7.0.0-rc.26 (*)
+     │   │   ├── ecdsa v0.17.0 (*)
+     │   │   ├── elliptic-curve v0.14.3 (*)
+     │   │   ├── hmac v0.13.0
+     │   │   │   ├── hkdf v0.13.0
+     │   │   │   │   └── elliptic-curve v0.14.3 (*)
+     │   │   │   ├── pbkdf2 v0.13.0
+     │   │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   │   └── picky-krb v0.12.4 (*)
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   ├── picky-krb v0.12.4 (*)
+     │   │   │   ├── rfc6979 v0.6.0 (*)
+     │   │   │   └── sspi v0.23.0 (*)
+     │   │   ├── md-5 v0.11.0
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   └── sspi v0.23.0 (*)
+     │   │   ├── md4 v0.11.0
+     │   │   │   └── sspi v0.23.0 (*)
+     │   │   ├── pbkdf2 v0.13.0 (*)
+     │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   ├── rsa v0.10.0-rc.18 (*)
+     │   │   ├── sha1 v0.11.0
+     │   │   │   ├── ironrdp-pdu v0.11.0
+     │   │   │   │   ├── ironrdp-async v0.12.0 (*)
+     │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   ├── ironrdp-cliprdr v0.9.0
+     │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   ├── ironrdp-connector v0.12.0 (*)
+     │   │   │   │   ├── ironrdp-displaycontrol v0.10.0
+     │   │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   │   └── ironrdp-session v0.13.0
+     │   │   │   │   │       └── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   ├── ironrdp-dvc v0.10.0
+     │   │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │   │   │   │   ├── ironrdp-egfx v0.5.0
+     │   │   │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   │   │   ├── ironrdp-egfx-native v0.2.0
+     │   │   │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   │   │   ├── ironrdp-rdpei v0.3.0
+     │   │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │   │   │   ├── ironrdp-graphics v0.11.0
+     │   │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   │   ├── ironrdp-egfx v0.5.0 (*)
+     │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+     │   │   │   │   ├── ironrdp-input v0.9.0
+     │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+     │   │   │   │   ├── ironrdp-rdpei v0.3.0 (*)
+     │   │   │   │   ├── ironrdp-session v0.13.0 (*)
+     │   │   │   │   └── ironrdp-svc v0.10.0
+     │   │   │   │       ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   │       ├── ironrdp-cliprdr v0.9.0 (*)
+     │   │   │   │       ├── ironrdp-connector v0.12.0 (*)
+     │   │   │   │       ├── ironrdp-displaycontrol v0.10.0 (*)
+     │   │   │   │       ├── ironrdp-dvc v0.10.0 (*)
+     │   │   │   │       ├── ironrdp-rdpei v0.3.0 (*)
+     │   │   │   │       └── ironrdp-session v0.13.0 (*)
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   ├── picky-krb v0.12.4 (*)
+     │   │   │   ├── sspi v0.23.0 (*)
+     │   │   │   └── winscard v0.4.0 (*)
+     │   │   ├── sha2 v0.11.3
+     │   │   │   ├── ed25519-dalek v3.0.0 (*)
+     │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │   │   │   ├── p256 v0.14.0 (*)
+     │   │   │   ├── p384 v0.14.0 (*)
+     │   │   │   ├── p521 v0.14.0 (*)
+     │   │   │   ├── picky v7.0.0-rc.26 (*)
+     │   │   │   └── sspi v0.23.0 (*)
+     │   │   ├── sha3 v0.12.0
+     │   │   │   └── picky v7.0.0-rc.26 (*)
+     │   │   └── signature v3.0.0
+     │   │       ├── ecdsa v0.17.0 (*)
+     │   │       ├── ed25519 v3.0.0
+     │   │       │   └── ed25519-dalek v3.0.0 (*)
+     │   │       ├── ed25519-dalek v3.0.0 (*)
+     │   │       └── rsa v0.10.0-rc.18 (*)
+     │   ├── elliptic-curve v0.14.3 (*)
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── primefield v0.14.0 (*)
+     │   └── universal-hash v0.6.1
+     │       └── polyval v0.7.3
+     │           └── ghash v0.6.0
+     │               └── aes-gcm v0.11.1 (*)
+     ├── jobserver v0.1.35
+     │   └── cc v1.12.0
+     │       ├── (build) aws-lc-sys v0.47.0
+     │       │   └── aws-lc-rs v1.19.0
+     │       │       ├── rustls v0.23.46
+     │       │       │   ├── hyper-rustls v0.27.10
+     │       │       │   │   └── reqwest v0.12.28
+     │       │       │   │       └── sspi v0.23.0 (*)
+     │       │       │   ├── ironrdp-capability v0.0.0 (*)
+     │       │       │   ├── reqwest v0.12.28 (*)
+     │       │       │   ├── sspi v0.23.0 (*)
+     │       │       │   ├── tokio-rustls v0.26.6
+     │       │       │   │   ├── hyper-rustls v0.27.10 (*)
+     │       │       │   │   ├── ironrdp-tls v0.3.0
+     │       │       │   │   │   ├── ironrdp-capability v0.0.0 (*)
+     │       │       │   │   │   └── ironrdp-mstsgu v0.1.0 (*)
+     │       │       │   │   ├── reqwest v0.12.28 (*)
+     │       │       │   │   └── tokio-tungstenite v0.29.0
+     │       │       │   │       └── ironrdp-mstsgu v0.1.0 (*)
+     │       │       │   ├── tokio-tungstenite v0.29.0 (*)
+     │       │       │   └── tungstenite v0.29.0
+     │       │       │       └── tokio-tungstenite v0.29.0 (*)
+     │       │       └── rustls-webpki v0.103.17
+     │       │           └── rustls v0.23.46 (*)
+     │       ├── cmake v0.1.58
+     │       │   └── (build) aws-lc-sys v0.47.0 (*)
+     │       └── (build) libz-sys v1.1.33
+     │           └── flate2 v1.1.11
+     │               ├── png v0.17.16
+     │               │   └── ironrdp-capability v0.0.0 (*)
+     │               └── winscard v0.4.0 (*)
+     ├── rand v0.10.4
+     │   ├── picky v7.0.0-rc.26 (*)
+     │   ├── picky-krb v0.12.4 (*)
+     │   └── sspi v0.23.0 (*)
+     └── uuid v1.29.3
+         ├── ironrdp-mstsgu v0.1.0 (*)
+         ├── picky-krb v0.12.4 (*)
+         ├── sspi v0.23.0 (*)
+         └── winscard v0.4.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'hmac'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:100:1
+    │  
+100 │ ╭ hmac 0.12.1 registry+https://github.com/rust-lang/crates.io-index
+101 │ │ hmac 0.13.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ hmac v0.12.1
+      └── ironrdp-pdu v0.11.0
+          ├── ironrdp-async v0.12.0
+          │   ├── ironrdp-capability v0.0.0
+          │   └── ironrdp-tokio v0.12.0
+          │       └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-cliprdr v0.9.0
+          │   └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-connector v0.12.0
+          │   ├── ironrdp-async v0.12.0 (*)
+          │   └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-displaycontrol v0.10.0
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   └── ironrdp-session v0.13.0
+          │       └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-dvc v0.10.0
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-displaycontrol v0.10.0 (*)
+          │   ├── ironrdp-egfx v0.5.0
+          │   │   ├── ironrdp-capability v0.0.0 (*)
+          │   │   ├── ironrdp-egfx-native v0.2.0
+          │   │   │   └── ironrdp-capability v0.0.0 (*)
+          │   │   └── ironrdp-session v0.13.0 (*)
+          │   ├── ironrdp-rdpei v0.3.0
+          │   │   └── ironrdp-session v0.13.0 (*)
+          │   └── ironrdp-session v0.13.0 (*)
+          ├── ironrdp-egfx v0.5.0 (*)
+          ├── ironrdp-graphics v0.11.0
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-egfx v0.5.0 (*)
+          │   └── ironrdp-session v0.13.0 (*)
+          ├── ironrdp-input v0.9.0
+          │   └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-rdpei v0.3.0 (*)
+          ├── ironrdp-session v0.13.0 (*)
+          └── ironrdp-svc v0.10.0
+              ├── ironrdp-capability v0.0.0 (*)
+              ├── ironrdp-cliprdr v0.9.0 (*)
+              ├── ironrdp-connector v0.12.0 (*)
+              ├── ironrdp-displaycontrol v0.10.0 (*)
+              ├── ironrdp-dvc v0.10.0 (*)
+              ├── ironrdp-rdpei v0.3.0 (*)
+              └── ironrdp-session v0.13.0 (*)
+    ├ hmac v0.13.0
+      ├── hkdf v0.13.0
+      │   └── elliptic-curve v0.14.3
+      │       ├── ecdsa v0.17.0
+      │       │   ├── p256 v0.14.0
+      │       │   │   └── picky v7.0.0-rc.26
+      │       │   │       ├── ironrdp-connector v0.12.0
+      │       │   │       │   ├── ironrdp-async v0.12.0
+      │       │   │       │   │   ├── ironrdp-capability v0.0.0
+      │       │   │       │   │   └── ironrdp-tokio v0.12.0
+      │       │   │       │   │       └── ironrdp-capability v0.0.0 (*)
+      │       │   │       │   └── ironrdp-capability v0.0.0 (*)
+      │       │   │       ├── sspi v0.23.0
+      │       │   │       │   ├── ironrdp-connector v0.12.0 (*)
+      │       │   │       │   └── ironrdp-mstsgu v0.1.0
+      │       │   │       │       └── ironrdp-capability v0.0.0 (*)
+      │       │   │       └── winscard v0.4.0
+      │       │   │           └── sspi v0.23.0 (*)
+      │       │   ├── p384 v0.14.0
+      │       │   │   └── picky v7.0.0-rc.26 (*)
+      │       │   └── p521 v0.14.0
+      │       │       └── picky v7.0.0-rc.26 (*)
+      │       ├── p256 v0.14.0 (*)
+      │       ├── p384 v0.14.0 (*)
+      │       ├── p521 v0.14.0 (*)
+      │       └── primeorder v0.14.0
+      │           ├── p256 v0.14.0 (*)
+      │           ├── p384 v0.14.0 (*)
+      │           └── p521 v0.14.0 (*)
+      ├── pbkdf2 v0.13.0
+      │   ├── picky v7.0.0-rc.26 (*)
+      │   └── picky-krb v0.12.4
+      │       └── sspi v0.23.0 (*)
+      ├── picky v7.0.0-rc.26 (*)
+      ├── picky-krb v0.12.4 (*)
+      ├── rfc6979 v0.6.0
+      │   └── ecdsa v0.17.0 (*)
+      └── sspi v0.23.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'md-5'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:156:1
+    │  
+156 │ ╭ md-5 0.10.6 registry+https://github.com/rust-lang/crates.io-index
+157 │ │ md-5 0.11.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ md-5 v0.10.6
+      └── ironrdp-pdu v0.11.0
+          ├── ironrdp-async v0.12.0
+          │   ├── ironrdp-capability v0.0.0
+          │   └── ironrdp-tokio v0.12.0
+          │       └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-cliprdr v0.9.0
+          │   └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-connector v0.12.0
+          │   ├── ironrdp-async v0.12.0 (*)
+          │   └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-displaycontrol v0.10.0
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   └── ironrdp-session v0.13.0
+          │       └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-dvc v0.10.0
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-displaycontrol v0.10.0 (*)
+          │   ├── ironrdp-egfx v0.5.0
+          │   │   ├── ironrdp-capability v0.0.0 (*)
+          │   │   ├── ironrdp-egfx-native v0.2.0
+          │   │   │   └── ironrdp-capability v0.0.0 (*)
+          │   │   └── ironrdp-session v0.13.0 (*)
+          │   ├── ironrdp-rdpei v0.3.0
+          │   │   └── ironrdp-session v0.13.0 (*)
+          │   └── ironrdp-session v0.13.0 (*)
+          ├── ironrdp-egfx v0.5.0 (*)
+          ├── ironrdp-graphics v0.11.0
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-egfx v0.5.0 (*)
+          │   └── ironrdp-session v0.13.0 (*)
+          ├── ironrdp-input v0.9.0
+          │   └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-rdpei v0.3.0 (*)
+          ├── ironrdp-session v0.13.0 (*)
+          └── ironrdp-svc v0.10.0
+              ├── ironrdp-capability v0.0.0 (*)
+              ├── ironrdp-cliprdr v0.9.0 (*)
+              ├── ironrdp-connector v0.12.0 (*)
+              ├── ironrdp-displaycontrol v0.10.0 (*)
+              ├── ironrdp-dvc v0.10.0 (*)
+              ├── ironrdp-rdpei v0.3.0 (*)
+              └── ironrdp-session v0.13.0 (*)
+    ├ md-5 v0.11.0
+      ├── picky v7.0.0-rc.26
+      │   ├── ironrdp-connector v0.12.0
+      │   │   ├── ironrdp-async v0.12.0
+      │   │   │   ├── ironrdp-capability v0.0.0
+      │   │   │   └── ironrdp-tokio v0.12.0
+      │   │   │       └── ironrdp-capability v0.0.0 (*)
+      │   │   └── ironrdp-capability v0.0.0 (*)
+      │   ├── sspi v0.23.0
+      │   │   ├── ironrdp-connector v0.12.0 (*)
+      │   │   └── ironrdp-mstsgu v0.1.0
+      │   │       └── ironrdp-capability v0.0.0 (*)
+      │   └── winscard v0.4.0
+      │       └── sspi v0.23.0 (*)
+      └── sspi v0.23.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'miniz_oxide'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:161:1
+    │  
+161 │ ╭ miniz_oxide 0.8.9 registry+https://github.com/rust-lang/crates.io-index
+162 │ │ miniz_oxide 0.9.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰───────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ miniz_oxide v0.8.9
+      └── png v0.17.16
+          └── ironrdp-capability v0.0.0
+    ├ miniz_oxide v0.9.1
+      └── flate2 v1.1.11
+          ├── png v0.17.16
+          │   └── ironrdp-capability v0.0.0
+          └── winscard v0.4.0
+              └── sspi v0.23.0
+                  ├── ironrdp-connector v0.12.0
+                  │   ├── ironrdp-async v0.12.0
+                  │   │   ├── ironrdp-capability v0.0.0 (*)
+                  │   │   └── ironrdp-tokio v0.12.0
+                  │   │       └── ironrdp-capability v0.0.0 (*)
+                  │   └── ironrdp-capability v0.0.0 (*)
+                  └── ironrdp-mstsgu v0.1.0
+                      └── ironrdp-capability v0.0.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'pkcs1'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:186:1
+    │  
+186 │ ╭ pkcs1 0.7.5 registry+https://github.com/rust-lang/crates.io-index
+187 │ │ pkcs1 0.8.0-rc.4 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ pkcs1 v0.7.5
+      └── ironrdp-pdu v0.11.0
+          ├── ironrdp-async v0.12.0
+          │   ├── ironrdp-capability v0.0.0
+          │   └── ironrdp-tokio v0.12.0
+          │       └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-cliprdr v0.9.0
+          │   └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-connector v0.12.0
+          │   ├── ironrdp-async v0.12.0 (*)
+          │   └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-displaycontrol v0.10.0
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   └── ironrdp-session v0.13.0
+          │       └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-dvc v0.10.0
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-displaycontrol v0.10.0 (*)
+          │   ├── ironrdp-egfx v0.5.0
+          │   │   ├── ironrdp-capability v0.0.0 (*)
+          │   │   ├── ironrdp-egfx-native v0.2.0
+          │   │   │   └── ironrdp-capability v0.0.0 (*)
+          │   │   └── ironrdp-session v0.13.0 (*)
+          │   ├── ironrdp-rdpei v0.3.0
+          │   │   └── ironrdp-session v0.13.0 (*)
+          │   └── ironrdp-session v0.13.0 (*)
+          ├── ironrdp-egfx v0.5.0 (*)
+          ├── ironrdp-graphics v0.11.0
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-egfx v0.5.0 (*)
+          │   └── ironrdp-session v0.13.0 (*)
+          ├── ironrdp-input v0.9.0
+          │   └── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-rdpei v0.3.0 (*)
+          ├── ironrdp-session v0.13.0 (*)
+          └── ironrdp-svc v0.10.0
+              ├── ironrdp-capability v0.0.0 (*)
+              ├── ironrdp-cliprdr v0.9.0 (*)
+              ├── ironrdp-connector v0.12.0 (*)
+              ├── ironrdp-displaycontrol v0.10.0 (*)
+              ├── ironrdp-dvc v0.10.0 (*)
+              ├── ironrdp-rdpei v0.3.0 (*)
+              └── ironrdp-session v0.13.0 (*)
+    ├ pkcs1 v0.8.0-rc.4
+      ├── picky v7.0.0-rc.26
+      │   ├── ironrdp-connector v0.12.0
+      │   │   ├── ironrdp-async v0.12.0
+      │   │   │   ├── ironrdp-capability v0.0.0
+      │   │   │   └── ironrdp-tokio v0.12.0
+      │   │   │       └── ironrdp-capability v0.0.0 (*)
+      │   │   └── ironrdp-capability v0.0.0 (*)
+      │   ├── sspi v0.23.0
+      │   │   ├── ironrdp-connector v0.12.0 (*)
+      │   │   └── ironrdp-mstsgu v0.1.0
+      │   │       └── ironrdp-capability v0.0.0 (*)
+      │   └── winscard v0.4.0
+      │       └── sspi v0.23.0 (*)
+      ├── rsa v0.10.0-rc.18
+      │   ├── picky v7.0.0-rc.26 (*)
+      │   ├── sspi v0.23.0 (*)
+      │   └── winscard v0.4.0 (*)
+      └── sspi v0.23.0 (*)
+
+warning[duplicate]: found 3 duplicate entries for crate 'rand'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:201:1
+    │  
+201 │ ╭ rand 0.8.8 registry+https://github.com/rust-lang/crates.io-index
+202 │ │ rand 0.9.5 registry+https://github.com/rust-lang/crates.io-index
+203 │ │ rand 0.10.4 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ rand v0.8.8
+      └── portpicker v0.1.1
+          └── sspi v0.23.0
+              ├── ironrdp-connector v0.12.0
+              │   ├── ironrdp-async v0.12.0
+              │   │   ├── ironrdp-capability v0.0.0
+              │   │   └── ironrdp-tokio v0.12.0
+              │   │       └── ironrdp-capability v0.0.0 (*)
+              │   └── ironrdp-capability v0.0.0 (*)
+              └── ironrdp-mstsgu v0.1.0
+                  └── ironrdp-capability v0.0.0 (*)
+    ├ rand v0.9.5
+      ├── ironrdp-connector v0.12.0
+      │   ├── ironrdp-async v0.12.0
+      │   │   ├── ironrdp-capability v0.0.0
+      │   │   └── ironrdp-tokio v0.12.0
+      │   │       └── ironrdp-capability v0.0.0 (*)
+      │   └── ironrdp-capability v0.0.0 (*)
+      └── tungstenite v0.29.0
+          └── tokio-tungstenite v0.29.0
+              └── ironrdp-mstsgu v0.1.0
+                  └── ironrdp-capability v0.0.0 (*)
+    ├ rand v0.10.4
+      ├── picky v7.0.0-rc.26
+      │   ├── ironrdp-connector v0.12.0
+      │   │   ├── ironrdp-async v0.12.0
+      │   │   │   ├── ironrdp-capability v0.0.0
+      │   │   │   └── ironrdp-tokio v0.12.0
+      │   │   │       └── ironrdp-capability v0.0.0 (*)
+      │   │   └── ironrdp-capability v0.0.0 (*)
+      │   ├── sspi v0.23.0
+      │   │   ├── ironrdp-connector v0.12.0 (*)
+      │   │   └── ironrdp-mstsgu v0.1.0
+      │   │       └── ironrdp-capability v0.0.0 (*)
+      │   └── winscard v0.4.0
+      │       └── sspi v0.23.0 (*)
+      ├── picky-krb v0.12.4
+      │   └── sspi v0.23.0 (*)
+      └── sspi v0.23.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'rand_chacha'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:204:1
+    │  
+204 │ ╭ rand_chacha 0.3.1 registry+https://github.com/rust-lang/crates.io-index
+205 │ │ rand_chacha 0.9.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰───────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ rand_chacha v0.3.1
+      └── rand v0.8.8
+          └── portpicker v0.1.1
+              └── sspi v0.23.0
+                  ├── ironrdp-connector v0.12.0
+                  │   ├── ironrdp-async v0.12.0
+                  │   │   ├── ironrdp-capability v0.0.0
+                  │   │   └── ironrdp-tokio v0.12.0
+                  │   │       └── ironrdp-capability v0.0.0 (*)
+                  │   └── ironrdp-capability v0.0.0 (*)
+                  └── ironrdp-mstsgu v0.1.0
+                      └── ironrdp-capability v0.0.0 (*)
+    ├ rand_chacha v0.9.0
+      └── rand v0.9.5
+          ├── ironrdp-connector v0.12.0
+          │   ├── ironrdp-async v0.12.0
+          │   │   ├── ironrdp-capability v0.0.0
+          │   │   └── ironrdp-tokio v0.12.0
+          │   │       └── ironrdp-capability v0.0.0 (*)
+          │   └── ironrdp-capability v0.0.0 (*)
+          └── tungstenite v0.29.0
+              └── tokio-tungstenite v0.29.0
+                  └── ironrdp-mstsgu v0.1.0
+                      └── ironrdp-capability v0.0.0 (*)
+
+warning[duplicate]: found 3 duplicate entries for crate 'rand_core'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:206:1
+    │  
+206 │ ╭ rand_core 0.6.4 registry+https://github.com/rust-lang/crates.io-index
+207 │ │ rand_core 0.9.5 registry+https://github.com/rust-lang/crates.io-index
+208 │ │ rand_core 0.10.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ rand_core v0.6.4
+      ├── rand v0.8.8
+      │   └── portpicker v0.1.1
+      │       └── sspi v0.23.0
+      │           ├── ironrdp-connector v0.12.0
+      │           │   ├── ironrdp-async v0.12.0
+      │           │   │   ├── ironrdp-capability v0.0.0
+      │           │   │   └── ironrdp-tokio v0.12.0
+      │           │   │       └── ironrdp-capability v0.0.0 (*)
+      │           │   └── ironrdp-capability v0.0.0 (*)
+      │           └── ironrdp-mstsgu v0.1.0
+      │               └── ironrdp-capability v0.0.0 (*)
+      └── rand_chacha v0.3.1
+          └── rand v0.8.8 (*)
+    ├ rand_core v0.9.5
+      ├── rand v0.9.5
+      │   ├── ironrdp-connector v0.12.0
+      │   │   ├── ironrdp-async v0.12.0
+      │   │   │   ├── ironrdp-capability v0.0.0
+      │   │   │   └── ironrdp-tokio v0.12.0
+      │   │   │       └── ironrdp-capability v0.0.0 (*)
+      │   │   └── ironrdp-capability v0.0.0 (*)
+      │   └── tungstenite v0.29.0
+      │       └── tokio-tungstenite v0.29.0
+      │           └── ironrdp-mstsgu v0.1.0
+      │               └── ironrdp-capability v0.0.0 (*)
+      └── rand_chacha v0.9.0
+          └── rand v0.9.5 (*)
+    ├ rand_core v0.10.1
+      ├── chacha20 v0.10.2
+      │   └── rand v0.10.4
+      │       ├── picky v7.0.0-rc.26
+      │       │   ├── ironrdp-connector v0.12.0
+      │       │   │   ├── ironrdp-async v0.12.0
+      │       │   │   │   ├── ironrdp-capability v0.0.0
+      │       │   │   │   └── ironrdp-tokio v0.12.0
+      │       │   │   │       └── ironrdp-capability v0.0.0 (*)
+      │       │   │   └── ironrdp-capability v0.0.0 (*)
+      │       │   ├── sspi v0.23.0
+      │       │   │   ├── ironrdp-connector v0.12.0 (*)
+      │       │   │   └── ironrdp-mstsgu v0.1.0
+      │       │   │       └── ironrdp-capability v0.0.0 (*)
+      │       │   └── winscard v0.4.0
+      │       │       └── sspi v0.23.0 (*)
+      │       ├── picky-krb v0.12.4
+      │       │   └── sspi v0.23.0 (*)
+      │       └── sspi v0.23.0 (*)
+      ├── crypto-bigint v0.7.11
+      │   ├── crypto-primes v0.7.2
+      │   │   └── rsa v0.10.0-rc.18
+      │   │       ├── picky v7.0.0-rc.26 (*)
+      │   │       ├── sspi v0.23.0 (*)
+      │   │       └── winscard v0.4.0 (*)
+      │   ├── elliptic-curve v0.14.3
+      │   │   ├── ecdsa v0.17.0
+      │   │   │   ├── p256 v0.14.0
+      │   │   │   │   └── picky v7.0.0-rc.26 (*)
+      │   │   │   ├── p384 v0.14.0
+      │   │   │   │   └── picky v7.0.0-rc.26 (*)
+      │   │   │   └── p521 v0.14.0
+      │   │   │       └── picky v7.0.0-rc.26 (*)
+      │   │   ├── p256 v0.14.0 (*)
+      │   │   ├── p384 v0.14.0 (*)
+      │   │   ├── p521 v0.14.0 (*)
+      │   │   └── primeorder v0.14.0
+      │   │       ├── p256 v0.14.0 (*)
+      │   │       ├── p384 v0.14.0 (*)
+      │   │       └── p521 v0.14.0 (*)
+      │   ├── picky v7.0.0-rc.26 (*)
+      │   ├── picky-asn1-x509 v0.15.6
+      │   │   ├── ironrdp-connector v0.12.0 (*)
+      │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   ├── picky-krb v0.12.4 (*)
+      │   │   ├── sspi v0.23.0 (*)
+      │   │   └── winscard v0.4.0 (*)
+      │   ├── picky-krb v0.12.4 (*)
+      │   ├── primefield v0.14.0
+      │   │   ├── p256 v0.14.0 (*)
+      │   │   ├── p384 v0.14.0 (*)
+      │   │   ├── p521 v0.14.0 (*)
+      │   │   ├── primeorder v0.14.0 (*)
+      │   │   └── wnaf v0.14.1
+      │   │       └── primeorder v0.14.0 (*)
+      │   ├── rfc6979 v0.6.0
+      │   │   └── ecdsa v0.17.0 (*)
+      │   ├── rsa v0.10.0-rc.18 (*)
+      │   ├── sspi v0.23.0 (*)
+      │   └── winscard v0.4.0 (*)
+      ├── crypto-common v0.2.2
+      │   ├── aead v0.6.1
+      │   │   └── aes-gcm v0.11.1
+      │   │       └── picky v7.0.0-rc.26 (*)
+      │   ├── cipher v0.5.2
+      │   │   ├── aes v0.9.4
+      │   │   │   ├── aes-gcm v0.11.1 (*)
+      │   │   │   ├── aes-kw v0.3.1
+      │   │   │   │   └── picky v7.0.0-rc.26 (*)
+      │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   │   └── picky-krb v0.12.4 (*)
+      │   │   ├── aes-gcm v0.11.1 (*)
+      │   │   ├── cbc v0.2.1
+      │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   │   └── picky-krb v0.12.4 (*)
+      │   │   ├── ctr v0.10.1
+      │   │   │   ├── aes-gcm v0.11.1 (*)
+      │   │   │   └── picky v7.0.0-rc.26 (*)
+      │   │   ├── des v0.9.0
+      │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   │   └── picky-krb v0.12.4 (*)
+      │   │   ├── picky-krb v0.12.4 (*)
+      │   │   └── rc2 v0.9.0
+      │   │       └── picky v7.0.0-rc.26 (*)
+      │   ├── digest v0.11.3
+      │   │   ├── curve25519-dalek v5.1.0
+      │   │   │   ├── ed25519-dalek v3.0.0
+      │   │   │   │   └── picky v7.0.0-rc.26 (*)
+      │   │   │   └── x25519-dalek v3.0.0
+      │   │   │       └── picky v7.0.0-rc.26 (*)
+      │   │   ├── ecdsa v0.17.0 (*)
+      │   │   ├── elliptic-curve v0.14.3 (*)
+      │   │   ├── hmac v0.13.0
+      │   │   │   ├── hkdf v0.13.0
+      │   │   │   │   └── elliptic-curve v0.14.3 (*)
+      │   │   │   ├── pbkdf2 v0.13.0
+      │   │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   │   │   └── picky-krb v0.12.4 (*)
+      │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   │   ├── picky-krb v0.12.4 (*)
+      │   │   │   ├── rfc6979 v0.6.0 (*)
+      │   │   │   └── sspi v0.23.0 (*)
+      │   │   ├── md-5 v0.11.0
+      │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   │   └── sspi v0.23.0 (*)
+      │   │   ├── md4 v0.11.0
+      │   │   │   └── sspi v0.23.0 (*)
+      │   │   ├── pbkdf2 v0.13.0 (*)
+      │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   ├── rsa v0.10.0-rc.18 (*)
+      │   │   ├── sha1 v0.11.0
+      │   │   │   ├── ironrdp-pdu v0.11.0
+      │   │   │   │   ├── ironrdp-async v0.12.0 (*)
+      │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   │   │   ├── ironrdp-cliprdr v0.9.0
+      │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+      │   │   │   │   ├── ironrdp-connector v0.12.0 (*)
+      │   │   │   │   ├── ironrdp-displaycontrol v0.10.0
+      │   │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   │   │   │   └── ironrdp-session v0.13.0
+      │   │   │   │   │       └── ironrdp-capability v0.0.0 (*)
+      │   │   │   │   ├── ironrdp-dvc v0.10.0
+      │   │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   │   │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+      │   │   │   │   │   ├── ironrdp-egfx v0.5.0
+      │   │   │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   │   │   │   │   ├── ironrdp-egfx-native v0.2.0
+      │   │   │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+      │   │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+      │   │   │   │   │   ├── ironrdp-rdpei v0.3.0
+      │   │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+      │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+      │   │   │   │   ├── ironrdp-egfx v0.5.0 (*)
+      │   │   │   │   ├── ironrdp-graphics v0.11.0
+      │   │   │   │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   │   │   │   ├── ironrdp-egfx v0.5.0 (*)
+      │   │   │   │   │   └── ironrdp-session v0.13.0 (*)
+      │   │   │   │   ├── ironrdp-input v0.9.0
+      │   │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+      │   │   │   │   ├── ironrdp-rdpei v0.3.0 (*)
+      │   │   │   │   ├── ironrdp-session v0.13.0 (*)
+      │   │   │   │   └── ironrdp-svc v0.10.0
+      │   │   │   │       ├── ironrdp-capability v0.0.0 (*)
+      │   │   │   │       ├── ironrdp-cliprdr v0.9.0 (*)
+      │   │   │   │       ├── ironrdp-connector v0.12.0 (*)
+      │   │   │   │       ├── ironrdp-displaycontrol v0.10.0 (*)
+      │   │   │   │       ├── ironrdp-dvc v0.10.0 (*)
+      │   │   │   │       ├── ironrdp-rdpei v0.3.0 (*)
+      │   │   │   │       └── ironrdp-session v0.13.0 (*)
+      │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   │   ├── picky-krb v0.12.4 (*)
+      │   │   │   ├── sspi v0.23.0 (*)
+      │   │   │   └── winscard v0.4.0 (*)
+      │   │   ├── sha2 v0.11.3
+      │   │   │   ├── ed25519-dalek v3.0.0 (*)
+      │   │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   │   ├── p256 v0.14.0 (*)
+      │   │   │   ├── p384 v0.14.0 (*)
+      │   │   │   ├── p521 v0.14.0 (*)
+      │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   │   └── sspi v0.23.0 (*)
+      │   │   ├── sha3 v0.12.0
+      │   │   │   └── picky v7.0.0-rc.26 (*)
+      │   │   └── signature v3.0.0
+      │   │       ├── ecdsa v0.17.0 (*)
+      │   │       ├── ed25519 v3.0.0
+      │   │       │   └── ed25519-dalek v3.0.0 (*)
+      │   │       ├── ed25519-dalek v3.0.0 (*)
+      │   │       └── rsa v0.10.0-rc.18 (*)
+      │   ├── elliptic-curve v0.14.3 (*)
+      │   ├── picky v7.0.0-rc.26 (*)
+      │   ├── primefield v0.14.0 (*)
+      │   └── universal-hash v0.6.1
+      │       └── polyval v0.7.3
+      │           └── ghash v0.6.0
+      │               └── aes-gcm v0.11.1 (*)
+      ├── crypto-primes v0.7.2 (*)
+      ├── curve25519-dalek v5.1.0 (*)
+      ├── ed25519-dalek v3.0.0 (*)
+      ├── elliptic-curve v0.14.3 (*)
+      ├── ff v0.14.0
+      │   ├── elliptic-curve v0.14.3 (*)
+      │   ├── group v0.14.0
+      │   │   ├── elliptic-curve v0.14.3 (*)
+      │   │   └── wnaf v0.14.1 (*)
+      │   ├── primefield v0.14.0 (*)
+      │   └── wnaf v0.14.1 (*)
+      ├── getrandom v0.4.3
+      │   ├── crypto-bigint v0.7.11 (*)
+      │   ├── crypto-common v0.2.2 (*)
+      │   ├── jobserver v0.1.35
+      │   │   └── cc v1.12.0
+      │   │       ├── (build) aws-lc-sys v0.47.0
+      │   │       │   └── aws-lc-rs v1.19.0
+      │   │       │       ├── rustls v0.23.46
+      │   │       │       │   ├── hyper-rustls v0.27.10
+      │   │       │       │   │   └── reqwest v0.12.28
+      │   │       │       │   │       └── sspi v0.23.0 (*)
+      │   │       │       │   ├── ironrdp-capability v0.0.0 (*)
+      │   │       │       │   ├── reqwest v0.12.28 (*)
+      │   │       │       │   ├── sspi v0.23.0 (*)
+      │   │       │       │   ├── tokio-rustls v0.26.6
+      │   │       │       │   │   ├── hyper-rustls v0.27.10 (*)
+      │   │       │       │   │   ├── ironrdp-tls v0.3.0
+      │   │       │       │   │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │       │       │   │   │   └── ironrdp-mstsgu v0.1.0 (*)
+      │   │       │       │   │   ├── reqwest v0.12.28 (*)
+      │   │       │       │   │   └── tokio-tungstenite v0.29.0
+      │   │       │       │   │       └── ironrdp-mstsgu v0.1.0 (*)
+      │   │       │       │   ├── tokio-tungstenite v0.29.0 (*)
+      │   │       │       │   └── tungstenite v0.29.0
+      │   │       │       │       └── tokio-tungstenite v0.29.0 (*)
+      │   │       │       └── rustls-webpki v0.103.17
+      │   │       │           └── rustls v0.23.46 (*)
+      │   │       ├── cmake v0.1.58
+      │   │       │   └── (build) aws-lc-sys v0.47.0 (*)
+      │   │       └── (build) libz-sys v1.1.33
+      │   │           └── flate2 v1.1.11
+      │   │               ├── png v0.17.16
+      │   │               │   └── ironrdp-capability v0.0.0 (*)
+      │   │               └── winscard v0.4.0 (*)
+      │   ├── rand v0.10.4 (*)
+      │   └── uuid v1.29.3
+      │       ├── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── picky-krb v0.12.4 (*)
+      │       ├── sspi v0.23.0 (*)
+      │       └── winscard v0.4.0 (*)
+      ├── group v0.14.0 (*)
+      ├── picky v7.0.0-rc.26 (*)
+      ├── picky-krb v0.12.4 (*)
+      ├── primefield v0.14.0 (*)
+      ├── rand v0.10.4 (*)
+      ├── rsa v0.10.0-rc.18 (*)
+      ├── signature v3.0.0 (*)
+      ├── sspi v0.23.0 (*)
+      └── x25519-dalek v3.0.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'sha1'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:236:1
+    │  
+236 │ ╭ sha1 0.10.7 registry+https://github.com/rust-lang/crates.io-index
+237 │ │ sha1 0.11.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ sha1 v0.10.7
+      └── tungstenite v0.29.0
+          └── tokio-tungstenite v0.29.0
+              └── ironrdp-mstsgu v0.1.0
+                  └── ironrdp-capability v0.0.0
+    ├ sha1 v0.11.0
+      ├── ironrdp-pdu v0.11.0
+      │   ├── ironrdp-async v0.12.0
+      │   │   ├── ironrdp-capability v0.0.0
+      │   │   └── ironrdp-tokio v0.12.0
+      │   │       └── ironrdp-capability v0.0.0 (*)
+      │   ├── ironrdp-capability v0.0.0 (*)
+      │   ├── ironrdp-cliprdr v0.9.0
+      │   │   └── ironrdp-capability v0.0.0 (*)
+      │   ├── ironrdp-connector v0.12.0
+      │   │   ├── ironrdp-async v0.12.0 (*)
+      │   │   └── ironrdp-capability v0.0.0 (*)
+      │   ├── ironrdp-displaycontrol v0.10.0
+      │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   └── ironrdp-session v0.13.0
+      │   │       └── ironrdp-capability v0.0.0 (*)
+      │   ├── ironrdp-dvc v0.10.0
+      │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+      │   │   ├── ironrdp-egfx v0.5.0
+      │   │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   │   ├── ironrdp-egfx-native v0.2.0
+      │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+      │   │   │   └── ironrdp-session v0.13.0 (*)
+      │   │   ├── ironrdp-rdpei v0.3.0
+      │   │   │   └── ironrdp-session v0.13.0 (*)
+      │   │   └── ironrdp-session v0.13.0 (*)
+      │   ├── ironrdp-egfx v0.5.0 (*)
+      │   ├── ironrdp-graphics v0.11.0
+      │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │   ├── ironrdp-egfx v0.5.0 (*)
+      │   │   └── ironrdp-session v0.13.0 (*)
+      │   ├── ironrdp-input v0.9.0
+      │   │   └── ironrdp-capability v0.0.0 (*)
+      │   ├── ironrdp-rdpei v0.3.0 (*)
+      │   ├── ironrdp-session v0.13.0 (*)
+      │   └── ironrdp-svc v0.10.0
+      │       ├── ironrdp-capability v0.0.0 (*)
+      │       ├── ironrdp-cliprdr v0.9.0 (*)
+      │       ├── ironrdp-connector v0.12.0 (*)
+      │       ├── ironrdp-displaycontrol v0.10.0 (*)
+      │       ├── ironrdp-dvc v0.10.0 (*)
+      │       ├── ironrdp-rdpei v0.3.0 (*)
+      │       └── ironrdp-session v0.13.0 (*)
+      ├── picky v7.0.0-rc.26
+      │   ├── ironrdp-connector v0.12.0 (*)
+      │   ├── sspi v0.23.0
+      │   │   ├── ironrdp-connector v0.12.0 (*)
+      │   │   └── ironrdp-mstsgu v0.1.0
+      │   │       └── ironrdp-capability v0.0.0 (*)
+      │   └── winscard v0.4.0
+      │       └── sspi v0.23.0 (*)
+      ├── picky-krb v0.12.4
+      │   └── sspi v0.23.0 (*)
+      ├── sspi v0.23.0 (*)
+      └── winscard v0.4.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'spki'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:249:1
+    │  
+249 │ ╭ spki 0.7.3 registry+https://github.com/rust-lang/crates.io-index
+250 │ │ spki 0.8.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ spki v0.7.3
+      └── pkcs1 v0.7.5
+          └── ironrdp-pdu v0.11.0
+              ├── ironrdp-async v0.12.0
+              │   ├── ironrdp-capability v0.0.0
+              │   └── ironrdp-tokio v0.12.0
+              │       └── ironrdp-capability v0.0.0 (*)
+              ├── ironrdp-capability v0.0.0 (*)
+              ├── ironrdp-cliprdr v0.9.0
+              │   └── ironrdp-capability v0.0.0 (*)
+              ├── ironrdp-connector v0.12.0
+              │   ├── ironrdp-async v0.12.0 (*)
+              │   └── ironrdp-capability v0.0.0 (*)
+              ├── ironrdp-displaycontrol v0.10.0
+              │   ├── ironrdp-capability v0.0.0 (*)
+              │   └── ironrdp-session v0.13.0
+              │       └── ironrdp-capability v0.0.0 (*)
+              ├── ironrdp-dvc v0.10.0
+              │   ├── ironrdp-capability v0.0.0 (*)
+              │   ├── ironrdp-displaycontrol v0.10.0 (*)
+              │   ├── ironrdp-egfx v0.5.0
+              │   │   ├── ironrdp-capability v0.0.0 (*)
+              │   │   ├── ironrdp-egfx-native v0.2.0
+              │   │   │   └── ironrdp-capability v0.0.0 (*)
+              │   │   └── ironrdp-session v0.13.0 (*)
+              │   ├── ironrdp-rdpei v0.3.0
+              │   │   └── ironrdp-session v0.13.0 (*)
+              │   └── ironrdp-session v0.13.0 (*)
+              ├── ironrdp-egfx v0.5.0 (*)
+              ├── ironrdp-graphics v0.11.0
+              │   ├── ironrdp-capability v0.0.0 (*)
+              │   ├── ironrdp-egfx v0.5.0 (*)
+              │   └── ironrdp-session v0.13.0 (*)
+              ├── ironrdp-input v0.9.0
+              │   └── ironrdp-capability v0.0.0 (*)
+              ├── ironrdp-rdpei v0.3.0 (*)
+              ├── ironrdp-session v0.13.0 (*)
+              └── ironrdp-svc v0.10.0
+                  ├── ironrdp-capability v0.0.0 (*)
+                  ├── ironrdp-cliprdr v0.9.0 (*)
+                  ├── ironrdp-connector v0.12.0 (*)
+                  ├── ironrdp-displaycontrol v0.10.0 (*)
+                  ├── ironrdp-dvc v0.10.0 (*)
+                  ├── ironrdp-rdpei v0.3.0 (*)
+                  └── ironrdp-session v0.13.0 (*)
+    ├ spki v0.8.1
+      ├── ecdsa v0.17.0
+      │   ├── p256 v0.14.0
+      │   │   └── picky v7.0.0-rc.26
+      │   │       ├── ironrdp-connector v0.12.0
+      │   │       │   ├── ironrdp-async v0.12.0
+      │   │       │   │   ├── ironrdp-capability v0.0.0
+      │   │       │   │   └── ironrdp-tokio v0.12.0
+      │   │       │   │       └── ironrdp-capability v0.0.0 (*)
+      │   │       │   └── ironrdp-capability v0.0.0 (*)
+      │   │       ├── sspi v0.23.0
+      │   │       │   ├── ironrdp-connector v0.12.0 (*)
+      │   │       │   └── ironrdp-mstsgu v0.1.0
+      │   │       │       └── ironrdp-capability v0.0.0 (*)
+      │   │       └── winscard v0.4.0
+      │   │           └── sspi v0.23.0 (*)
+      │   ├── p384 v0.14.0
+      │   │   └── picky v7.0.0-rc.26 (*)
+      │   └── p521 v0.14.0
+      │       └── picky v7.0.0-rc.26 (*)
+      ├── pkcs1 v0.8.0-rc.4
+      │   ├── picky v7.0.0-rc.26 (*)
+      │   ├── rsa v0.10.0-rc.18
+      │   │   ├── picky v7.0.0-rc.26 (*)
+      │   │   ├── sspi v0.23.0 (*)
+      │   │   └── winscard v0.4.0 (*)
+      │   └── sspi v0.23.0 (*)
+      ├── pkcs8 v0.11.0
+      │   ├── elliptic-curve v0.14.3
+      │   │   ├── ecdsa v0.17.0 (*)
+      │   │   ├── p256 v0.14.0 (*)
+      │   │   ├── p384 v0.14.0 (*)
+      │   │   ├── p521 v0.14.0 (*)
+      │   │   └── primeorder v0.14.0
+      │   │       ├── p256 v0.14.0 (*)
+      │   │       ├── p384 v0.14.0 (*)
+      │   │       └── p521 v0.14.0 (*)
+      │   └── rsa v0.10.0-rc.18 (*)
+      ├── rsa v0.10.0-rc.18 (*)
+      └── x509-cert v0.3.1
+          ├── ironrdp-capability v0.0.0 (*)
+          ├── ironrdp-pdu v0.11.0
+          │   ├── ironrdp-async v0.12.0 (*)
+          │   ├── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-cliprdr v0.9.0
+          │   │   └── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-connector v0.12.0 (*)
+          │   ├── ironrdp-displaycontrol v0.10.0
+          │   │   ├── ironrdp-capability v0.0.0 (*)
+          │   │   └── ironrdp-session v0.13.0
+          │   │       └── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-dvc v0.10.0
+          │   │   ├── ironrdp-capability v0.0.0 (*)
+          │   │   ├── ironrdp-displaycontrol v0.10.0 (*)
+          │   │   ├── ironrdp-egfx v0.5.0
+          │   │   │   ├── ironrdp-capability v0.0.0 (*)
+          │   │   │   ├── ironrdp-egfx-native v0.2.0
+          │   │   │   │   └── ironrdp-capability v0.0.0 (*)
+          │   │   │   └── ironrdp-session v0.13.0 (*)
+          │   │   ├── ironrdp-rdpei v0.3.0
+          │   │   │   └── ironrdp-session v0.13.0 (*)
+          │   │   └── ironrdp-session v0.13.0 (*)
+          │   ├── ironrdp-egfx v0.5.0 (*)
+          │   ├── ironrdp-graphics v0.11.0
+          │   │   ├── ironrdp-capability v0.0.0 (*)
+          │   │   ├── ironrdp-egfx v0.5.0 (*)
+          │   │   └── ironrdp-session v0.13.0 (*)
+          │   ├── ironrdp-input v0.9.0
+          │   │   └── ironrdp-capability v0.0.0 (*)
+          │   ├── ironrdp-rdpei v0.3.0 (*)
+          │   ├── ironrdp-session v0.13.0 (*)
+          │   └── ironrdp-svc v0.10.0
+          │       ├── ironrdp-capability v0.0.0 (*)
+          │       ├── ironrdp-cliprdr v0.9.0 (*)
+          │       ├── ironrdp-connector v0.12.0 (*)
+          │       ├── ironrdp-displaycontrol v0.10.0 (*)
+          │       ├── ironrdp-dvc v0.10.0 (*)
+          │       ├── ironrdp-rdpei v0.3.0 (*)
+          │       └── ironrdp-session v0.13.0 (*)
+          └── ironrdp-tls v0.3.0
+              ├── ironrdp-capability v0.0.0 (*)
+              └── ironrdp-mstsgu v0.1.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'syn'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:255:1
+    │  
+255 │ ╭ syn 2.0.119 registry+https://github.com/rust-lang/crates.io-index
+256 │ │ syn 3.0.10 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ syn v2.0.119
+      ├── asn1-rs-derive v0.6.0
+      │   └── asn1-rs v0.7.2
+      │       └── der-parser v10.0.0
+      │           └── ironrdp-pdu v0.11.0
+      │               ├── ironrdp-async v0.12.0
+      │               │   ├── ironrdp-capability v0.0.0
+      │               │   └── ironrdp-tokio v0.12.0
+      │               │       └── ironrdp-capability v0.0.0 (*)
+      │               ├── ironrdp-capability v0.0.0 (*)
+      │               ├── ironrdp-cliprdr v0.9.0
+      │               │   └── ironrdp-capability v0.0.0 (*)
+      │               ├── ironrdp-connector v0.12.0
+      │               │   ├── ironrdp-async v0.12.0 (*)
+      │               │   └── ironrdp-capability v0.0.0 (*)
+      │               ├── ironrdp-displaycontrol v0.10.0
+      │               │   ├── ironrdp-capability v0.0.0 (*)
+      │               │   └── ironrdp-session v0.13.0
+      │               │       └── ironrdp-capability v0.0.0 (*)
+      │               ├── ironrdp-dvc v0.10.0
+      │               │   ├── ironrdp-capability v0.0.0 (*)
+      │               │   ├── ironrdp-displaycontrol v0.10.0 (*)
+      │               │   ├── ironrdp-egfx v0.5.0
+      │               │   │   ├── ironrdp-capability v0.0.0 (*)
+      │               │   │   ├── ironrdp-egfx-native v0.2.0
+      │               │   │   │   └── ironrdp-capability v0.0.0 (*)
+      │               │   │   └── ironrdp-session v0.13.0 (*)
+      │               │   ├── ironrdp-rdpei v0.3.0
+      │               │   │   └── ironrdp-session v0.13.0 (*)
+      │               │   └── ironrdp-session v0.13.0 (*)
+      │               ├── ironrdp-egfx v0.5.0 (*)
+      │               ├── ironrdp-graphics v0.11.0
+      │               │   ├── ironrdp-capability v0.0.0 (*)
+      │               │   ├── ironrdp-egfx v0.5.0 (*)
+      │               │   └── ironrdp-session v0.13.0 (*)
+      │               ├── ironrdp-input v0.9.0
+      │               │   └── ironrdp-capability v0.0.0 (*)
+      │               ├── ironrdp-rdpei v0.3.0 (*)
+      │               ├── ironrdp-session v0.13.0 (*)
+      │               └── ironrdp-svc v0.10.0
+      │                   ├── ironrdp-capability v0.0.0 (*)
+      │                   ├── ironrdp-cliprdr v0.9.0 (*)
+      │                   ├── ironrdp-connector v0.12.0 (*)
+      │                   ├── ironrdp-displaycontrol v0.10.0 (*)
+      │                   ├── ironrdp-dvc v0.10.0 (*)
+      │                   ├── ironrdp-rdpei v0.3.0 (*)
+      │                   └── ironrdp-session v0.13.0 (*)
+      ├── asn1-rs-impl v0.2.0
+      │   └── asn1-rs v0.7.2 (*)
+      ├── curve25519-dalek-derive v0.1.1
+      │   └── curve25519-dalek v5.1.0
+      │       ├── ed25519-dalek v3.0.0
+      │       │   └── picky v7.0.0-rc.26
+      │       │       ├── ironrdp-connector v0.12.0 (*)
+      │       │       ├── sspi v0.23.0
+      │       │       │   ├── ironrdp-connector v0.12.0 (*)
+      │       │       │   └── ironrdp-mstsgu v0.1.0
+      │       │       │       └── ironrdp-capability v0.0.0 (*)
+      │       │       └── winscard v0.4.0
+      │       │           └── sspi v0.23.0 (*)
+      │       └── x25519-dalek v3.0.0
+      │           └── picky v7.0.0-rc.26 (*)
+      ├── der_derive v0.8.0
+      │   └── der v0.8.3
+      │       ├── ecdsa v0.17.0
+      │       │   ├── p256 v0.14.0
+      │       │   │   └── picky v7.0.0-rc.26 (*)
+      │       │   ├── p384 v0.14.0
+      │       │   │   └── picky v7.0.0-rc.26 (*)
+      │       │   └── p521 v0.14.0
+      │       │       └── picky v7.0.0-rc.26 (*)
+      │       ├── pkcs1 v0.8.0-rc.4
+      │       │   ├── picky v7.0.0-rc.26 (*)
+      │       │   ├── rsa v0.10.0-rc.18
+      │       │   │   ├── picky v7.0.0-rc.26 (*)
+      │       │   │   ├── sspi v0.23.0 (*)
+      │       │   │   └── winscard v0.4.0 (*)
+      │       │   └── sspi v0.23.0 (*)
+      │       ├── pkcs8 v0.11.0
+      │       │   ├── elliptic-curve v0.14.3
+      │       │   │   ├── ecdsa v0.17.0 (*)
+      │       │   │   ├── p256 v0.14.0 (*)
+      │       │   │   ├── p384 v0.14.0 (*)
+      │       │   │   ├── p521 v0.14.0 (*)
+      │       │   │   └── primeorder v0.14.0
+      │       │   │       ├── p256 v0.14.0 (*)
+      │       │   │       ├── p384 v0.14.0 (*)
+      │       │   │       └── p521 v0.14.0 (*)
+      │       │   └── rsa v0.10.0-rc.18 (*)
+      │       ├── sec1 v0.8.1
+      │       │   └── elliptic-curve v0.14.3 (*)
+      │       ├── spki v0.8.1
+      │       │   ├── ecdsa v0.17.0 (*)
+      │       │   ├── pkcs1 v0.8.0-rc.4 (*)
+      │       │   ├── pkcs8 v0.11.0 (*)
+      │       │   ├── rsa v0.10.0-rc.18 (*)
+      │       │   └── x509-cert v0.3.1
+      │       │       ├── ironrdp-capability v0.0.0 (*)
+      │       │       ├── ironrdp-pdu v0.11.0 (*)
+      │       │       └── ironrdp-tls v0.3.0
+      │       │           ├── ironrdp-capability v0.0.0 (*)
+      │       │           └── ironrdp-mstsgu v0.1.0 (*)
+      │       └── x509-cert v0.3.1 (*)
+      ├── synstructure v0.13.2
+      │   └── asn1-rs-derive v0.6.0 (*)
+      ├── thiserror-impl v1.0.69
+      │   └── thiserror v1.0.69
+      │       └── tokio-socks v0.5.3
+      │           └── ironrdp-mstsgu v0.1.0 (*)
+      ├── tracing-attributes v0.1.31
+      │   └── tracing v0.1.44
+      │       ├── hyper-util v0.1.21
+      │       │   ├── hyper-rustls v0.27.10
+      │       │   │   └── reqwest v0.12.28
+      │       │   │       └── sspi v0.23.0 (*)
+      │       │   ├── ironrdp-mstsgu v0.1.0 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       ├── ironrdp-async v0.12.0 (*)
+      │       ├── ironrdp-capability v0.0.0 (*)
+      │       ├── ironrdp-cliprdr v0.9.0 (*)
+      │       ├── ironrdp-connector v0.12.0 (*)
+      │       ├── ironrdp-displaycontrol v0.10.0 (*)
+      │       ├── ironrdp-dvc v0.10.0 (*)
+      │       ├── ironrdp-egfx v0.5.0 (*)
+      │       ├── ironrdp-egfx-native v0.2.0 (*)
+      │       ├── ironrdp-rdpei v0.3.0 (*)
+      │       ├── ironrdp-session v0.13.0 (*)
+      │       ├── sspi v0.23.0 (*)
+      │       ├── tracing-subscriber v0.3.23
+      │       │   └── ironrdp-capability v0.0.0 (*)
+      │       └── winscard v0.4.0 (*)
+      ├── windows-implement v0.60.2
+      │   └── windows-core v0.62.2
+      │       ├── windows v0.62.2
+      │       │   ├── ironrdp-capability v0.0.0 (*)
+      │       │   ├── ironrdp-egfx-native v0.2.0 (*)
+      │       │   └── sspi v0.23.0 (*)
+      │       ├── windows-collections v0.3.2
+      │       │   └── windows v0.62.2 (*)
+      │       ├── windows-future v0.3.2
+      │       │   └── windows v0.62.2 (*)
+      │       └── windows-numerics v0.3.1
+      │           └── windows v0.62.2 (*)
+      ├── windows-interface v0.59.3
+      │   └── windows-core v0.62.2 (*)
+      └── zeroize_derive v1.5.0
+          └── zeroize v1.9.2
+              ├── aws-lc-rs v1.19.0
+              │   ├── rustls v0.23.46
+              │   │   ├── hyper-rustls v0.27.10 (*)
+              │   │   ├── ironrdp-capability v0.0.0 (*)
+              │   │   ├── reqwest v0.12.28 (*)
+              │   │   ├── sspi v0.23.0 (*)
+              │   │   ├── tokio-rustls v0.26.6
+              │   │   │   ├── hyper-rustls v0.27.10 (*)
+              │   │   │   ├── ironrdp-tls v0.3.0 (*)
+              │   │   │   ├── reqwest v0.12.28 (*)
+              │   │   │   └── tokio-tungstenite v0.29.0
+              │   │   │       └── ironrdp-mstsgu v0.1.0 (*)
+              │   │   ├── tokio-tungstenite v0.29.0 (*)
+              │   │   └── tungstenite v0.29.0
+              │   │       └── tokio-tungstenite v0.29.0 (*)
+              │   └── rustls-webpki v0.103.17
+              │       └── rustls v0.23.46 (*)
+              ├── crypto-bigint v0.7.11
+              │   ├── crypto-primes v0.7.2
+              │   │   └── rsa v0.10.0-rc.18 (*)
+              │   ├── elliptic-curve v0.14.3 (*)
+              │   ├── picky v7.0.0-rc.26 (*)
+              │   ├── picky-asn1-x509 v0.15.6
+              │   │   ├── ironrdp-connector v0.12.0 (*)
+              │   │   ├── picky v7.0.0-rc.26 (*)
+              │   │   ├── picky-krb v0.12.4
+              │   │   │   └── sspi v0.23.0 (*)
+              │   │   ├── sspi v0.23.0 (*)
+              │   │   └── winscard v0.4.0 (*)
+              │   ├── picky-krb v0.12.4 (*)
+              │   ├── primefield v0.14.0
+              │   │   ├── p256 v0.14.0 (*)
+              │   │   ├── p384 v0.14.0 (*)
+              │   │   ├── p521 v0.14.0 (*)
+              │   │   ├── primeorder v0.14.0 (*)
+              │   │   └── wnaf v0.14.1
+              │   │       └── primeorder v0.14.0 (*)
+              │   ├── rfc6979 v0.6.0
+              │   │   └── ecdsa v0.17.0 (*)
+              │   ├── rsa v0.10.0-rc.18 (*)
+              │   ├── sspi v0.23.0 (*)
+              │   └── winscard v0.4.0 (*)
+              ├── curve25519-dalek v5.1.0 (*)
+              ├── der v0.7.10
+              │   ├── pkcs1 v0.7.5
+              │   │   └── ironrdp-pdu v0.11.0 (*)
+              │   └── spki v0.7.3
+              │       └── pkcs1 v0.7.5 (*)
+              ├── der v0.8.3 (*)
+              ├── ecdsa v0.17.0 (*)
+              ├── ed25519-dalek v3.0.0 (*)
+              ├── elliptic-curve v0.14.3 (*)
+              ├── hybrid-array v0.4.15
+              │   ├── block-buffer v0.12.1
+              │   │   ├── cipher v0.5.2
+              │   │   │   ├── aes v0.9.4
+              │   │   │   │   ├── aes-gcm v0.11.1
+              │   │   │   │   │   └── picky v7.0.0-rc.26 (*)
+              │   │   │   │   ├── aes-kw v0.3.1
+              │   │   │   │   │   └── picky v7.0.0-rc.26 (*)
+              │   │   │   │   ├── picky v7.0.0-rc.26 (*)
+              │   │   │   │   └── picky-krb v0.12.4 (*)
+              │   │   │   ├── aes-gcm v0.11.1 (*)
+              │   │   │   ├── cbc v0.2.1
+              │   │   │   │   ├── picky v7.0.0-rc.26 (*)
+              │   │   │   │   └── picky-krb v0.12.4 (*)
+              │   │   │   ├── ctr v0.10.1
+              │   │   │   │   ├── aes-gcm v0.11.1 (*)
+              │   │   │   │   └── picky v7.0.0-rc.26 (*)
+              │   │   │   ├── des v0.9.0
+              │   │   │   │   ├── picky v7.0.0-rc.26 (*)
+              │   │   │   │   └── picky-krb v0.12.4 (*)
+              │   │   │   ├── picky-krb v0.12.4 (*)
+              │   │   │   └── rc2 v0.9.0
+              │   │   │       └── picky v7.0.0-rc.26 (*)
+              │   │   └── digest v0.11.3
+              │   │       ├── curve25519-dalek v5.1.0 (*)
+              │   │       ├── ecdsa v0.17.0 (*)
+              │   │       ├── elliptic-curve v0.14.3 (*)
+              │   │       ├── hmac v0.13.0
+              │   │       │   ├── hkdf v0.13.0
+              │   │       │   │   └── elliptic-curve v0.14.3 (*)
+              │   │       │   ├── pbkdf2 v0.13.0
+              │   │       │   │   ├── picky v7.0.0-rc.26 (*)
+              │   │       │   │   └── picky-krb v0.12.4 (*)
+              │   │       │   ├── picky v7.0.0-rc.26 (*)
+              │   │       │   ├── picky-krb v0.12.4 (*)
+              │   │       │   ├── rfc6979 v0.6.0 (*)
+              │   │       │   └── sspi v0.23.0 (*)
+              │   │       ├── md-5 v0.11.0
+              │   │       │   ├── picky v7.0.0-rc.26 (*)
+              │   │       │   └── sspi v0.23.0 (*)
+              │   │       ├── md4 v0.11.0
+              │   │       │   └── sspi v0.23.0 (*)
+              │   │       ├── pbkdf2 v0.13.0 (*)
+              │   │       ├── picky v7.0.0-rc.26 (*)
+              │   │       ├── rsa v0.10.0-rc.18 (*)
+              │   │       ├── sha1 v0.11.0
+              │   │       │   ├── ironrdp-pdu v0.11.0 (*)
+              │   │       │   ├── picky v7.0.0-rc.26 (*)
+              │   │       │   ├── picky-krb v0.12.4 (*)
+              │   │       │   ├── sspi v0.23.0 (*)
+              │   │       │   └── winscard v0.4.0 (*)
+              │   │       ├── sha2 v0.11.3
+              │   │       │   ├── ed25519-dalek v3.0.0 (*)
+              │   │       │   ├── ironrdp-capability v0.0.0 (*)
+              │   │       │   ├── p256 v0.14.0 (*)
+              │   │       │   ├── p384 v0.14.0 (*)
+              │   │       │   ├── p521 v0.14.0 (*)
+              │   │       │   ├── picky v7.0.0-rc.26 (*)
+              │   │       │   └── sspi v0.23.0 (*)
+              │   │       ├── sha3 v0.12.0
+              │   │       │   └── picky v7.0.0-rc.26 (*)
+              │   │       └── signature v3.0.0
+              │   │           ├── ecdsa v0.17.0 (*)
+              │   │           ├── ed25519 v3.0.0
+              │   │           │   └── ed25519-dalek v3.0.0 (*)
+              │   │           ├── ed25519-dalek v3.0.0 (*)
+              │   │           └── rsa v0.10.0-rc.18 (*)
+              │   ├── block-padding v0.4.2
+              │   │   ├── inout v0.2.6
+              │   │   │   ├── aead v0.6.1
+              │   │   │   │   └── aes-gcm v0.11.1 (*)
+              │   │   │   ├── cipher v0.5.2 (*)
+              │   │   │   ├── picky v7.0.0-rc.26 (*)
+              │   │   │   └── picky-krb v0.12.4 (*)
+              │   │   └── picky-krb v0.12.4 (*)
+              │   ├── crypto-bigint v0.7.11 (*)
+              │   ├── crypto-common v0.2.2
+              │   │   ├── aead v0.6.1 (*)
+              │   │   ├── cipher v0.5.2 (*)
+              │   │   ├── digest v0.11.3 (*)
+              │   │   ├── elliptic-curve v0.14.3 (*)
+              │   │   ├── picky v7.0.0-rc.26 (*)
+              │   │   ├── primefield v0.14.0 (*)
+              │   │   └── universal-hash v0.6.1
+              │   │       └── polyval v0.7.3
+              │   │           └── ghash v0.6.0
+              │   │               └── aes-gcm v0.11.1 (*)
+              │   ├── elliptic-curve v0.14.3 (*)
+              │   ├── inout v0.2.6 (*)
+              │   ├── sec1 v0.8.1 (*)
+              │   └── wnaf v0.14.1 (*)
+              ├── picky v7.0.0-rc.26 (*)
+              ├── picky-asn1 v0.10.2
+              │   ├── picky v7.0.0-rc.26 (*)
+              │   ├── picky-asn1-der v0.5.7
+              │   │   ├── ironrdp-connector v0.12.0 (*)
+              │   │   ├── picky v7.0.0-rc.26 (*)
+              │   │   ├── picky-asn1-x509 v0.15.6 (*)
+              │   │   ├── picky-krb v0.12.4 (*)
+              │   │   └── sspi v0.23.0 (*)
+              │   ├── picky-asn1-x509 v0.15.6 (*)
+              │   ├── picky-krb v0.12.4 (*)
+              │   └── sspi v0.23.0 (*)
+              ├── picky-asn1-x509 v0.15.6 (*)
+              ├── primefield v0.14.0 (*)
+              ├── rsa v0.10.0-rc.18 (*)
+              ├── rustls v0.23.46 (*)
+              ├── rustls-pki-types v1.16.0
+              │   ├── reqwest v0.12.28 (*)
+              │   ├── rustls v0.23.46 (*)
+              │   ├── rustls-native-certs v0.8.5
+              │   │   ├── ironrdp-capability v0.0.0 (*)
+              │   │   ├── ironrdp-tls v0.3.0 (*)
+              │   │   ├── sspi v0.23.0 (*)
+              │   │   └── tokio-tungstenite v0.29.0 (*)
+              │   ├── rustls-webpki v0.103.17 (*)
+              │   ├── tokio-tungstenite v0.29.0 (*)
+              │   └── tungstenite v0.29.0 (*)
+              ├── sec1 v0.8.1 (*)
+              ├── secrecy v0.10.3
+              │   └── cryptoki v0.12.1
+              │       └── sspi v0.23.0 (*)
+              ├── sspi v0.23.0 (*)
+              └── x25519-dalek v3.0.0 (*)
+    ├ syn v3.0.10
+      ├── async-recursion v1.2.0
+      │   └── sspi v0.23.0
+      │       ├── ironrdp-connector v0.12.0
+      │       │   ├── ironrdp-async v0.12.0
+      │       │   │   ├── ironrdp-capability v0.0.0
+      │       │   │   └── ironrdp-tokio v0.12.0
+      │       │   │       └── ironrdp-capability v0.0.0 (*)
+      │       │   └── ironrdp-capability v0.0.0 (*)
+      │       └── ironrdp-mstsgu v0.1.0
+      │           └── ironrdp-capability v0.0.0 (*)
+      ├── displaydoc v0.2.7
+      │   ├── asn1-rs v0.7.2
+      │   │   └── der-parser v10.0.0
+      │   │       └── ironrdp-pdu v0.11.0
+      │   │           ├── ironrdp-async v0.12.0 (*)
+      │   │           ├── ironrdp-capability v0.0.0 (*)
+      │   │           ├── ironrdp-cliprdr v0.9.0
+      │   │           │   └── ironrdp-capability v0.0.0 (*)
+      │   │           ├── ironrdp-connector v0.12.0 (*)
+      │   │           ├── ironrdp-displaycontrol v0.10.0
+      │   │           │   ├── ironrdp-capability v0.0.0 (*)
+      │   │           │   └── ironrdp-session v0.13.0
+      │   │           │       └── ironrdp-capability v0.0.0 (*)
+      │   │           ├── ironrdp-dvc v0.10.0
+      │   │           │   ├── ironrdp-capability v0.0.0 (*)
+      │   │           │   ├── ironrdp-displaycontrol v0.10.0 (*)
+      │   │           │   ├── ironrdp-egfx v0.5.0
+      │   │           │   │   ├── ironrdp-capability v0.0.0 (*)
+      │   │           │   │   ├── ironrdp-egfx-native v0.2.0
+      │   │           │   │   │   └── ironrdp-capability v0.0.0 (*)
+      │   │           │   │   └── ironrdp-session v0.13.0 (*)
+      │   │           │   ├── ironrdp-rdpei v0.3.0
+      │   │           │   │   └── ironrdp-session v0.13.0 (*)
+      │   │           │   └── ironrdp-session v0.13.0 (*)
+      │   │           ├── ironrdp-egfx v0.5.0 (*)
+      │   │           ├── ironrdp-graphics v0.11.0
+      │   │           │   ├── ironrdp-capability v0.0.0 (*)
+      │   │           │   ├── ironrdp-egfx v0.5.0 (*)
+      │   │           │   └── ironrdp-session v0.13.0 (*)
+      │   │           ├── ironrdp-input v0.9.0
+      │   │           │   └── ironrdp-capability v0.0.0 (*)
+      │   │           ├── ironrdp-rdpei v0.3.0 (*)
+      │   │           ├── ironrdp-session v0.13.0 (*)
+      │   │           └── ironrdp-svc v0.10.0
+      │   │               ├── ironrdp-capability v0.0.0 (*)
+      │   │               ├── ironrdp-cliprdr v0.9.0 (*)
+      │   │               ├── ironrdp-connector v0.12.0 (*)
+      │   │               ├── ironrdp-displaycontrol v0.10.0 (*)
+      │   │               ├── ironrdp-dvc v0.10.0 (*)
+      │   │               ├── ironrdp-rdpei v0.3.0 (*)
+      │   │               └── ironrdp-session v0.13.0 (*)
+      │   ├── der-parser v10.0.0 (*)
+      │   ├── icu_collections v2.4.0
+      │   │   ├── icu_normalizer v2.4.0
+      │   │   │   └── idna_adapter v1.2.2
+      │   │   │       └── idna v1.1.0
+      │   │   │           └── url v2.5.9
+      │   │   │               ├── ironrdp-connector v0.12.0 (*)
+      │   │   │               ├── reqwest v0.12.28
+      │   │   │               │   └── sspi v0.23.0 (*)
+      │   │   │               ├── sspi v0.23.0 (*)
+      │   │   │               └── tower-http v0.6.11
+      │   │   │                   └── reqwest v0.12.28 (*)
+      │   │   └── icu_properties v2.4.0
+      │   │       └── idna_adapter v1.2.2 (*)
+      │   ├── icu_locale_core v2.4.0
+      │   │   ├── icu_properties v2.4.0 (*)
+      │   │   └── icu_provider v2.4.0
+      │   │       ├── icu_normalizer v2.4.0 (*)
+      │   │       └── icu_properties v2.4.0 (*)
+      │   ├── icu_properties v2.4.0 (*)
+      │   ├── icu_provider v2.4.0 (*)
+      │   ├── tinystr v0.8.5
+      │   │   └── icu_locale_core v2.4.0 (*)
+      │   └── zerotrie v0.2.5
+      │       ├── icu_properties v2.4.0 (*)
+      │       └── icu_provider v2.4.0 (*)
+      ├── futures-macro v0.3.34
+      │   └── futures-util v0.3.34
+      │       ├── async-dnssd v0.5.1
+      │       │   └── sspi v0.23.0 (*)
+      │       ├── futures v0.3.34
+      │       │   └── sspi v0.23.0 (*)
+      │       ├── futures-executor v0.3.34
+      │       │   ├── async-dnssd v0.5.1 (*)
+      │       │   └── futures v0.3.34 (*)
+      │       ├── hyper-util v0.1.21
+      │       │   ├── hyper-rustls v0.27.10
+      │       │   │   └── reqwest v0.12.28 (*)
+      │       │   ├── ironrdp-mstsgu v0.1.0 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       ├── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── reqwest v0.12.28 (*)
+      │       ├── tokio-socks v0.5.3
+      │       │   └── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── tokio-tungstenite v0.29.0
+      │       │   └── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── tower v0.5.3
+      │       │   ├── reqwest v0.12.28 (*)
+      │       │   └── tower-http v0.6.11 (*)
+      │       └── tower-http v0.6.11 (*)
+      ├── num-derive v0.5.1
+      │   ├── ironrdp-graphics v0.11.0 (*)
+      │   ├── ironrdp-pdu v0.11.0 (*)
+      │   ├── sspi v0.23.0 (*)
+      │   └── winscard v0.4.0
+      │       └── sspi v0.23.0 (*)
+      ├── serde_derive v1.0.229
+      │   └── serde v1.0.229
+      │       ├── oid v0.2.1
+      │       │   ├── picky-asn1 v0.10.2
+      │       │   │   ├── picky v7.0.0-rc.26
+      │       │   │   │   ├── ironrdp-connector v0.12.0 (*)
+      │       │   │   │   ├── sspi v0.23.0 (*)
+      │       │   │   │   └── winscard v0.4.0 (*)
+      │       │   │   ├── picky-asn1-der v0.5.7
+      │       │   │   │   ├── ironrdp-connector v0.12.0 (*)
+      │       │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │       │   │   │   ├── picky-asn1-x509 v0.15.6
+      │       │   │   │   │   ├── ironrdp-connector v0.12.0 (*)
+      │       │   │   │   │   ├── picky v7.0.0-rc.26 (*)
+      │       │   │   │   │   ├── picky-krb v0.12.4
+      │       │   │   │   │   │   └── sspi v0.23.0 (*)
+      │       │   │   │   │   ├── sspi v0.23.0 (*)
+      │       │   │   │   │   └── winscard v0.4.0 (*)
+      │       │   │   │   ├── picky-krb v0.12.4 (*)
+      │       │   │   │   └── sspi v0.23.0 (*)
+      │       │   │   ├── picky-asn1-x509 v0.15.6 (*)
+      │       │   │   ├── picky-krb v0.12.4 (*)
+      │       │   │   └── sspi v0.23.0 (*)
+      │       │   ├── picky-asn1-x509 v0.15.6 (*)
+      │       │   ├── picky-krb v0.12.4 (*)
+      │       │   └── sspi v0.23.0 (*)
+      │       ├── picky v7.0.0-rc.26 (*)
+      │       ├── picky-asn1 v0.10.2 (*)
+      │       ├── picky-asn1-der v0.5.7 (*)
+      │       ├── picky-asn1-x509 v0.15.6 (*)
+      │       ├── picky-krb v0.12.4 (*)
+      │       ├── reqwest v0.12.28 (*)
+      │       ├── serde_urlencoded v0.7.1
+      │       │   └── reqwest v0.12.28 (*)
+      │       └── sspi v0.23.0 (*)
+      ├── synstructure v0.14.0
+      │   ├── yoke-derive v0.8.4
+      │   │   └── yoke v0.8.4
+      │   │       ├── icu_collections v2.4.0 (*)
+      │   │       ├── icu_provider v2.4.0 (*)
+      │   │       ├── zerotrie v0.2.5 (*)
+      │   │       └── zerovec v0.11.9
+      │   │           ├── icu_collections v2.4.0 (*)
+      │   │           ├── icu_locale_core v2.4.0 (*)
+      │   │           ├── icu_normalizer v2.4.0 (*)
+      │   │           ├── icu_properties v2.4.0 (*)
+      │   │           ├── icu_provider v2.4.0 (*)
+      │   │           ├── potential_utf v0.1.6
+      │   │           │   └── icu_collections v2.4.0 (*)
+      │   │           └── tinystr v0.8.5 (*)
+      │   └── zerofrom-derive v0.1.8
+      │       └── zerofrom v0.1.8
+      │           ├── icu_collections v2.4.0 (*)
+      │           ├── icu_provider v2.4.0 (*)
+      │           ├── yoke v0.8.4 (*)
+      │           ├── zerotrie v0.2.5 (*)
+      │           └── zerovec v0.11.9 (*)
+      ├── thiserror-impl v2.0.21
+      │   └── thiserror v2.0.21
+      │       ├── asn1-rs v0.7.2 (*)
+      │       ├── picky v7.0.0-rc.26 (*)
+      │       ├── picky-krb v0.12.4 (*)
+      │       └── tungstenite v0.29.0
+      │           └── tokio-tungstenite v0.29.0 (*)
+      ├── tokio-macros v2.7.2
+      │   └── tokio v1.54.1
+      │       ├── async-dnssd v0.5.1 (*)
+      │       ├── http-body-util v0.1.5
+      │       │   ├── ironrdp-mstsgu v0.1.0 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       ├── hyper v1.13.0
+      │       │   ├── hyper-rustls v0.27.10 (*)
+      │       │   ├── hyper-util v0.1.21 (*)
+      │       │   ├── ironrdp-mstsgu v0.1.0 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       ├── hyper-rustls v0.27.10 (*)
+      │       ├── hyper-util v0.1.21 (*)
+      │       ├── ironrdp-capability v0.0.0 (*)
+      │       ├── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── ironrdp-tls v0.3.0
+      │       │   ├── ironrdp-capability v0.0.0 (*)
+      │       │   └── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── ironrdp-tokio v0.12.0 (*)
+      │       ├── reqwest v0.12.28 (*)
+      │       ├── sspi v0.23.0 (*)
+      │       ├── tokio-rustls v0.26.6
+      │       │   ├── hyper-rustls v0.27.10 (*)
+      │       │   ├── ironrdp-tls v0.3.0 (*)
+      │       │   ├── reqwest v0.12.28 (*)
+      │       │   └── tokio-tungstenite v0.29.0 (*)
+      │       ├── tokio-socks v0.5.3 (*)
+      │       ├── tokio-tungstenite v0.29.0 (*)
+      │       ├── tokio-util v0.7.20
+      │       │   └── ironrdp-mstsgu v0.1.0 (*)
+      │       └── tower v0.5.3 (*)
+      ├── yoke-derive v0.8.4 (*)
+      ├── zerofrom-derive v0.1.8 (*)
+      └── zerovec-derive v0.11.7
+          └── zerovec v0.11.9 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'synstructure'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:258:1
+    │  
+258 │ ╭ synstructure 0.13.2 registry+https://github.com/rust-lang/crates.io-index
+259 │ │ synstructure 0.14.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ synstructure v0.13.2
+      └── asn1-rs-derive v0.6.0
+          └── asn1-rs v0.7.2
+              └── der-parser v10.0.0
+                  └── ironrdp-pdu v0.11.0
+                      ├── ironrdp-async v0.12.0
+                      │   ├── ironrdp-capability v0.0.0
+                      │   └── ironrdp-tokio v0.12.0
+                      │       └── ironrdp-capability v0.0.0 (*)
+                      ├── ironrdp-capability v0.0.0 (*)
+                      ├── ironrdp-cliprdr v0.9.0
+                      │   └── ironrdp-capability v0.0.0 (*)
+                      ├── ironrdp-connector v0.12.0
+                      │   ├── ironrdp-async v0.12.0 (*)
+                      │   └── ironrdp-capability v0.0.0 (*)
+                      ├── ironrdp-displaycontrol v0.10.0
+                      │   ├── ironrdp-capability v0.0.0 (*)
+                      │   └── ironrdp-session v0.13.0
+                      │       └── ironrdp-capability v0.0.0 (*)
+                      ├── ironrdp-dvc v0.10.0
+                      │   ├── ironrdp-capability v0.0.0 (*)
+                      │   ├── ironrdp-displaycontrol v0.10.0 (*)
+                      │   ├── ironrdp-egfx v0.5.0
+                      │   │   ├── ironrdp-capability v0.0.0 (*)
+                      │   │   ├── ironrdp-egfx-native v0.2.0
+                      │   │   │   └── ironrdp-capability v0.0.0 (*)
+                      │   │   └── ironrdp-session v0.13.0 (*)
+                      │   ├── ironrdp-rdpei v0.3.0
+                      │   │   └── ironrdp-session v0.13.0 (*)
+                      │   └── ironrdp-session v0.13.0 (*)
+                      ├── ironrdp-egfx v0.5.0 (*)
+                      ├── ironrdp-graphics v0.11.0
+                      │   ├── ironrdp-capability v0.0.0 (*)
+                      │   ├── ironrdp-egfx v0.5.0 (*)
+                      │   └── ironrdp-session v0.13.0 (*)
+                      ├── ironrdp-input v0.9.0
+                      │   └── ironrdp-capability v0.0.0 (*)
+                      ├── ironrdp-rdpei v0.3.0 (*)
+                      ├── ironrdp-session v0.13.0 (*)
+                      └── ironrdp-svc v0.10.0
+                          ├── ironrdp-capability v0.0.0 (*)
+                          ├── ironrdp-cliprdr v0.9.0 (*)
+                          ├── ironrdp-connector v0.12.0 (*)
+                          ├── ironrdp-displaycontrol v0.10.0 (*)
+                          ├── ironrdp-dvc v0.10.0 (*)
+                          ├── ironrdp-rdpei v0.3.0 (*)
+                          └── ironrdp-session v0.13.0 (*)
+    ├ synstructure v0.14.0
+      ├── yoke-derive v0.8.4
+      │   └── yoke v0.8.4
+      │       ├── icu_collections v2.4.0
+      │       │   ├── icu_normalizer v2.4.0
+      │       │   │   └── idna_adapter v1.2.2
+      │       │   │       └── idna v1.1.0
+      │       │   │           └── url v2.5.9
+      │       │   │               ├── ironrdp-connector v0.12.0
+      │       │   │               │   ├── ironrdp-async v0.12.0
+      │       │   │               │   │   ├── ironrdp-capability v0.0.0
+      │       │   │               │   │   └── ironrdp-tokio v0.12.0
+      │       │   │               │   │       └── ironrdp-capability v0.0.0 (*)
+      │       │   │               │   └── ironrdp-capability v0.0.0 (*)
+      │       │   │               ├── reqwest v0.12.28
+      │       │   │               │   └── sspi v0.23.0
+      │       │   │               │       ├── ironrdp-connector v0.12.0 (*)
+      │       │   │               │       └── ironrdp-mstsgu v0.1.0
+      │       │   │               │           └── ironrdp-capability v0.0.0 (*)
+      │       │   │               ├── sspi v0.23.0 (*)
+      │       │   │               └── tower-http v0.6.11
+      │       │   │                   └── reqwest v0.12.28 (*)
+      │       │   └── icu_properties v2.4.0
+      │       │       └── idna_adapter v1.2.2 (*)
+      │       ├── icu_provider v2.4.0
+      │       │   ├── icu_normalizer v2.4.0 (*)
+      │       │   └── icu_properties v2.4.0 (*)
+      │       ├── zerotrie v0.2.5
+      │       │   ├── icu_properties v2.4.0 (*)
+      │       │   └── icu_provider v2.4.0 (*)
+      │       └── zerovec v0.11.9
+      │           ├── icu_collections v2.4.0 (*)
+      │           ├── icu_locale_core v2.4.0
+      │           │   ├── icu_properties v2.4.0 (*)
+      │           │   └── icu_provider v2.4.0 (*)
+      │           ├── icu_normalizer v2.4.0 (*)
+      │           ├── icu_properties v2.4.0 (*)
+      │           ├── icu_provider v2.4.0 (*)
+      │           ├── potential_utf v0.1.6
+      │           │   └── icu_collections v2.4.0 (*)
+      │           └── tinystr v0.8.5
+      │               └── icu_locale_core v2.4.0 (*)
+      └── zerofrom-derive v0.1.8
+          └── zerofrom v0.1.8
+              ├── icu_collections v2.4.0 (*)
+              ├── icu_provider v2.4.0 (*)
+              ├── yoke v0.8.4 (*)
+              ├── zerotrie v0.2.5 (*)
+              └── zerovec v0.11.9 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'thiserror'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:261:1
+    │  
+261 │ ╭ thiserror 1.0.69 registry+https://github.com/rust-lang/crates.io-index
+262 │ │ thiserror 2.0.21 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰──────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ thiserror v1.0.69
+      └── tokio-socks v0.5.3
+          └── ironrdp-mstsgu v0.1.0
+              └── ironrdp-capability v0.0.0
+    ├ thiserror v2.0.21
+      ├── asn1-rs v0.7.2
+      │   └── der-parser v10.0.0
+      │       └── ironrdp-pdu v0.11.0
+      │           ├── ironrdp-async v0.12.0
+      │           │   ├── ironrdp-capability v0.0.0
+      │           │   └── ironrdp-tokio v0.12.0
+      │           │       └── ironrdp-capability v0.0.0 (*)
+      │           ├── ironrdp-capability v0.0.0 (*)
+      │           ├── ironrdp-cliprdr v0.9.0
+      │           │   └── ironrdp-capability v0.0.0 (*)
+      │           ├── ironrdp-connector v0.12.0
+      │           │   ├── ironrdp-async v0.12.0 (*)
+      │           │   └── ironrdp-capability v0.0.0 (*)
+      │           ├── ironrdp-displaycontrol v0.10.0
+      │           │   ├── ironrdp-capability v0.0.0 (*)
+      │           │   └── ironrdp-session v0.13.0
+      │           │       └── ironrdp-capability v0.0.0 (*)
+      │           ├── ironrdp-dvc v0.10.0
+      │           │   ├── ironrdp-capability v0.0.0 (*)
+      │           │   ├── ironrdp-displaycontrol v0.10.0 (*)
+      │           │   ├── ironrdp-egfx v0.5.0
+      │           │   │   ├── ironrdp-capability v0.0.0 (*)
+      │           │   │   ├── ironrdp-egfx-native v0.2.0
+      │           │   │   │   └── ironrdp-capability v0.0.0 (*)
+      │           │   │   └── ironrdp-session v0.13.0 (*)
+      │           │   ├── ironrdp-rdpei v0.3.0
+      │           │   │   └── ironrdp-session v0.13.0 (*)
+      │           │   └── ironrdp-session v0.13.0 (*)
+      │           ├── ironrdp-egfx v0.5.0 (*)
+      │           ├── ironrdp-graphics v0.11.0
+      │           │   ├── ironrdp-capability v0.0.0 (*)
+      │           │   ├── ironrdp-egfx v0.5.0 (*)
+      │           │   └── ironrdp-session v0.13.0 (*)
+      │           ├── ironrdp-input v0.9.0
+      │           │   └── ironrdp-capability v0.0.0 (*)
+      │           ├── ironrdp-rdpei v0.3.0 (*)
+      │           ├── ironrdp-session v0.13.0 (*)
+      │           └── ironrdp-svc v0.10.0
+      │               ├── ironrdp-capability v0.0.0 (*)
+      │               ├── ironrdp-cliprdr v0.9.0 (*)
+      │               ├── ironrdp-connector v0.12.0 (*)
+      │               ├── ironrdp-displaycontrol v0.10.0 (*)
+      │               ├── ironrdp-dvc v0.10.0 (*)
+      │               ├── ironrdp-rdpei v0.3.0 (*)
+      │               └── ironrdp-session v0.13.0 (*)
+      ├── picky v7.0.0-rc.26
+      │   ├── ironrdp-connector v0.12.0 (*)
+      │   ├── sspi v0.23.0
+      │   │   ├── ironrdp-connector v0.12.0 (*)
+      │   │   └── ironrdp-mstsgu v0.1.0
+      │   │       └── ironrdp-capability v0.0.0 (*)
+      │   └── winscard v0.4.0
+      │       └── sspi v0.23.0 (*)
+      ├── picky-krb v0.12.4
+      │   └── sspi v0.23.0 (*)
+      └── tungstenite v0.29.0
+          └── tokio-tungstenite v0.29.0
+              └── ironrdp-mstsgu v0.1.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'thiserror-impl'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:263:1
+    │  
+263 │ ╭ thiserror-impl 1.0.69 registry+https://github.com/rust-lang/crates.io-index
+264 │ │ thiserror-impl 2.0.21 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰───────────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ thiserror-impl v1.0.69
+      └── thiserror v1.0.69
+          └── tokio-socks v0.5.3
+              └── ironrdp-mstsgu v0.1.0
+                  └── ironrdp-capability v0.0.0
+    ├ thiserror-impl v2.0.21
+      └── thiserror v2.0.21
+          ├── asn1-rs v0.7.2
+          │   └── der-parser v10.0.0
+          │       └── ironrdp-pdu v0.11.0
+          │           ├── ironrdp-async v0.12.0
+          │           │   ├── ironrdp-capability v0.0.0
+          │           │   └── ironrdp-tokio v0.12.0
+          │           │       └── ironrdp-capability v0.0.0 (*)
+          │           ├── ironrdp-capability v0.0.0 (*)
+          │           ├── ironrdp-cliprdr v0.9.0
+          │           │   └── ironrdp-capability v0.0.0 (*)
+          │           ├── ironrdp-connector v0.12.0
+          │           │   ├── ironrdp-async v0.12.0 (*)
+          │           │   └── ironrdp-capability v0.0.0 (*)
+          │           ├── ironrdp-displaycontrol v0.10.0
+          │           │   ├── ironrdp-capability v0.0.0 (*)
+          │           │   └── ironrdp-session v0.13.0
+          │           │       └── ironrdp-capability v0.0.0 (*)
+          │           ├── ironrdp-dvc v0.10.0
+          │           │   ├── ironrdp-capability v0.0.0 (*)
+          │           │   ├── ironrdp-displaycontrol v0.10.0 (*)
+          │           │   ├── ironrdp-egfx v0.5.0
+          │           │   │   ├── ironrdp-capability v0.0.0 (*)
+          │           │   │   ├── ironrdp-egfx-native v0.2.0
+          │           │   │   │   └── ironrdp-capability v0.0.0 (*)
+          │           │   │   └── ironrdp-session v0.13.0 (*)
+          │           │   ├── ironrdp-rdpei v0.3.0
+          │           │   │   └── ironrdp-session v0.13.0 (*)
+          │           │   └── ironrdp-session v0.13.0 (*)
+          │           ├── ironrdp-egfx v0.5.0 (*)
+          │           ├── ironrdp-graphics v0.11.0
+          │           │   ├── ironrdp-capability v0.0.0 (*)
+          │           │   ├── ironrdp-egfx v0.5.0 (*)
+          │           │   └── ironrdp-session v0.13.0 (*)
+          │           ├── ironrdp-input v0.9.0
+          │           │   └── ironrdp-capability v0.0.0 (*)
+          │           ├── ironrdp-rdpei v0.3.0 (*)
+          │           ├── ironrdp-session v0.13.0 (*)
+          │           └── ironrdp-svc v0.10.0
+          │               ├── ironrdp-capability v0.0.0 (*)
+          │               ├── ironrdp-cliprdr v0.9.0 (*)
+          │               ├── ironrdp-connector v0.12.0 (*)
+          │               ├── ironrdp-displaycontrol v0.10.0 (*)
+          │               ├── ironrdp-dvc v0.10.0 (*)
+          │               ├── ironrdp-rdpei v0.3.0 (*)
+          │               └── ironrdp-session v0.13.0 (*)
+          ├── picky v7.0.0-rc.26
+          │   ├── ironrdp-connector v0.12.0 (*)
+          │   ├── sspi v0.23.0
+          │   │   ├── ironrdp-connector v0.12.0 (*)
+          │   │   └── ironrdp-mstsgu v0.1.0
+          │   │       └── ironrdp-capability v0.0.0 (*)
+          │   └── winscard v0.4.0
+          │       └── sspi v0.23.0 (*)
+          ├── picky-krb v0.12.4
+          │   └── sspi v0.23.0 (*)
+          └── tungstenite v0.29.0
+              └── tokio-tungstenite v0.29.0
+                  └── ironrdp-mstsgu v0.1.0 (*)
+
+warning[duplicate]: found 2 duplicate entries for crate 'windows-sys'
+    ┌─ C:\Users\dev\workspace\redesk\spikes\ironrdp-capability/Cargo.lock:311:1
+    │  
+311 │ ╭ windows-sys 0.52.0 registry+https://github.com/rust-lang/crates.io-index
+312 │ │ windows-sys 0.61.2 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰────────────────────────────────────────────────────────────────────────┘ lock entries
+    │  
+    ├ windows-sys v0.52.0
+      └── errno v0.3.15
+          └── signal-hook-registry v1.4.8
+              └── tokio v1.54.1
+                  ├── async-dnssd v0.5.1
+                  │   └── sspi v0.23.0
+                  │       ├── ironrdp-connector v0.12.0
+                  │       │   ├── ironrdp-async v0.12.0
+                  │       │   │   ├── ironrdp-capability v0.0.0
+                  │       │   │   └── ironrdp-tokio v0.12.0
+                  │       │   │       └── ironrdp-capability v0.0.0 (*)
+                  │       │   └── ironrdp-capability v0.0.0 (*)
+                  │       └── ironrdp-mstsgu v0.1.0
+                  │           └── ironrdp-capability v0.0.0 (*)
+                  ├── http-body-util v0.1.5
+                  │   ├── ironrdp-mstsgu v0.1.0 (*)
+                  │   └── reqwest v0.12.28
+                  │       └── sspi v0.23.0 (*)
+                  ├── hyper v1.13.0
+                  │   ├── hyper-rustls v0.27.10
+                  │   │   └── reqwest v0.12.28 (*)
+                  │   ├── hyper-util v0.1.21
+                  │   │   ├── hyper-rustls v0.27.10 (*)
+                  │   │   ├── ironrdp-mstsgu v0.1.0 (*)
+                  │   │   └── reqwest v0.12.28 (*)
+                  │   ├── ironrdp-mstsgu v0.1.0 (*)
+                  │   └── reqwest v0.12.28 (*)
+                  ├── hyper-rustls v0.27.10 (*)
+                  ├── hyper-util v0.1.21 (*)
+                  ├── ironrdp-capability v0.0.0 (*)
+                  ├── ironrdp-mstsgu v0.1.0 (*)
+                  ├── ironrdp-tls v0.3.0
+                  │   ├── ironrdp-capability v0.0.0 (*)
+                  │   └── ironrdp-mstsgu v0.1.0 (*)
+                  ├── ironrdp-tokio v0.12.0 (*)
+                  ├── reqwest v0.12.28 (*)
+                  ├── sspi v0.23.0 (*)
+                  ├── tokio-rustls v0.26.6
+                  │   ├── hyper-rustls v0.27.10 (*)
+                  │   ├── ironrdp-tls v0.3.0 (*)
+                  │   ├── reqwest v0.12.28 (*)
+                  │   └── tokio-tungstenite v0.29.0
+                  │       └── ironrdp-mstsgu v0.1.0 (*)
+                  ├── tokio-socks v0.5.3
+                  │   └── ironrdp-mstsgu v0.1.0 (*)
+                  ├── tokio-tungstenite v0.29.0 (*)
+                  ├── tokio-util v0.7.20
+                  │   └── ironrdp-mstsgu v0.1.0 (*)
+                  └── tower v0.5.3
+                      ├── reqwest v0.12.28 (*)
+                      └── tower-http v0.6.11
+                          └── reqwest v0.12.28 (*)
+    ├ windows-sys v0.61.2
+      ├── mio v1.2.5
+      │   └── tokio v1.54.1
+      │       ├── async-dnssd v0.5.1
+      │       │   └── sspi v0.23.0
+      │       │       ├── ironrdp-connector v0.12.0
+      │       │       │   ├── ironrdp-async v0.12.0
+      │       │       │   │   ├── ironrdp-capability v0.0.0
+      │       │       │   │   └── ironrdp-tokio v0.12.0
+      │       │       │   │       └── ironrdp-capability v0.0.0 (*)
+      │       │       │   └── ironrdp-capability v0.0.0 (*)
+      │       │       └── ironrdp-mstsgu v0.1.0
+      │       │           └── ironrdp-capability v0.0.0 (*)
+      │       ├── http-body-util v0.1.5
+      │       │   ├── ironrdp-mstsgu v0.1.0 (*)
+      │       │   └── reqwest v0.12.28
+      │       │       └── sspi v0.23.0 (*)
+      │       ├── hyper v1.13.0
+      │       │   ├── hyper-rustls v0.27.10
+      │       │   │   └── reqwest v0.12.28 (*)
+      │       │   ├── hyper-util v0.1.21
+      │       │   │   ├── hyper-rustls v0.27.10 (*)
+      │       │   │   ├── ironrdp-mstsgu v0.1.0 (*)
+      │       │   │   └── reqwest v0.12.28 (*)
+      │       │   ├── ironrdp-mstsgu v0.1.0 (*)
+      │       │   └── reqwest v0.12.28 (*)
+      │       ├── hyper-rustls v0.27.10 (*)
+      │       ├── hyper-util v0.1.21 (*)
+      │       ├── ironrdp-capability v0.0.0 (*)
+      │       ├── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── ironrdp-tls v0.3.0
+      │       │   ├── ironrdp-capability v0.0.0 (*)
+      │       │   └── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── ironrdp-tokio v0.12.0 (*)
+      │       ├── reqwest v0.12.28 (*)
+      │       ├── sspi v0.23.0 (*)
+      │       ├── tokio-rustls v0.26.6
+      │       │   ├── hyper-rustls v0.27.10 (*)
+      │       │   ├── ironrdp-tls v0.3.0 (*)
+      │       │   ├── reqwest v0.12.28 (*)
+      │       │   └── tokio-tungstenite v0.29.0
+      │       │       └── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── tokio-socks v0.5.3
+      │       │   └── ironrdp-mstsgu v0.1.0 (*)
+      │       ├── tokio-tungstenite v0.29.0 (*)
+      │       ├── tokio-util v0.7.20
+      │       │   └── ironrdp-mstsgu v0.1.0 (*)
+      │       └── tower v0.5.3
+      │           ├── reqwest v0.12.28 (*)
+      │           └── tower-http v0.6.11
+      │               └── reqwest v0.12.28 (*)
+      ├── schannel v0.1.30
+      │   └── rustls-native-certs v0.8.5
+      │       ├── ironrdp-capability v0.0.0 (*)
+      │       ├── ironrdp-tls v0.3.0 (*)
+      │       ├── sspi v0.23.0 (*)
+      │       └── tokio-tungstenite v0.29.0 (*)
+      ├── socket2 v0.6.5
+      │   ├── hyper-util v0.1.21 (*)
+      │   └── tokio v1.54.1 (*)
+      └── tokio v1.54.1 (*)
+
+advisories ok, bans ok, licenses ok, sources ok
