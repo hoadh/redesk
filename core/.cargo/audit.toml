@@ -1,0 +1,9 @@
+# cargo-audit config (CI: `cargo audit --deny warnings`). Every ignore needs a reason and a re-check trigger.
+[advisories]
+ignore = [
+    # RUSTSEC-2026-0374: `basic-toml` unmaintained (not a vulnerability). Lockfile-only: it comes via
+    # uniffi -> uniffi_bindgen -> askama_derive behind uniffi's optional bindgen feature, which we do not
+    # enable, so it is never compiled into redesk_ffi.dll (`cargo tree -i basic-toml --target all` is empty;
+    # cargo-deny, which checks the build graph, passes). Re-check on every uniffi bump (ADR 0002).
+    "RUSTSEC-2026-0374",
+]
