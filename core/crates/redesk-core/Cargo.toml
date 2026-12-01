@@ -9,6 +9,38 @@ publish.workspace = true
 
 [dependencies]
 redesk-secrets.workspace = true
+serde.workspace = true
+sha2.workspace = true
+toml.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+tokio = { workspace = true, features = ["sync", "time", "rt", "macros", "net", "io-util"] }
+tracing.workspace = true
+tracing-appender.workspace = true
+tracing-subscriber = { workspace = true, features = ["fmt", "registry", "std"] }
+uuid.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+tokio = { workspace = true, features = ["sync", "time", "rt", "rt-multi-thread", "macros", "test-util"] }
+
+[features]
+# LoopbackConnector + harness: drives the real manager flow for tests and FFI tests.
+# Never a protocol substitute; must not be enabled in release builds of the app.
+test-connector = []
+
+[[test]]
+name = "session_manager"
+required-features = ["test-connector"]
+
+[[test]]
+name = "reconnect_schedule"
+required-features = ["test-connector"]
+
+[[test]]
+name = "canary_files"
+required-features = ["test-connector"]
 
 [lints]
 workspace = true
