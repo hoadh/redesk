@@ -25,8 +25,12 @@ The arm64 aws-lc-rs build finished in 19 s with LLVM 23 on PATH; the x64 build f
    ```powershell
    cd core
    cargo build --workspace
-   cargo test --workspace
+   cargo test --workspace --all-features
    ```
+
+   `--all-features` is the standard command: without it the feature-gated session, reconnect,
+   canary and FFI flow suites (loopback test connector) are skipped. CI runs it on Windows and
+   Linux.
 
 3. Build the Windows app (run from the repo root):
 
@@ -34,7 +38,8 @@ The arm64 aws-lc-rs build finished in 19 s with LLVM 23 on PATH; the x64 build f
    dotnet build apps/windows/Redesk.slnx -c Debug -p:Platform=x64
    ```
 
-   For arm64: `-p:Platform=ARM64`.
+   For arm64: `-p:Platform=ARM64` (also for `Redesk.slnx`; the solution maps every project to the
+   solution platform). Check the output: `bin/diag-<flag>/ARM64/<Config>/.../win-arm64/`.
 
    The `Redesk.Core.Bindings` project runs `cargo build -p redesk-ffi` for the platform, generates
    the C# bindings from that dll (`Generated/`, never committed), and embeds the dll's SHA-256.
@@ -75,7 +80,7 @@ The arm64 aws-lc-rs build finished in 19 s with LLVM 23 on PATH; the x64 build f
 ```bash
 cd core
 cargo build --workspace --exclude platform-windows
-cargo test --workspace --exclude platform-windows
+cargo test --workspace --exclude platform-windows --all-features
 ```
 
 ## Troubleshooting

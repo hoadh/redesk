@@ -42,6 +42,18 @@ Review fixes (2026-11-30, [report](../../../plans/reports/code-reviewer-261130-1
 
 Generated-code facts (bindgen-cs 0.12.0): callback glue catches every C# exception and returns `UNEXPECTED_ERROR`; Rust maps it to `ListenerError::Unexpected` through `From<UnexpectedUniFFICallbackError>`. Record fields are PascalCase properties.
 
+## Surface rules (P04, 2026-12-01)
+
+The full contract is in [FFI API](../../reference/ffi-api.md). These rules are binding for every new method or type:
+
+1. **No secret in records.** Secrets and typed text enter only as method parameters (`RespondCredentials`, `RespondPassphrase`, `RespondKeyboardInteractive`, `SendText`). No FFI record or enum has a secret field. `NoSecretsInRecordsTests` checks the generated types by reflection.
+2. **Blocking classes.** Every exported call is Pure, Enqueue, or Async. None blocks the caller for more than about 1 ms. Disk and store-lock work is Async and runs on the blocking pool.
+3. **`StartCore` is async** and runs once per process. Later cores share the logging and panic hook.
+4. **Shutdown.** `core.Shutdown(timeoutMs)` is the awaited exit path. It is capped at 60 s and returns `false` when work remains.
+5. **Sub-API handles keep the core alive.** A held `SessionApi` (or other sub-API) is safe after the `RedeskCore` wrapper is collected. Sessions end when the last handle is released, without waiting.
+6. **Event delivery** is one ordered thread. Listener exceptions are caught and counted (`EventStats().ListenerErrors`). Session I/O never waits for delivery.
+7. **Additive contract.** New methods, variants, and optional fields are allowed. Removing, renaming, or retyping anything needs a new module name and an ADR note.
+
 ## Fallback (if G1 fails)
 
 - Hand C ABI (`extern "C"`) + csbindgen for C#. Swift still via uniffi (+1.5-2 wk).

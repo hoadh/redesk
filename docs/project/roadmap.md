@@ -1,6 +1,18 @@
 # Roadmap
 
-**Type:** Project. **Snapshot:** 2026-11-27. Week numbers are raw weeks; buffered weeks add 25 % (W22 for v1.0).
+**Type:** Project. **Snapshot:** 2026-12-01 (status section added; dates unchanged). Week numbers are raw weeks; buffered weeks add 25 % (W22 for v1.0).
+
+## Status (2026-12-01)
+
+| Phase | Status | Evidence |
+|---|---|---|
+| P01 repo, toolchain, CI, license gate, docs | Partly done. Repo, CI, license gate, and ADRs exist. Win11 lab not built. | [Lab how-to](../how-to/set-up-windows-test-lab.md) (marked not built) |
+| P02 FFI and render spike, **G1** | **Passed** (2026-11-28, criteria 1-5). Storm re-run 2026-11-30. | [ADR 0002](../explanation/decisions/0002-ffi-uniffi-0-32.md) |
+| P03 IronRDP spike, **G2a** | **PENDING-LAB.** No FAIL on xrdp. 7 rows wait for a Windows lab. | [ADR 0001](../explanation/decisions/0001-rdp-engine-ironrdp.md), G2a report |
+| P04 core domain and FFI | **Core and FFI done. Tests green.** Docs done 2026-12-01. Trait stabilization waits for P07. | [Threat model](../explanation/threat-model.md), [FFI API](../reference/ffi-api.md) |
+| P05 to P12 | Not started. `platform-windows` holds the P02 presenter spike code, which P05 builds on. | - |
+
+Gate status: G1 passed. G2a pending lab. G2b and G-SIGN not started.
 
 ## Milestones
 

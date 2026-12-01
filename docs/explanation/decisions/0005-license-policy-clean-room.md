@@ -17,6 +17,21 @@
 
 `ironrdp-mstsgu` forces `ironrdp-tls/rustls`, which uses aws-lc-rs. Accepted expression: `OpenSSL` (plus ISC and Apache-2.0 for aws-lc-sys components), recorded in `deny.toml`.
 
+## Pending (P06): G2a dependency changes
+
+**Not applied.** The G2a spike report (2026-12-01) proposes the changes below. They land when IronRDP enters `core/` in Phase 06. Checked on 2026-12-01: `core/deny.toml` still has `advisories.ignore = []` and no `portpicker` exception and no `hyper-rustls` wrapper. `core/.cargo/audit.toml` has no RUSTSEC-2023-0071 entry.
+
+| # | Change | Needed for | Why |
+|---|---|---|---|
+| 1 | Advisory ignore `RUSTSEC-2023-0071` (Marvin, `rsa`), in `deny.toml` and `audit.toml`, with a reason and a re-check on each IronRDP or sspi bump | The must-have set (no gateway) | `rsa =0.10.0-rc.18` is pinned by `sspi`, `picky`, and `winscard`. Only `sspi` PKU2U validation uses it, not the password NLA path. The 0.10 series has the constant-time fix. |
+| 2 | Add `hyper-rustls` to the `wrappers` of `hyper` and `hyper-util` | `ironrdp-mstsgu` (RD Gateway) | `hyper-rustls` is reqwest's TLS connector. It is reachable only through `reqwest`. |
+| 3 | Crate-scoped license exception: `portpicker` allowed as `Unlicense` | `ironrdp-mstsgu` | `sspi`'s `network_client` (forced by mstsgu) pulls it. Unlicense is a public-domain dedication. |
+| 4 | Single crypto provider, aws-lc-rs. Do not enable `ironrdp-tls/rustls-ring` alongside mstsgu. | `ironrdp-mstsgu` | With both providers, rustls cannot pick one at run time. |
+
+Measured in the spike: the must-have set has no HTTP crate and passes `bans`, `licenses`, and `sources`. It still fails `advisories` (change 1). The gateway set adds the HTTP crates and needs changes 2 and 3 as well. Gateway support is an open question (threat model Q3). Proposal: keep `ironrdp-mstsgu` out of `core/` until that question is decided, so the HTTP-free tree stays in place.
+
+Also: the product `NetworkClient` must be redesk-owned (raw TCP or UDP for KDC traffic). Do not use the `reqwest`-based client.
+
 ## Evidence (2026-11-27)
 
 ### Negative gate proof (scratch copy of `core/`)

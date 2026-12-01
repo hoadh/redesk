@@ -1,6 +1,6 @@
 # Project overview and PDR
 
-**Type:** Project (PDR). **Status:** Pre-alpha. Phase 01 in progress. Detailed plan: `plans/261127-1912-redesk-windows-client/plan.md` (repo-local).
+**Type:** Project (PDR). **Status:** Pre-alpha. G1 passed; G2a pending the Windows lab; Phase 04 core and FFI done. See [roadmap status](./roadmap.md#status-2026-12-01). Detailed plan: `plans/261127-1912-redesk-windows-client/plan.md` (repo-local).
 
 ## Product
 

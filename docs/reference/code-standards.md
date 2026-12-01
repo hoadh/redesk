@@ -14,7 +14,7 @@ See [codebase summary](./codebase-summary.md).
 | `rustfmt`: `max_width = 100`, field init shorthand | `core/rustfmt.toml` | `cargo fmt --all --check` |
 | `unsafe_op_in_unsafe_fn = "deny"`, `undocumented_unsafe_blocks = "deny"` | `[workspace.lints]` | clippy `-D warnings` |
 | `dbg_macro = "deny"`; `print_stdout = "warn"` | `[workspace.lints.clippy]` | clippy |
-| `#![forbid(unsafe_code)]` in every crate except `redesk-ffi`, `platform-windows` | CONTRIBUTING | review |
+| `#![forbid(unsafe_code)]` in `redesk-core`. `redesk-secrets` uses `#![deny(unsafe_code)]` with one opt-in module (`credential_manager_store.rs`). `redesk-ffi` and `platform-windows` may use `unsafe`. | CONTRIBUTING | review |
 | Every `unsafe` block has a `// SAFETY:` comment | CONTRIBUTING | clippy lint + review |
 | `extern "system"`, COM methods, thread entries run in `panic_guard` | CONTRIBUTING, ADR 0002 | review |
 | `panic = "unwind"` (never abort) | `[profile.*]` | build |
@@ -55,6 +55,20 @@ Crate names: kebab-case. Module files: snake_case (e.g. `render_thread.rs`).
 | Hosted Windows runners: build + unit only. Client e2e/UI on Win11 lab runner | `ci.yml`, plan |
 | GPL servers are test fixtures only | ADR 0005 |
 | Fuzz targets under `core/crates/*/fuzz` (excluded from workspace) | `core/Cargo.toml`, `fuzz.yml` |
+
+## Conventions added in Phase 04
+
+| Rule | Why | Where |
+|---|---|---|
+| A paused-clock test sets `SessionManagerConfig::inline_blocking = true`. | Tokio advances a paused clock when the runtime looks idle. It does not count pending `spawn_blocking` work, so timers fire during real blocking work. | `session/blocking.rs`; `tests/reconnect_schedule.rs` |
+| A paused-clock test does not await event delivery from the bus thread. Use a bounded real-time wait instead. | The bus delivers on a real thread. A paused clock never reaches the wait. | `events/bus.rs` |
+| Test helpers that wait for one event keep every skipped event in a backlog. | Sessions emit events in parallel. Dropping an event hides a later failure. | `Redesk.Ffi.Tests/CoreTestRig.cs` |
+| The loopback test connector (feature `test-connector`) proves session and FFI plumbing only. It is not protocol evidence. Protocol behavior needs a real server (see Tests above). | The loopback connector is a scripted double. | `session/loopback/`; [FFI API Tests](../reference/ffi-api.md#tests) |
+| No secret, and no typed text, is a field of an FFI record or enum. | Generated `ToString()` prints every field. | [FFI API Secrets](./ffi-api.md#secrets) |
+| Session code moves blocking work (disk, vault, store locks) to the blocking pool with `off_thread` or `spawn_blocking`. | A slow write must not stall other sessions. | `session/blocking.rs`; `redesk-ffi/src/blocking.rs` |
+| A new profile field is optional or has a serde default, and is listed in the schema registry. | Older builds must read the file. | [Profile schema registry](./profile-schema-registry.md) |
+| A new kind of secret is added to the canary tests. | Each secret kind needs proof that it never reaches a file or a log. | `redesk-core/tests/canary_files.rs`, `redesk-core/tests/redaction_canary.rs` |
+| The host-binding golden vectors in `redesk-secrets` do not change. | A change makes every stored secret unreadable. | `redesk-secrets/src/secret_key.rs` |
 
 ## Security
 
