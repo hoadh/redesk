@@ -14,7 +14,8 @@
     <RedeskCargoProfile Condition="'$(Configuration)' == 'Release'">release</RedeskCargoProfile>
     <RedeskCargoProfile Condition="'$(RedeskCargoProfile)' == ''">debug</RedeskCargoProfile>
     <RedeskCargoProfileArg Condition="'$(RedeskCargoProfile)' == 'release'">--release</RedeskCargoProfileArg>
-    <RedeskCargoFeatureArg Condition="'$(RedeskDiagnostics)' == 'true'">--features diagnostics</RedeskCargoFeatureArg>
+    <!-- Diagnostics builds also get the loopback test connector (C# tests drive real manager flows). Release must never contain it. -->
+    <RedeskCargoFeatureArg Condition="'$(RedeskDiagnostics)' == 'true'">--features diagnostics,test-connector</RedeskCargoFeatureArg>
     <RedeskNativeDll>$(RedeskCargoTargetDir)$(RedeskRustTriple)\$(RedeskCargoProfile)\redesk_ffi.dll</RedeskNativeDll>
     <RedeskGeneratedDir>$(MSBuildProjectDirectory)\Generated\$(RedeskRustTriple)-$(RedeskCargoProfile)-diag$(RedeskDiagnostics)\</RedeskGeneratedDir>
     <RedeskBindingsFile>$(RedeskGeneratedDir)redesk.cs</RedeskBindingsFile>

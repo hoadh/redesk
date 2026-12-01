@@ -25,20 +25,7 @@ impl DiagError {
     }
 }
 
-/// Error a foreign listener may return. `Unexpected` captures any other foreign exception.
-#[derive(Debug, thiserror::Error, uniffi::Error)]
-pub enum ListenerError {
-    #[error("listener failed: {message}")]
-    Failed { message: String },
-    #[error("unexpected foreign error: {message}")]
-    Unexpected { message: String },
-}
-
-impl From<uniffi::UnexpectedUniFFICallbackError> for ListenerError {
-    fn from(e: uniffi::UnexpectedUniFFICallbackError) -> Self {
-        Self::Unexpected { message: e.reason }
-    }
-}
+pub use crate::errors::ListenerError;
 
 /// One storm event. `seq` is gap-free from 0, so the receiver can detect loss.
 #[derive(Debug, Clone, uniffi::Record)]
