@@ -95,8 +95,14 @@ fn canary_never_reaches_the_log_directory() {
 #[test]
 #[ignore = "child process of panic_hook_never_prints_the_canary_to_stderr"]
 fn stderr_child_panics_with_canary() {
-    let canary = std::env::var("REDESK_TEST_CANARY").expect("canary env");
-    let dir = std::env::var("REDESK_TEST_DIR").expect("dir env");
+    // `--include-ignored` (CI integration job) also runs this directly: only act when the parent
+    // test launched it with the env set.
+    let (Ok(canary), Ok(dir)) = (
+        std::env::var("REDESK_TEST_CANARY"),
+        std::env::var("REDESK_TEST_DIR"),
+    ) else {
+        return;
+    };
     logging::install_panic_hook(PanicHookConfig::new(&dir, Path::new(&dir).join("dumps")));
     let payload = format!("login failed password=\"{canary} TAILWORD\"");
     let r = std::panic::catch_unwind(|| panic!("{payload}"));
