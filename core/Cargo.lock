@@ -429,7 +429,10 @@ name = "platform-windows"
 version = "0.1.0"
 dependencies = [
  "redesk-core",
+ "redesk-secrets",
+ "tempfile",
  "thiserror",
+ "tokio",
  "tracing",
  "windows",
  "windows-core",

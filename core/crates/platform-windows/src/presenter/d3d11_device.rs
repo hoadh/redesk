@@ -1,7 +1,7 @@
 //! Shared D3D11 device: created once per process (off the UI thread), multithread-protected,
 //! BGRA-capable. WARP devices are created on demand for GPU-less CI tests.
 
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, MutexGuard};
 
 use windows::Win32::Foundation::HMODULE;
 use windows::Win32::Graphics::Direct3D::{
@@ -27,28 +27,44 @@ pub struct SharedDevice {
     pub factory: IDXGIFactory2,
     pub adapter_name: String,
     pub is_warp: bool,
+    /// Serializes *sequences* of immediate-context calls (see [`SharedDevice::lock_context`]).
+    context_lock: Mutex<()>,
 }
 
-// No manual Send/Sync: windows-rs already marks these interfaces Send + Sync. Cross-thread use
-// of the immediate context is serialized by `SetMultithreadProtected(TRUE)` (set in `create`).
+// No manual Send/Sync: windows-rs already marks these interfaces Send + Sync.
+// `SetMultithreadProtected(TRUE)` (set in `create`) only makes each single call atomic. The
+// pipeline state (bound render target, shaders, constant buffers, SRVs) lives in the context,
+// not in the calling thread, so a render pass (bind -> draw -> unbind) from one view must not
+// interleave with another view's pass on the same device. Every multi-call sequence on
+// `context` therefore runs under `lock_context()`.
 
-static HARDWARE: Mutex<Option<Arc<SharedDevice>>> = Mutex::new(None);
+impl SharedDevice {
+    /// Device-scoped lock for sequences of immediate-context calls: a whole render pass (bind ->
+    /// draw -> unbind), canvas uploads, readbacks, `Flush`. Hold it as briefly as possible and
+    /// never across `Present` (a vsync-blocked Present would stall every other view). Not
+    /// reentrant: do not call a function that takes it while holding the guard.
+    pub fn lock_context(&self) -> MutexGuard<'_, ()> {
+        self.context_lock.lock().unwrap_or_else(|p| p.into_inner())
+    }
+}
 
-/// Returns the process-wide hardware device, creating it on first use.
+/// Returns the process-wide hardware device (shared pool), creating it on first use.
 /// Call once from a background thread at startup (`prewarm`) so the UI thread never pays for it.
 pub fn shared_hardware_device() -> Result<Arc<SharedDevice>, PresenterError> {
-    let mut slot = HARDWARE.lock().unwrap_or_else(|p| p.into_inner());
-    if let Some(dev) = slot.as_ref() {
-        return Ok(dev.clone());
-    }
-    let dev = Arc::new(create(D3D_DRIVER_TYPE_HARDWARE)?);
-    *slot = Some(dev.clone());
-    Ok(dev)
+    super::DevicePool::global_hardware().current()
 }
 
 /// Creates a new WARP (software) device. Used by tests and as a no-GPU fallback.
 pub fn create_warp_device() -> Result<Arc<SharedDevice>, PresenterError> {
     Ok(Arc::new(create(D3D_DRIVER_TYPE_WARP)?))
+}
+
+pub(super) fn create_hardware() -> Result<SharedDevice, PresenterError> {
+    create(D3D_DRIVER_TYPE_HARDWARE)
+}
+
+pub(super) fn create_warp() -> Result<SharedDevice, PresenterError> {
+    create(D3D_DRIVER_TYPE_WARP)
 }
 
 fn create(driver: D3D_DRIVER_TYPE) -> Result<SharedDevice, PresenterError> {
@@ -97,6 +113,7 @@ fn create(driver: D3D_DRIVER_TYPE) -> Result<SharedDevice, PresenterError> {
             factory,
             adapter_name,
             is_warp: driver == D3D_DRIVER_TYPE_WARP,
+            context_lock: Mutex::new(()),
         })
     }
 }
@@ -107,6 +124,7 @@ pub fn read_back_bgra(
     texture: &ID3D11Texture2D,
 ) -> Result<Vec<u32>, PresenterError> {
     let mut desc = D3D11_TEXTURE2D_DESC::default();
+    let _ctx = dev.lock_context();
     // SAFETY: `desc` is a valid out-pointer; staging texture lives for this scope only.
     unsafe {
         texture.GetDesc(&mut desc);

@@ -92,6 +92,10 @@ impl FrameStats {
         a.snap.height = height;
     }
 
+    pub fn set_adapter(&self, name: String) {
+        self.lock().snap.adapter_name = name;
+    }
+
     pub fn fault(&self, message: String) {
         let mut a = self.lock();
         a.snap.state = RenderState::Faulted;

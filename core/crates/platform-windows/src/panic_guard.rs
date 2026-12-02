@@ -7,6 +7,8 @@
 use std::any::Any;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::thread::{Builder, JoinHandle};
+use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
+use windows::Win32::UI::WindowsAndMessaging::DefWindowProcW;
 
 /// Renders a panic payload as text for logs. Never includes secrets: payloads are our own messages.
 pub fn panic_message(payload: &(dyn Any + Send)) -> String {
@@ -28,6 +30,30 @@ pub fn guard<R>(context: &str, fallback: R, f: impl FnOnce() -> R) -> R {
         Err(payload) => {
             tracing::error!(context, panic = %panic_message(payload.as_ref()), "panic contained");
             fallback
+        }
+    }
+}
+
+/// Runs a window-procedure body under panic containment. On panic it logs and returns the
+/// `DefWindowProcW` result for the same message, so a faulty handler never unwinds into
+/// `DispatchMessageW` and the window keeps default behaviour.
+///
+/// Typical use inside an `extern "system"` wndproc:
+/// `panic_guard::guard_wndproc("my-window", hwnd, msg, wparam, lparam, || handle(hwnd, msg, wparam, lparam))`
+pub fn guard_wndproc(
+    context: &str,
+    hwnd: HWND,
+    msg: u32,
+    wparam: WPARAM,
+    lparam: LPARAM,
+    f: impl FnOnce() -> LRESULT,
+) -> LRESULT {
+    match catch_unwind(AssertUnwindSafe(f)) {
+        Ok(value) => value,
+        Err(payload) => {
+            tracing::error!(context, msg, panic = %panic_message(payload.as_ref()), "wndproc panic contained");
+            // SAFETY: forwards the exact arguments the OS gave this window procedure.
+            unsafe { DefWindowProcW(hwnd, msg, wparam, lparam) }
         }
     }
 }
@@ -59,6 +85,19 @@ mod tests {
     fn guard_returns_value_or_fallback() {
         assert_eq!(guard("ok", 0, || 7), 7);
         assert_eq!(guard("boom", -1, || panic!("expected test panic")), -1);
+    }
+
+    #[test]
+    fn guard_wndproc_falls_back_to_default_proc() {
+        // WM_NULL (0) with a null hwnd: DefWindowProcW returns 0.
+        let r = guard_wndproc("t", HWND::default(), 0, WPARAM(0), LPARAM(0), || {
+            panic!("expected test panic")
+        });
+        assert_eq!(r, LRESULT(0));
+        let r = guard_wndproc("t", HWND::default(), 0, WPARAM(0), LPARAM(0), || {
+            LRESULT(42)
+        });
+        assert_eq!(r, LRESULT(42));
     }
 
     #[test]

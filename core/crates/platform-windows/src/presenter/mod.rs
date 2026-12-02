@@ -4,29 +4,60 @@
 //! UI thread (they call `ISwapChainPanelNative::SetSwapChain`); drawing + Present run on the
 //! render thread. The immediate context is multithread-protected.
 
+mod canvas;
+mod canvas_texture;
+mod cursor_overlay;
 mod d3d11_device;
+mod device_lost;
+mod device_pool;
+mod frame_sink_impl;
 mod frame_stats;
+mod frame_wake;
+mod presenter_view;
+mod render_loop;
+mod render_supervisor;
 mod render_thread;
+mod renderer;
+mod scaling;
+mod shaders;
 mod swapchain_panel_binding;
+#[cfg(feature = "test-hooks")]
+mod test_hooks;
 mod test_pattern;
+mod view_binding;
+mod view_epoch;
+mod view_shared;
 
 use std::sync::{Arc, Mutex};
 
 use windows::Win32::Graphics::Direct3D11::ID3D11Texture2D;
-use windows::Win32::Graphics::Dxgi::Common::{
-    DXGI_ALPHA_MODE_IGNORE, DXGI_FORMAT_B8G8R8A8_UNORM, DXGI_SAMPLE_DESC,
-};
 use windows::Win32::Graphics::Dxgi::{
-    DXGI_SCALING_STRETCH, DXGI_SWAP_CHAIN_DESC1, DXGI_SWAP_CHAIN_FLAG,
-    DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT, DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL,
-    DXGI_USAGE_RENDER_TARGET_OUTPUT, IDXGISwapChain1, IDXGISwapChain2,
+    DXGI_SWAP_CHAIN_FLAG, DXGI_SWAP_CHAIN_FLAG_FRAME_LATENCY_WAITABLE_OBJECT, IDXGISwapChain1,
+    IDXGISwapChain2,
 };
 use windows_core::Interface;
 
+pub use canvas::{CanvasError, FrameBuffer, MAX_DIRTY_RECTS, UpdateOutcome};
+pub use canvas_texture::{CanvasTexture, immutable_texture};
+pub use cursor_overlay::{CursorMode, CursorShape, CursorState, default_arrow};
 pub use d3d11_device::{SharedDevice, create_warp_device, read_back_bgra, shared_hardware_device};
+pub use device_lost::{is_device_lost, is_device_lost_hresult};
+pub use device_pool::{DeviceKind, DevicePool};
+pub use frame_sink_impl::PresenterFrameSinkFactory;
 pub use frame_stats::{FrameStats, FrameStatsSnapshot, RenderState};
+pub use presenter_view::PresenterView;
+pub use render_supervisor::MAX_RENDER_RESTARTS;
+pub use renderer::{CursorDraw, DrawInput, Renderer};
+pub use scaling::{Layout, Sampling, ScaleMode, compute_layout, pan_limits};
 pub use swapchain_panel_binding::PanelBinding;
+#[cfg(feature = "test-hooks")]
+pub use swapchain_panel_binding::fake::{FakePanel, FakePanelState};
+#[cfg(feature = "test-hooks")]
+pub use test_hooks::{CapturedFrame, Hooks};
 pub use test_pattern::{BAR_COLOR, BAR_WIDTH, TestPattern};
+pub use view_binding::UiDispatcher;
+pub use view_epoch::{EpochGate, QUIESCE_TIMEOUT, Quiesce};
+pub use view_shared::{CounterSnapshot, StatusCallback, ViewStatus};
 
 use crate::owned_handle::OwnedHandle;
 use render_thread::{RenderContext, RenderThread};
@@ -56,6 +87,10 @@ pub enum PresenterError {
     },
     #[error("render thread error: {0}")]
     Thread(String),
+    #[error("graphics device lost")]
+    DeviceLost,
+    #[error("unknown view {0}")]
+    UnknownView(u64),
 }
 
 /// Swapchain size in physical pixels plus the panel's composition scale (DPI).
@@ -104,32 +139,7 @@ impl Presenter {
     /// Creates an unbound presenter (offscreen). Used by WARP tests and by `attach_to_panel`.
     pub fn create(dev: Arc<SharedDevice>, config: PresenterConfig) -> Result<Self, PresenterError> {
         config.validate()?;
-        let desc = DXGI_SWAP_CHAIN_DESC1 {
-            Width: config.width,
-            Height: config.height,
-            Format: DXGI_FORMAT_B8G8R8A8_UNORM,
-            Stereo: false.into(),
-            SampleDesc: DXGI_SAMPLE_DESC {
-                Count: 1,
-                Quality: 0,
-            },
-            BufferUsage: DXGI_USAGE_RENDER_TARGET_OUTPUT,
-            BufferCount: SWAPCHAIN_BUFFERS,
-            Scaling: DXGI_SCALING_STRETCH,
-            SwapEffect: DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL,
-            AlphaMode: DXGI_ALPHA_MODE_IGNORE,
-            Flags: SWAPCHAIN_FLAGS.0 as u32,
-        };
-        // SAFETY: valid device + descriptor; composition swapchains need no window.
-        let swapchain: IDXGISwapChain2 = unsafe {
-            let sc1: IDXGISwapChain1 =
-                dev.factory
-                    .CreateSwapChainForComposition(&dev.device, &desc, None)?;
-            let sc2: IDXGISwapChain2 = sc1.cast()?;
-            sc2.SetMaximumFrameLatency(1)?;
-            sc2
-        };
-        render_thread::set_dpi_transform(&swapchain, &config)?;
+        let swapchain = view_binding::create_swapchain(&dev, &config)?;
         let stats = Arc::new(FrameStats::new(
             dev.adapter_name.clone(),
             config.width,

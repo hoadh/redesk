@@ -4,7 +4,7 @@
 
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use windows::Win32::Foundation::{WAIT_FAILED, WAIT_OBJECT_0, WAIT_TIMEOUT};
 use windows::Win32::Graphics::Direct3D11::{D3D11_TEXTURE2D_DESC, ID3D11Texture2D};
@@ -20,6 +20,9 @@ use super::test_pattern::TestPattern;
 use super::{PresenterConfig, PresenterError, SWAPCHAIN_BUFFERS, SWAPCHAIN_FLAGS};
 use crate::owned_handle::OwnedHandle;
 use crate::panic_guard::spawn_guarded;
+
+/// Upper bound for [`RenderThread::stop`] (UI-thread callers).
+const STOP_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// Everything the render loop needs; moved onto the thread.
 pub(crate) struct RenderContext {
@@ -57,14 +60,24 @@ impl RenderThread {
         })
     }
 
-    /// Signals stop and joins. Idempotent.
+    /// Signals stop and joins for at most [`STOP_TIMEOUT`]. Idempotent. A thread stuck in a
+    /// hung `Present` (driver reset) is detached instead of freezing the UI thread that called
+    /// us; it holds only `Arc`s and ends on its own once the call returns (the stop event is
+    /// already signaled).
     pub fn stop(&mut self) {
         if let Err(e) = self.stop.signal() {
             tracing::error!(error = %e, "failed to signal render stop event");
         }
-        if let Some(h) = self.handle.take() {
-            let _ = h.join(); // body is panic-guarded; join cannot carry a panic
+        let Some(h) = self.handle.take() else { return };
+        let deadline = Instant::now() + STOP_TIMEOUT;
+        while !h.is_finished() {
+            if Instant::now() >= deadline {
+                tracing::error!("diagnostics render thread did not stop in time; detaching it");
+                return;
+            }
+            std::thread::sleep(Duration::from_millis(1));
         }
+        let _ = h.join(); // body is panic-guarded; join cannot carry a panic
     }
 }
 
@@ -146,6 +159,7 @@ pub(crate) fn draw_frame(
     }
     let pixels = pattern.render(index);
     debug_assert_eq!(pixels.len(), (desc.Width * desc.Height) as usize);
+    let _ctx = dev.lock_context();
     // SAFETY: `pixels` holds exactly desc.Height rows of desc.Width * 4 bytes (checked above).
     unsafe {
         dev.context
