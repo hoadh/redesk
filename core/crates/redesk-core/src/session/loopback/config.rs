@@ -114,6 +114,10 @@ pub struct LoopbackConfig {
     pub width: u32,
     #[serde(default = "default_height")]
     pub height: u32,
+    /// Push a moving test pattern into the frame sink at this rate (0 = no frames). Smoke tests
+    /// only: it lets a UI show pixels end to end without a protocol.
+    #[serde(default)]
+    pub frames_fps: u32,
 }
 
 fn default_width() -> u32 {
@@ -133,6 +137,7 @@ impl LoopbackConfig {
             attempts: Vec::new(),
             width: default_width(),
             height: default_height(),
+            frames_fps: 0,
         }
     }
 

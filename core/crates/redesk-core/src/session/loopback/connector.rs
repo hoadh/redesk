@@ -5,7 +5,7 @@
 //! test double, enabled only through the `test-connector` feature). It deliberately speaks no
 //! protocol: it exists to exercise the manager and the FFI, never to stand in for RDP/VNC/SSH.
 
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::Duration;
 
@@ -14,13 +14,15 @@ use tokio::sync::Notify;
 use tokio::time::Instant;
 
 use super::config::{AskStep, Behavior, LoopbackConfig};
+use super::pattern::PatternSource;
 use crate::profile::Protocol;
 use crate::prompt::{
     KeyboardInteractiveItem, KeyboardInteractivePrompt, Prompt, PromptResponse, ServerText,
 };
 use crate::session::{
-    ActiveSession, ConnectContext, DisconnectReason, InputEvent, ProtocolConnector, SessionAction,
-    SessionControl, SessionError, SessionPrompts, TrustCheckInput, TrustVerdict, ViewGeometry,
+    ActiveSession, ConnectContext, DisconnectReason, FrameSink, InputEvent, ProtocolConnector,
+    SessionAction, SessionControl, SessionError, SessionPrompts, TrustCheckInput, TrustVerdict,
+    ViewGeometry,
 };
 use crate::trust::{ChainValidation, Fingerprint, SecurityLevel};
 
@@ -46,6 +48,8 @@ struct ProbeData {
     resizes: Vec<ViewGeometry>,
     actions: Vec<SessionAction>,
     disconnects: usize,
+    frames: u64,
+    clipboard_changes: u64,
 }
 
 /// Shared, cloneable view on everything the connector observed.
@@ -77,10 +81,30 @@ impl LoopbackProbe {
     pub fn disconnects(&self) -> usize {
         self.data().disconnects
     }
+
+    /// The latest pointer event any session received: `(x, y, buttons)` in remote pixels.
+    pub fn last_pointer(&self) -> Option<(f32, f32, u8)> {
+        self.data().inputs.iter().rev().find_map(|e| match e {
+            InputEvent::Pointer { x, y, buttons } => Some((*x, *y, *buttons)),
+            _ => None,
+        })
+    }
+
+    /// Test-pattern frames pushed into the frame sink (`frames_fps`).
+    pub fn frames(&self) -> u64 {
+        self.data().frames
+    }
+
+    /// Local-clipboard change notifications the sessions received (`Clipboard::on_local_change`).
+    pub fn clipboard_changes(&self) -> u64 {
+        self.data().clipboard_changes
+    }
 }
 
 struct ProbeControl {
     probe: LoopbackProbe,
+    /// Set by `RequestRefresh`: the frame producer re-sends the whole surface.
+    refresh: Arc<AtomicBool>,
     /// Wakes `run` when a graceful disconnect was requested (a stored permit, so a request that
     /// arrives before `run` is polled is not lost).
     stop: Arc<Notify>,
@@ -94,6 +118,9 @@ impl SessionControl for ProbeControl {
         self.probe.data().resizes.push(geometry);
     }
     fn action(&self, action: SessionAction) {
+        if action == SessionAction::RequestRefresh {
+            self.refresh.store(true, Ordering::Release);
+        }
         self.probe.data().actions.push(action);
     }
     fn disconnect(&self) {
@@ -171,6 +198,10 @@ impl ProtocolConnector for LoopbackConnector {
         let behavior = self.config.behavior(n);
         // Logged on purpose: a leak through Debug formatting must show up in the canary test.
         tracing::info!(session = %ctx.session, attempt = n, credentials = ?ctx.credentials, "loopback connect");
+        let notify_probe = self.probe.clone();
+        ctx.clipboard.on_local_change(Arc::new(move || {
+            notify_probe.data().clipboard_changes += 1;
+        }));
         let clipboard = ctx.clipboard.get_text();
         tracing::info!(clipboard = ?clipboard, "loopback clipboard");
         let mut record = AttemptRecord {
@@ -240,7 +271,20 @@ impl ProtocolConnector for LoopbackConnector {
                 end_retryable,
                 ignore_disconnect,
             } => {
-                ctx.frames.set_size(self.config.width, self.config.height);
+                let feed = (self.config.frames_fps > 0).then(|| {
+                    let pattern = PatternSource::new(self.config.width, self.config.height);
+                    pattern.announce(&ctx.frames);
+                    FrameFeed {
+                        pattern,
+                        sink: Arc::clone(&ctx.frames),
+                        period: Duration::from_secs_f64(
+                            1.0 / f64::from(self.config.frames_fps.min(240)),
+                        ),
+                    }
+                });
+                if feed.is_none() {
+                    ctx.frames.set_size(self.config.width, self.config.height);
+                }
                 ctx.events.set_size(self.config.width, self.config.height);
                 ctx.events.set_title("Loopback Desktop");
                 let mut reason = DisconnectReason::new(end_code);
@@ -248,14 +292,19 @@ impl ProtocolConnector for LoopbackConnector {
                     reason = reason.with_retryable(r);
                 }
                 let stop = Arc::new(Notify::new());
+                let refresh = Arc::new(AtomicBool::new(false));
                 Ok(Box::new(LoopbackSession {
                     control: Arc::new(ProbeControl {
                         probe: self.probe.clone(),
+                        refresh: Arc::clone(&refresh),
                         stop: Arc::clone(&stop),
                     }),
                     stop,
                     ignore_disconnect,
                     end: end_after_ms.map(|ms| (Duration::from_millis(ms), reason)),
+                    feed,
+                    refresh,
+                    probe: self.probe.clone(),
                     _transport: ctx.transport,
                 }))
             }
@@ -263,11 +312,21 @@ impl ProtocolConnector for LoopbackConnector {
     }
 }
 
+/// Test-pattern producer driven from `run` (see `LoopbackConfig::frames_fps`).
+struct FrameFeed {
+    pattern: PatternSource,
+    sink: Arc<dyn FrameSink>,
+    period: Duration,
+}
+
 struct LoopbackSession {
     control: Arc<ProbeControl>,
     stop: Arc<Notify>,
     ignore_disconnect: bool,
     end: Option<(Duration, DisconnectReason)>,
+    feed: Option<FrameFeed>,
+    refresh: Arc<AtomicBool>,
+    probe: LoopbackProbe,
     /// Held so the stream lives as long as the session, like a real connector's.
     _transport: Box<dyn crate::session::Transport>,
 }
@@ -279,8 +338,18 @@ impl ActiveSession for LoopbackSession {
     }
 
     async fn run(self: Box<Self>) -> DisconnectReason {
+        let LoopbackSession {
+            control: _control,
+            stop,
+            ignore_disconnect,
+            end,
+            feed,
+            refresh,
+            probe,
+            _transport,
+        } = *self;
         let ended = async {
-            match self.end.clone() {
+            match end {
                 Some((after, reason)) => {
                     tokio::time::sleep(after).await;
                     reason
@@ -289,13 +358,31 @@ impl ActiveSession for LoopbackSession {
             }
         };
         let stopped = async {
-            if self.ignore_disconnect {
+            if ignore_disconnect {
                 std::future::pending::<()>().await;
             } else {
-                self.stop.notified().await;
+                stop.notified().await;
+            }
+        };
+        let produce = async {
+            match feed {
+                Some(mut feed) => {
+                    let mut tick = tokio::time::interval(feed.period);
+                    tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
+                    loop {
+                        tick.tick().await;
+                        if refresh.swap(false, Ordering::AcqRel) {
+                            feed.pattern.force_full();
+                        }
+                        feed.pattern.push(&feed.sink);
+                        probe.data().frames += 1;
+                    }
+                }
+                None => std::future::pending::<()>().await,
             }
         };
         tokio::select! {
+            () = produce => unreachable!("the frame producer never ends"),
             reason = ended => reason,
             () = stopped => DisconnectReason::new(crate::session::DisconnectCode::UserRequested),
         }

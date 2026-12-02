@@ -280,7 +280,12 @@ impl SessionDriver {
             trust: trust.clone(),
             prompts,
             frames: Arc::clone(&self.frames),
-            clipboard: Arc::clone(&inner.deps.platform.clipboard),
+            clipboard: inner
+                .deps
+                .platform
+                .clipboard
+                .for_session(self.id)
+                .unwrap_or_else(|| Arc::clone(&inner.deps.platform.clipboard)),
             events: SessionEvents::new(Arc::clone(&self.core)),
             system_events: inner.deps.platform.system_events.subscribe(),
             cancel: self.cancel.clone(),

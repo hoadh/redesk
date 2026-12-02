@@ -389,7 +389,10 @@ fn thousand_profiles_load_quickly() {
     let elapsed = start.elapsed();
     eprintln!("loaded 1000 profiles in {elapsed:?} (target < 200 ms in release)");
     assert_eq!((report.loaded, store.len()), (1000, 1000));
-    assert!(elapsed.as_secs_f64() < 2.0, "load took {elapsed:?}");
+    // Debug builds on a loaded or shared machine (hosted CI, antivirus) took 2.4 s once; the
+    // product target (< 200 ms) is a release-build number, so release keeps a tight budget.
+    let budget = if cfg!(debug_assertions) { 10.0 } else { 1.0 };
+    assert!(elapsed.as_secs_f64() < budget, "load took {elapsed:?}");
 }
 
 // ---- batch migration (directory swap) ----

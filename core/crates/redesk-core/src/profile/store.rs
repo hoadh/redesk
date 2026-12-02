@@ -17,8 +17,7 @@ use super::model::{Profile, Protocol, unix_now};
 use super::schema::{CURRENT_SCHEMA_VERSION, recover};
 use super::validation::validate_profile;
 use crate::atomic_file::{
-    FileReplacer, StdFileReplacer, display_name, is_temp_file_name, move_aside, retry_io,
-    write_atomic_with,
+    FileReplacer, display_name, is_temp_file_name, move_aside, retry_io, write_atomic_with,
 };
 use crate::error::{RedeskError, Result};
 use crate::ids::{GroupId, ProfileId};
@@ -128,7 +127,7 @@ impl fmt::Debug for ProfileStore {
 impl ProfileStore {
     /// Recovers an interrupted migration, creates the directory and loads every profile.
     pub fn open(dir: impl Into<PathBuf>) -> Result<(Self, LoadReport)> {
-        Self::open_with(dir, Arc::new(StdFileReplacer))
+        Self::open_with(dir, crate::atomic_file::default_replacer())
     }
 
     pub fn open_with(

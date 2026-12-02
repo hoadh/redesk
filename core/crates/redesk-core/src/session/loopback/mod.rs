@@ -9,6 +9,7 @@
 mod config;
 mod connector;
 mod harness;
+mod pattern;
 mod support;
 
 pub use config::{AskStep, Behavior, LoopbackConfig, TrustScript};

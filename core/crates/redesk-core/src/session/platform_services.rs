@@ -16,6 +16,7 @@ use redesk_secrets::SecretString;
 use super::system_events::SystemEvents;
 use super::traits::FrameSink;
 use crate::error::Result;
+use crate::ids::SessionId;
 
 /// Opaque identifier of a UI view (for example a swap-chain panel registered by the shell).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -30,6 +31,20 @@ pub trait FrameSinkFactory: Send + Sync {
 pub trait Clipboard: Send + Sync {
     fn get_text(&self) -> Option<SecretString>;
     fn set_text(&self, text: SecretString);
+
+    /// Subscribes to "the local clipboard has new text a session may offer to its server".
+    /// `notify` is called on a platform thread and must be quick; fetch the text with
+    /// [`Clipboard::get_text`] afterwards. Only the clipboard scoped to the focused session
+    /// notifies (see [`Clipboard::for_session`]); the default never does. A new subscription
+    /// replaces the previous one of the same scoped clipboard.
+    fn on_local_change(&self, _notify: Arc<dyn Fn() + Send + Sync>) {}
+
+    /// The clipboard a connector of `session` must use, or `None` to share this one. A platform
+    /// that routes the local clipboard to the focused session only (RT#10) returns a per-session
+    /// view here, so background sessions never see local clipboard content.
+    fn for_session(&self, _session: SessionId) -> Option<Arc<dyn Clipboard>> {
+        None
+    }
 }
 
 /// Clipboard that holds nothing and ignores writes (headless runs, tests).
