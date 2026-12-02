@@ -95,7 +95,10 @@ public class DiagnosticsApiTests
         Assert.Equal(stats.Emitted, stats.Delivered);
         Assert.Equal((long)stats.Emitted, pump.Handled);
         listener.AssertConsumedGapFree((long)stats.Emitted);
-        Assert.True(stats.MaxEmitNs < 5_000_000, $"Rust emit blocked {stats.MaxEmitNs} ns");
+        // Emit is a channel push and never waits on C#; blocking on the listener would stall it for
+        // seconds. The single worst sample also includes OS preemption on shared CI runners (6 ms
+        // seen on windows-latest), so the bound is 50 ms, not a tight latency target.
+        Assert.True(stats.MaxEmitNs < 50_000_000, $"Rust emit blocked {stats.MaxEmitNs} ns");
         Assert.True(growth < 5 * 1024 * 1024, $"managed growth {growth} bytes");
     }
 
