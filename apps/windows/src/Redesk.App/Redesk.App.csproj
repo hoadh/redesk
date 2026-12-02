@@ -12,10 +12,12 @@
     <SelfContained>true</SelfContained>
     <EnableMsixTooling>false</EnableMsixTooling>
   </PropertyGroup>
-  <!-- Hidden diagnostics page only exists in diagnostics builds (ADR 0002). -->
+  <!-- Hidden diagnostics page and dev quick connect only exist in diagnostics builds (ADR 0002). -->
   <ItemGroup Condition="'$(RedeskDiagnostics)' != 'true'">
     <Page Remove="Views\DiagnosticsPage.xaml" />
     <Compile Remove="Views\DiagnosticsPage.xaml.cs" />
+    <Page Remove="Views\DevQuickConnectPage.xaml" />
+    <Compile Remove="Views\DevQuickConnectPage.xaml.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Redesk.Core.Bindings\Redesk.Core.Bindings.csproj" />

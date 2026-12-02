@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="Redesk.App.Views.PromptDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:Redesk.App.ViewModels"
+    Title="{x:Bind Vm.Title}"
+    DefaultButton="Close">
+    <ScrollViewer MaxHeight="520" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="12" MinWidth="380" MaxWidth="480">
+            <TextBlock x:Name="SessionLineText" Text="{x:Bind SessionLine}" Opacity="0.7" TextWrapping="Wrap"
+                       Visibility="{x:Bind HasText(SessionLine)}" />
+
+            <!-- Credentials -->
+            <StackPanel Spacing="8" Visibility="{x:Bind ShowCredentials}">
+                <TextBlock Text="{x:Bind TargetLine}" FontWeight="SemiBold" TextWrapping="Wrap"
+                           Visibility="{x:Bind HasText(TargetLine)}" />
+                <TextBlock Text="{x:Bind CredentialsVm.ReasonText}" TextWrapping="Wrap" />
+                <TextBox Header="User name" Text="{x:Bind CredentialsVm.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <PasswordBox Header="Password" Visibility="{x:Bind CredentialsVm.AsksPassword}"
+                             Password="{x:Bind CredentialsVm.Password, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBox Header="Domain" Visibility="{x:Bind CredentialsVm.AsksDomain}"
+                         Text="{x:Bind CredentialsVm.Domain, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                <CheckBox Content="Save password" Visibility="{x:Bind CredentialsVm.AsksPassword}"
+                          IsChecked="{x:Bind CredentialsVm.Save, Mode=TwoWay}" />
+            </StackPanel>
+
+            <!-- Key passphrase -->
+            <StackPanel Spacing="8" Visibility="{x:Bind ShowPassphrase}">
+                <TextBlock TextWrapping="Wrap" Text="{x:Bind PassphraseText}" />
+                <PasswordBox Header="Passphrase"
+                             Password="{x:Bind PassphraseVm.Passphrase, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+
+            <!-- Keyboard-interactive: every string here is server text, already labeled. -->
+            <StackPanel Spacing="8" Visibility="{x:Bind ShowKeyboardInteractive}">
+                <TextBlock Text="{x:Bind KeyboardInteractiveVm.Instructions}" TextWrapping="Wrap"
+                           IsTextSelectionEnabled="True" FontStyle="Italic" />
+                <ItemsControl ItemsSource="{x:Bind KeyboardInteractiveVm.Items}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:KeyboardInteractiveItemViewModel">
+                            <StackPanel Spacing="4" Margin="0,0,0,8">
+                                <TextBlock Text="{x:Bind Label}" TextWrapping="Wrap" FontStyle="Italic" />
+                                <PasswordBox Visibility="{x:Bind IsSecret}"
+                                             Password="{x:Bind Answer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox Visibility="{x:Bind Echo}"
+                                         Text="{x:Bind Answer, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <!-- Trust: first use (accept or reject). -->
+            <StackPanel Spacing="8" Visibility="{x:Bind ShowFirstUse}">
+                <TextBlock Text="{x:Bind FirstUseVm.ChainNotice}" TextWrapping="Wrap" />
+                <TextBlock Text="{x:Bind FirstUseVm.Endpoint}" FontWeight="SemiBold" />
+                <TextBlock Text="Fingerprint (SHA-256)" Opacity="0.7" />
+                <TextBlock Text="{x:Bind FirstUseVm.Fingerprint}" FontFamily="Consolas"
+                           IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <!-- Trust: changed key or downgrade. No accept; only Cancel or a deliberate two-step Replace. -->
+            <StackPanel Spacing="8" Visibility="{x:Bind ShowBlocked}">
+                <TextBlock Text="{x:Bind BlockedVm.Warning}" TextWrapping="Wrap"
+                           Foreground="{ThemeResource SystemFillColorCriticalBrush}" FontWeight="SemiBold" />
+                <TextBlock Text="{x:Bind BlockedVm.Endpoint}" FontWeight="SemiBold" />
+                <TextBlock Text="Trusted fingerprint until now" Opacity="0.7" />
+                <TextBlock Text="{x:Bind BlockedVm.OldFingerprint}" FontFamily="Consolas"
+                           IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                <TextBlock Text="Fingerprint offered now" Opacity="0.7" />
+                <TextBlock Text="{x:Bind BlockedVm.NewFingerprint}" FontFamily="Consolas"
+                           IsTextSelectionEnabled="True" TextWrapping="Wrap" />
+                <TextBlock Text="{x:Bind SecurityText}" TextWrapping="Wrap"
+                           Visibility="{x:Bind ShowDowngradeDetails}" />
+                <CheckBox Content="I verified the new fingerprint with the owner of this computer through another channel"
+                          IsChecked="{x:Bind BlockedVm.ConfirmedOutOfBand, Mode=TwoWay}" />
+            </StackPanel>
+
+            <!-- Message from the server. -->
+            <TextBlock Text="{x:Bind MessageVm.Text}" TextWrapping="Wrap" IsTextSelectionEnabled="True"
+                       FontStyle="Italic" Visibility="{x:Bind ShowMessage}" />
+
+            <TextBlock Text="{x:Bind Vm.ErrorMessage, Mode=OneWay}" TextWrapping="Wrap"
+                       Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                       Visibility="{x:Bind HasText(Vm.ErrorMessage), Mode=OneWay}" />
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>

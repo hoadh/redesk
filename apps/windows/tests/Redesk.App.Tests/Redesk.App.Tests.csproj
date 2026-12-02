@@ -9,8 +9,14 @@
     <PackageReference Include="xunit.v3" />
   </ItemGroup>
   <ItemGroup>
+    <!-- View models and services use the generated FFI types (records and interfaces only; no native call). -->
+    <ProjectReference Include="..\..\src\Redesk.Core.Bindings\Redesk.Core.Bindings.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- Pure logic shared with the app; the WinUI exe itself is not referenced. -->
     <Compile Include="..\..\src\Redesk.App\OsSupport.cs" Link="Shared\OsSupport.cs" />
+    <Compile Include="..\..\src\Redesk.App\ViewModels\*.cs" Link="Shared\ViewModels\%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\Redesk.App\Services\MessageKeys.cs;..\..\src\Redesk.App\Services\SessionRegistry.cs;..\..\src\Redesk.App\Services\PromptCoordinator.cs;..\..\src\Redesk.App\Services\QuickConnectService.cs" Link="Shared\Services\%(Filename)%(Extension)" />
     <None Include="..\..\src\Redesk.App\app.manifest" Link="Shared\app.manifest" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

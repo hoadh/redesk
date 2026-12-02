@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Redesk.App.Views.DevQuickConnectPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Spacing="12" Padding="24" MaxWidth="480" HorizontalAlignment="Left">
+        <TextBlock Text="Quick connect (development)" Style="{StaticResource SubtitleTextBlockStyle}" />
+        <TextBlock TextWrapping="Wrap" Opacity="0.7"
+                   Text="Creates or reuses a [dev] profile and opens it in a new tab. Passwords are asked in the normal sign-in dialog and are never stored here." />
+        <ComboBox x:Name="ProtocolBox" Header="Protocol" SelectedIndex="0" SelectionChanged="OnProtocolChanged" MinWidth="160">
+            <ComboBoxItem Content="RDP" Tag="Rdp" />
+            <ComboBoxItem Content="VNC" Tag="Vnc" />
+            <ComboBoxItem Content="SSH" Tag="Ssh" />
+        </ComboBox>
+        <TextBox x:Name="HostBox" Header="Host" PlaceholderText="192.168.1.10 or host.example" />
+        <NumberBox x:Name="PortBox" Header="Port" Minimum="1" Maximum="65535" Value="3389"
+                   SpinButtonPlacementMode="Hidden" />
+        <TextBox x:Name="UserBox" Header="User name (optional)" />
+        <Button x:Name="ConnectButton" Content="Connect" Style="{StaticResource AccentButtonStyle}" Click="OnConnectClick" />
+        <TextBlock x:Name="StatusText" TextWrapping="Wrap" />
+    </StackPanel>
+</Page>
