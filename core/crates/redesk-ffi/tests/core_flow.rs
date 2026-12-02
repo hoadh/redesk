@@ -377,6 +377,8 @@ fn uuid_like() -> String {
     "00000000-0000-4000-8000-000000000001".to_owned()
 }
 
+// Needs the Windows D3D presenter (WARP); other platforms have no view backend (NullShell).
+#[cfg(windows)]
 #[test]
 fn attach_and_detach_switch_the_view_without_disturbing_the_session() {
     let rig = rig("protocol = \"rdp\"");
@@ -576,6 +578,8 @@ fn a_core_on_real_transports_refuses_the_test_connector() {
     ));
 }
 
+// Needs the Windows D3D presenter (WARP); other platforms have no view backend (NullShell).
+#[cfg(windows)]
 #[test]
 fn loopback_test_pattern_reaches_the_presenter_and_input_is_mapped() {
     let rig = rig("protocol = \"rdp\"\nframes_fps = 60\nwidth = 640\nheight = 360");
