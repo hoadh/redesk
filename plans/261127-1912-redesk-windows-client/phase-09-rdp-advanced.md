@@ -145,3 +145,7 @@ Stretch (buffer only, after cut-list items safe)
 
 ## Next Steps
 - `MonitorViews` (W14) unblocks P10 multimon fullscreen. Completion -> P12B. v1.1 backlog: Entra ID, AVD, audio-in, RAIL if not landed. <!-- Updated: Validation Session 1 -->
+
+## Carry-over notes (2026-12-01, from P05)
+- **Multimon / per-monitor adapter selection on hybrid GPUs**: P05 uses one shared D3D device per adapter. Hybrid laptops need per-monitor adapter choice. Design in G2b multimon check.
+- **Clipboard**: `on_local_change` ready for file-clipboard work. Keep STA thread rule (P06 note).

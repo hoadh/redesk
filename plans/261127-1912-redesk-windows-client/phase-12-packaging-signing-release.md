@@ -138,3 +138,6 @@ Part B (W16-W17) <!-- Updated: Validation Session 1 - rebalanced -->
 
 ## Next Steps
 - Post-v1: MSIX + winget + Store; macOS fork (port guide from P11); v1.1 = cut-list items + G2b deferrals + stretch.
+
+## Carry-over notes (2026-12-01, from P05)
+- **Crash dumper**: in-process `MiniDumpWriteDump` can hang if another thread holds the allocator lock. Evaluate out-of-process dumper before enabling by default. Opt-in only until decided.

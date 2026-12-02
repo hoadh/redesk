@@ -22,7 +22,7 @@ TestResults/
 *.key
 !tests/servers/**/test-*.key
 .claude/settings.local.json
-.claude/agent-memory/
+**/.claude/agent-memory/
 
 # OS
 Thumbs.db

@@ -1,0 +1,24 @@
+{
+  "core_version": "0.1.0",
+  "machine": "dev-01",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "started_utc": "2026-12-01T09:40:20.7968438Z",
+  "storm": {
+    "seconds": 10,
+    "rate_per_sec": 10000,
+    "emitted": 100000,
+    "delivered_rust": 100000,
+    "handled_ui": 100000,
+    "seq_gaps": 0,
+    "listener_errors": 0,
+    "delivery_panics": 0,
+    "max_emit_us": 184.2,
+    "managed_growth_bytes": 180360,
+    "private_bytes_growth": 10637312,
+    "managed_growth_after_warmup_bytes": 98048,
+    "private_bytes_growth_after_warmup": 2916352,
+    "complete": true,
+    "minimized_at_start": true,
+    "minimized_at_end": true
+  }
+}

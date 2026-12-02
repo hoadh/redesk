@@ -146,3 +146,9 @@ Delete: `C:\Users\dev\workspace\redesk\spikes\ironrdp-capability\` (after merge)
 - **cliprdr init**: nothing starts until `initiate_copy` on format list. `WinClipboard` must live on STA/GUI thread (P09 note).
 - **Pinned**: connector =0.12.0, session =0.13.0, async/tokio =0.12.0, tls =0.3.0, cliprdr 0.9.0, displaycontrol 0.10.0, dvc 0.10.0, egfx 0.5.0, egfx-native 0.2.0, graphics 0.11.0, input 0.9.0, pdu 0.11.0, core 0.3.1, svc 0.10.0, rdpfile 0.1.1, mstsgu 0.1.0.
 - Source: `plans/261127-1912-redesk-windows-client/reports/g2a-ironrdp-capability-results.md`.
+
+## Carry-over notes (2026-12-01, from P05)
+- **Input wire encoding**: NumLock `(0x45,false)` / Pause `(0x45,true)` encoding in P05 FFI. P06 owner confirms against RDP wire before MVP.
+- **Queued input on auto-reconnect**: semantics undecided. Decide: drop vs replay. Input never sent to disconnected sessions (P05 rule).
+- **Remote size cap**: presenter caps each axis at 8192 (`MAX_DIMENSION`). No total-pixel cap. Set policy for hostile servers (e.g. max total pixels).
+- **Clipboard**: `Clipboard::on_local_change` + `for_session` now available for connectors. Use for text clipboard.

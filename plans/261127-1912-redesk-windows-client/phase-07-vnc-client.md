@@ -126,3 +126,9 @@ Modify (conditional): `C:\Users\dev\workspace\redesk\NOTICE` (only if vnc-rs cod
 ## Carry-over notes (2026-12-01, from P04)
 - **Credentials lazy**: resolve secrets only when negotiated security type needs them. VNC `None` security must never prompt. Same rule as P06.
 - Trait stabilization (P04) waits for this phase to land.
+
+## Carry-over notes (2026-12-01, from P05)
+- **Input wire encoding**: P05 FFI sends OS scancodes; confirm RFB keysym mapping (NumLock/Pause parity with P06).
+- **Queued input on auto-reconnect**: same open semantics as P06 (drop vs replay). Align both connectors.
+- **Remote size cap**: per-axis 8192 in presenter; no total-pixel cap. Apply same policy as P06.
+- **Clipboard**: `on_local_change` available now. Focus-only announce applies to VNC cut text.

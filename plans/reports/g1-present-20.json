@@ -1,0 +1,21 @@
+{
+  "core_version": "0.1.0",
+  "machine": "dev-01",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "started_utc": "2026-12-01T09:40:32.8944502Z",
+  "present": {
+    "seconds": 20.0078285,
+    "width": 1920,
+    "height": 1080,
+    "adapter": "AMD Radeon 780M Graphics",
+    "frames": 1197,
+    "refresh_intervals": 1199,
+    "missed_intervals": 2,
+    "stats_unavailable": 0,
+    "on_time_ratio": 0.9983319432860718,
+    "cpu_frame_avg_us": 3043,
+    "cpu_frame_max_us": 40417,
+    "state": "running",
+    "last_error": null
+  }
+}

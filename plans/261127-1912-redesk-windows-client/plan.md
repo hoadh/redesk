@@ -22,7 +22,7 @@ Rust cargo workspace `core/` (IronRDP, own RFB crate, russh, alacritty_terminal)
 | 02 | [FFI + Render Spike (Gate G1)](./phase-02-ffi-render-spike-gate-g1.md) | In Progress (G1 crit 1-5 pass dev-01; 5-min laptop runs pending) |
 | 03 | [IronRDP MVP Capability Spike (Gate G2a)](./phase-03-ironrdp-capability-spike-gate-g2.md) | In Progress (PENDING-LAB; leaning GO-with-fixes; 7/13 rows BLOCKED-LAB) |
 | 04 | [Core Domain + FFI API](./phase-04-core-domain-ffi-contract.md) | In Progress (all done except trait stabilization after P07) |
-| 05 | [Windows Platform Foundations + Session Host](./phase-05-windows-platform-session-host.md) | Pending |
+| 05 | [Windows Platform Foundations + Session Host](./phase-05-windows-platform-session-host.md) | In Progress (implementation done; hardware/lab verification pending) |
 | 06 | [RDP MVP](./phase-06-rdp-mvp.md) | Pending |
 | 07 | [VNC Client](./phase-07-vnc-client.md) | Pending |
 | 08 | [SSH Terminal + Tunnels](./phase-08-ssh-terminal-tunnels.md) | Pending |
@@ -34,6 +34,8 @@ Rust cargo workspace `core/` (IronRDP, own RFB crate, russh, alacritty_terminal)
 _Progress 2026-11-30: P01 + P02 In Progress. P01 local proof done; CI never run (no remote), lab + runner NOT DONE, perf-HW partial. P02 G1 crit 1-5 PASS on dev-01; crit 6 5-min runs on each x64 laptop pending, gate G1 not closed. Review: [reports/code-reviewer-261130-1944-phase-01-02-review.md](./reports/code-reviewer-261130-1944-phase-01-02-review.md)._
 
 _Progress 2026-12-01: CI green on main (repo public; Q4/Q5 resolved). P03 In Progress: G2a PENDING-LAB, xrdp evidence only (PASS 1, 9, 10; PARTIAL 3, 12; BLOCKED-LAB 2, 4-8, 11, 13). Row-12 deny/audit/ADR 0005 fixes deferred to P06. P04 In Progress: core + FFI + C# tests done, Rust 214 x8 green, 2 review rounds 0 critical; threat-model + schema-registry docs not on disk, trait stabilization after P07. Reports: [G2a](./reports/g2a-ironrdp-capability-results.md), [P04 domain review](../reports/code-reviewer-261201-1030-p04-domain-secrets-trust-review.md), [P04 session/FFI review](../reports/code-reviewer-261201-1030-p04-session-events-ffi-review.md), [tester P03+P04](../reports/tester-261201-1030-p03-p04-test-report.md)._
+
+_Progress 2026-12-01 (P05): implementation done (presenter, input, clipboard, monitors, SystemEvents, panic containment, C# SessionView/PromptDialog/DevQuickConnect). Status In Progress, not Completed: open LIVE items = 4K30 on team laptops, 5-min 1080p60, real TDR, arm64 hardware, grab-by-eye, JP/IME key matrix, KLID hardware, input p95. Q6 resolved. Reviews 0 critical, High/Medium fixed. Report: [P05 phase](./phase-05-windows-platform-session-host.md#progress--2026-12-01)._
 
 ## Milestones <!-- RT#2 -->
 - **v0.1 preview**: 06 + 07 + 08 MVP + thin 10 slice + P12 part A. Portable zip, **unsigned** (SmartScreen warning documented in release notes), minisign-signed SHA256SUMS, no updater. W11 raw / **W14 buffered**. <!-- Updated: Validation Session 1 - unsigned previews -->
@@ -124,7 +126,11 @@ Propagated to: plan.md, P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11 (a
 3. Self-hosted Win11 runner: host location + PR policy (maintainer-approved only). <!-- RT#3 -->
 4. ~~GitHub remote not created~~ RESOLVED 2026-12-01: repo https://github.com/hoadh/redesk (public); CI green on main.
 5. ~~First commit: awaiting user approval~~ RESOLVED 2026-12-01: committed, CI green on main.
-6. P02 self-test silent exit: seen twice, not reproduced after bin split; root cause unknown. Track in P05. (2026-11-30)
+6. ~~P02 self-test silent exit~~ RESOLVED 2026-12-01: cause = GUI-subsystem exe returns immediately under PowerShell `&`. Fix = docs use `Start-Process -Wait`. Not an app bug. (2026-11-30)
+12. Who re-measures 4K30 >= 99% on team laptops? dev-01 bimodal 85-100% (shared iGPU). Proposed owner E1; needs user assignment. (2026-12-01)
+13. Is any team laptop arm64? Decides arm64 hardening run on hardware vs `windows-11-arm` smoke only (P05 LIVE). Owner: E3 + user. (2026-12-01)
+14. Hostile-server remote size: per-axis 8192 only. Add total-pixel cap? Policy decision for P06/P07. Owner: user. (2026-12-01)
+15. Out-of-process crash dumper: adopt before v0.1 or keep opt-in? Owner: E1, decide by P12. (2026-12-01)
 7. G2a decision: on xrdp evidence alone, or only after the Win11/WS2025 lab run? Rule says all 12 M rows PASS, so lab run is needed for GO. Owner: E2 + user. (2026-12-01)
 8. Default for X.224 `mstshash` cookie (username sent in clear before trust): recommend empty for untrusted/tunneled hosts. Owner: user (product). (2026-12-01)
 9. Is RD Gateway (`ironrdp-mstsgu`) a hard v1 requirement? If not, feature-gate it (drops ~43 HTTP crates from must-have tree). Owner: user. (2026-12-01)

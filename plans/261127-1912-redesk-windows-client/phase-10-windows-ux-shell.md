@@ -146,3 +146,8 @@ Create docs: `C:\Users\dev\workspace\redesk\docs\reference\design-guidelines.md`
 - **ZWJ/ZWNJ** rejected in profile text (`profile/validation.rs`). Needs allow-list for Persian/Indic names.
 - **TrustStore has no `list()`**. Trusted-hosts page needs an additive change.
 - **.rdp import**: `ironrdp-rdpfile` takes `&str`. Decode UTF-16LE + strip BOM first (see P06 notes).
+
+## Carry-over notes (2026-12-01, from P05)
+- **Fullscreen toggle UI**: `SetFullscreen` exists in core, no UI caller. Build toggle here.
+- **Remote cursor**: WinUI `ProtectedCursor` cannot hide cursor. Use software overlay + `ShowCursor` (`Interop/LocalCursor.cs`). Keep.
+- **Multimon fullscreen**: waits P09 multimon API (cut list item 7, protected).

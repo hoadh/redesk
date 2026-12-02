@@ -118,7 +118,7 @@ Modify:
 - Partial: criterion 6 — 20 s full-screen smoke 1199/1199 vsyncs on time (100%) at 1920x1079 on dev-01. Not a 5-min run.
 - Pending: WARP offscreen tests pass locally; CI run pending (no remote). ADR 0003 stays Proposed until 5-min runs.
 - Deviation: review M4 (presenter finalized without detach leaves swapchain on panel) DEFERRED to P05. Known issue for P05: panel 1 px short (1079) in full screen.
-- Open bug: self-test silent exit seen twice; not reproduced after splitting bin outputs (bin/diag-true|diag-false); crash hooks + REDESK_LOG_FILE added. Root cause unknown.
+- ~~Open bug: self-test silent exit~~ RESOLVED 2026-12-01 (plan Q6): not an app bug. GUI-subsystem exe returns immediately when launched from PowerShell `&`. Docs now use `Start-Process -Wait`. Evidence: [P05 integration status](./phase-05-windows-platform-session-host.md).
 - Side effect: global uniffi-bindgen-cs replaced 0.10 -> 0.12 on dev-01.
 - Awaiting live evidence: criterion 6 5-min run (>= 99% on time) on EACH x64 team laptop in perf-reference-hardware.md. Record host, log path, UTC time, on-time count. Owner: E1 + each laptop owner. Gate G1 stays open until done.
 - Review: [code review 261130-1944](../reports/code-reviewer-261130-1944-phase-01-02-review.md) (7/10, 0 critical; H1 + M1-M3, M5-M8 fixed).

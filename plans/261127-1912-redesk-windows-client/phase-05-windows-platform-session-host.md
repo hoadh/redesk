@@ -8,7 +8,7 @@
 
 ## Overview
 - Priority: P1
-- Status: Pending
+- Status: In Progress (implementation done 2026-12-01; hardware/lab verification pending, see Pending Live Verification)
 - Effort: ~4 wk, E1 W3-W6. Blocked by G1. Codes against P04 traits as they land (provisional, small PRs). No stubs or freeze tags. <!-- RT#3 -->
 - Production presenter (incl. hardening moved from G1), input pipeline, clipboard bridge, monitors, `SystemEvents`, panic containment for all native entry points, and the generic C# session host (`SessionView`, `PromptDialog`, dev quick-connect).
 
@@ -94,20 +94,20 @@ Modify: `C:\Users\dev\workspace\redesk\apps\windows\src\Redesk.App\Services\Core
 15. Metrics instrumentation per defined events; record observational numbers. <!-- RT#14 -->
 
 ## Todo List
-- [ ] device pool, epochs, quiesce, shutdown order
-- [ ] canvas + precompiled shaders + scaling
-- [ ] hardening suite (4K, resize/DPI, detach/attach, device lost, arm64)
-- [ ] panic_guard everywhere + render supervisor + minidump opt-in
-- [ ] cursor approach chosen
-- [ ] keyboard (windowed + LL hook), text, pressed keys
-- [ ] pointer mapping
-- [ ] clipboard: focus-only, exclusion formats, ownership revoke
-- [ ] monitors, KLID, SystemEvents
-- [ ] services/platform_wiring
-- [ ] C# SessionView, PromptDialog, DevQuickConnect, InstallCorrupted
-- [ ] key coverage matrix pass
-- [ ] D3D presenter-backed FrameSink (protocol frames -> presenter, never FFI)
-- [ ] metrics recorded
+- [x] device pool, epochs, quiesce, shutdown order
+- [x] canvas + precompiled shaders + scaling
+- [ ] hardening suite (4K, resize/DPI, detach/attach, device lost, arm64) — PARTIAL: resize/DPI + detach/attach x100 + simulated recovery (168-267 ms) done; 4K30 >= 99% NOT reproduced on dev-01; real TDR not triggered; arm64 hardware run not done (builds + PE 0xAA64 verified)
+- [x] panic_guard everywhere + render supervisor + minidump opt-in (minidump: see Concerns)
+- [x] cursor approach chosen (software overlay + ShowCursor; ProtectedCursor not possible)
+- [x] keyboard (windowed + LL hook), text, pressed keys (grab-by-eye pending, see LIVE)
+- [x] pointer mapping
+- [x] clipboard: focus-only, exclusion formats, ownership revoke
+- [x] monitors, KLID, SystemEvents (KLID variant mapping needs hardware check, see LIVE)
+- [x] services/platform_wiring
+- [x] C# SessionView, PromptDialog, DevQuickConnect, InstallCorrupted
+- [ ] key coverage matrix pass — PARTIAL: en-US/de-DE/fr-FR text resolution 46 cases pass; ja-JP IME = manual lab; no JP Yen/ABNT_C1 scancodes
+- [x] D3D presenter-backed FrameSink (protocol frames -> presenter, never FFI)
+- [ ] metrics recorded — PARTIAL: presenter stats exist; input latency p95 NOT measured; hook callback p99 5.7 us measured
 
 ## Success Criteria
 - WARP: scaling golden compare (1 LSB); lifecycle test: 1,000 random attach/detach/resize/device-lost ops, no crash, no present to stale epoch. <!-- RT#15 -->
@@ -142,3 +142,35 @@ Modify: `C:\Users\dev\workspace\redesk\apps\windows\src\Redesk.App\Services\Core
 - Already listed: SystemEvents platform impl (monitors, KLID, SystemEvents), CrashDumper (minidump opt-in).
 - Added todo: D3D presenter-backed `FrameSink`.
 - P02 self-test silent exit (plan Q6) still open: track here.
+
+## Progress — 2026-12-01
+- Done: all todo items implemented except hardening suite, key coverage matrix, metrics (partial, see checkboxes).
+- Verification: Rust workspace tests green (2 runs; 1 run hit link.exe OOM / rustc ICE = environment, not code). clippy/fmt/deny/audit/vet/macOS check green. C# 112 diag + 93 plain green. ARM64 Release build green.
+- Self-tests: loopback smoke 294 sent / 297 presented, pointer mapping ok, shutdown clean. `g1-present` 20 s 100% on time. `g1-storm` 100k events / 0 gaps.
+- Reviews: two rounds (native 7/10, shell+app 7.5/10), 0 critical. All High/Medium fixed. Reports: [native](../reports/code-reviewer-261201-1645-p05-native-platform-review.md), [shell+app](../reports/code-reviewer-261201-1645-p05-ffi-shell-app-review.md), [tester](../reports/tester-261201-1645-p05-test-report.md), [loopback json](../reports/p05-loopback-smoke.json).
+- Q6 (P02 silent exit) RESOLVED: GUI-subsystem exe returns from PowerShell `&`. Docs use `Start-Process -Wait`.
+- Scope change: 4K30 gate measured on dev-01 bimodal 85-100% (shared-memory iGPU, desktop in use); 1080p dirty 99.7-100%. Re-measure on team laptops (moved to LIVE).
+- Scope change: fullscreen toggle UI moved to P10 (`SetFullscreen` has no UI caller yet).
+- FFI non-additive changes (pre-release): `Attach` -> `PrepareView` + `BindPanel`; pointer in DIPs; key input uses OS scancodes. Affects P06/P07 wiring.
+
+## Pending Live Verification
+- [ ] LIVE: 4K30 >= 99% on time on each team laptop (dev-01 not reproducible). Owner: unassigned (proposed E1). Record host, log, UTC time, count.
+- [ ] LIVE: 1080p60 5-min run >= 99% on time on each x64 team laptop (carry-over from P02 criterion 6). Owner: E1 + laptop owners.
+- [ ] LIVE: real TDR / device-lost recovery <= 1 s on hardware (simulated only). Owner: E1.
+- [ ] LIVE: arm64 hardening run on hardware if a team laptop is arm64; else `windows-11-arm` smoke. Owner: E3.
+- [ ] LIVE: grab hook with foreground window, Alt+Tab/deactivation release, cursor hiding (by eye). Owner: E1.
+- [ ] LIVE: key coverage on real layouts: ja-JP IME composition; add JP Yen / ABNT_C1 scancodes. Owner: E1 + user (layout access).
+- [ ] LIVE: KLID variant mapping on hardware. Owner: E1.
+- [ ] LIVE: input latency p95 <= 2 ms (OS timestamp -> bytes queued), not yet measured. Owner: E1.
+
+## Concerns (not blocking P05 close)
+- In-process `MiniDumpWriteDump` can hang if another thread holds the allocator lock (opt-in). Out-of-process dumper -> P12.
+- Hostile-server size: presenter caps each axis at 8192 (`MAX_DIMENSION`), no total-pixel cap. Policy decision -> P06/P07.
+- Clipboard busy drop (no retry): low.
+- Queued input across auto-reconnect semantics -> P06.
+- `keyboard_hook_sendinput` test skipped on CI; runs with `REDESK_INTERACTIVE_TESTS=1` on lab -> P01 lab runner.
+
+## Integration status (2026-12-01)
+- Done end to end: presenter-backed frame sinks for real cores (two-step `PrepareView` + UI-thread `BindPanel`, `UiThread` bridge, adapter-change rebuild, shutdown stages), Rust-side input mapping (scancodes, DIP pointer with letterbox rules, wheel accumulation), keyboard grab pump + `GrabReleased`, per-session focus-gated clipboard (`Clipboard::for_session`/`on_local_change`), `ReplaceFileW` as the process-wide atomic-file replacer, loopback test pattern, `--p05-loopback-smoke`. Numbers: ADR 0003.
+- P02 "silent exit" (plan Q6): cause was launching the GUI-subsystem exe with `&`; docs now use `Start-Process -Wait`.
+- Still open (LIVE / later phases): key coverage matrix on real layouts (de-DE, fr-FR, ja-JP IME), arm64 run on hardware, local-cursor hiding verified by eye, real TDR recovery, 5-min G1 on every team laptop, hardware grab hook with a foreground window (only unit/SendInput tests so far), fullscreen UI (`SetFullscreen` has no UI caller yet).

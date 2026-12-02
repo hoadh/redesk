@@ -1,0 +1,56 @@
+{
+  "core_version": "0.1.0",
+  "machine": "dev-01",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "started_utc": "2026-12-01T09:40:02.6643125Z",
+  "connected_and_attached": true,
+  "panel_dips": [
+    1424,
+    674
+  ],
+  "layout": "window 1440x753 root 1424x714 tabs 1424x714",
+  "corner_press_result": "Ignored",
+  "input_results": {
+    "Queued": 11,
+    "Ignored": 1
+  },
+  "measured_seconds": 15.0011891,
+  "layout_after": "window 1440x753 root 1424x714 tabs 1424x714",
+  "presenter": {
+    "adapter": "AMD Radeon 780M Graphics",
+    "size": "1424x674",
+    "frames_presented": 321,
+    "updates_accepted": 320,
+    "uploads": 638,
+    "refresh_intervals": 898,
+    "missed_intervals": 577,
+    "stats_unavailable": 0,
+    "on_time_ratio_vs_vsync": 0.3574610244988864,
+    "cpu_frame_avg_us": 685,
+    "cpu_frame_max_us": 14201,
+    "device_recoveries": 0,
+    "render_restarts": 0,
+    "attaches": 1,
+    "quiesce_forced": 0,
+    "frames_presented_per_frame_sent": 1.003125
+  },
+  "loopback": {
+    "frames_sent": 320,
+    "inputs_received": 12,
+    "resizes_total": 1,
+    "actions_total": 1,
+    "last_pointer_remote_px": [
+      640,
+      360
+    ],
+    "expected_pointer_remote_px": [
+      640,
+      360
+    ],
+    "pointer_mapping_ok": true
+  },
+  "view_status": "running",
+  "local_cursor_hidden_while_captured": false,
+  "presenter_released_after_close": true,
+  "shutdown_clean": true
+}
