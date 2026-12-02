@@ -352,7 +352,11 @@ fn unknown_session_and_bad_arguments_are_errors_not_panics() {
         FfiInputResult::Rejected
     );
     assert!(matches!(
-        runtime().block_on(sessions.attach(424_242, 1, 800, 600, 100)),
+        runtime().block_on(sessions.prepare_view(424_242)),
+        Err(CoreError::NotFound { .. })
+    ));
+    assert!(matches!(
+        sessions.bind_panel(424_242, 1, 800, 600, 100),
         Err(CoreError::NotFound { .. })
     ));
     assert!(matches!(
@@ -384,14 +388,17 @@ fn attach_and_detach_switch_the_view_without_disturbing_the_session() {
 
     let sessions = rig.core.sessions();
     assert!(!sessions.view_stats(s).unwrap().attached);
+    assert!(sessions.bind_panel(s, 0, 800, 600, 100).is_err());
     assert!(
-        runtime()
-            .block_on(sessions.attach(s, 0, 800, 600, 100))
-            .is_err()
+        matches!(
+            sessions.bind_panel(s, 1, 800, 600, 100),
+            Err(CoreError::InvalidInput { .. })
+        ),
+        "binding before prepare_view is rejected before the pointer is used"
     );
-    runtime()
-        .block_on(sessions.attach(s, 0xABCD, 800, 600, 100))
-        .unwrap();
+    runtime().block_on(sessions.prepare_view(s)).unwrap();
+    runtime().block_on(sessions.prepare_view(s)).unwrap(); // idempotent
+    assert!(sessions.presenter_stats(s).is_some());
     assert!(sessions.view_stats(s).unwrap().attached);
     sessions.set_grab(s, true).unwrap();
     sessions.detach(s).unwrap();
@@ -466,9 +473,7 @@ fn view_slot_is_freed_when_the_session_ends_and_after_detach_when_a_view_is_show
 
     let plain = open_connected(&rig, &profile, 1)[0];
     let shown = open_connected(&rig, &profile, 1)[0];
-    runtime()
-        .block_on(sessions.attach(shown, 0xABCD, 800, 600, 100))
-        .unwrap();
+    runtime().block_on(sessions.prepare_view(shown)).unwrap();
     sessions.close(plain).unwrap();
     sessions.close(shown).unwrap();
     rig.wait(|e| matches!(e, FfiEvent::Cancelled { session } if *session == plain).then_some(()));
@@ -569,4 +574,63 @@ fn a_core_on_real_transports_refuses_the_test_connector() {
         core.register_test_connector("protocol = \"rdp\"".into()),
         Err(CoreError::Unsupported { .. })
     ));
+}
+
+#[test]
+fn loopback_test_pattern_reaches_the_presenter_and_input_is_mapped() {
+    let rig = rig("protocol = \"rdp\"\nframes_fps = 60\nwidth = 640\nheight = 360");
+    let profile = rig.add_profile("10.0.0.30");
+    save_password_by_session(&rig, &profile);
+    let sessions = rig.core.sessions();
+    let s = open_connected(&rig, &profile, 1)[0];
+
+    // Step 1 of showing the session: the presenter view exists and receives the frames. (The
+    // panel itself can only be bound on a UI thread; that part is covered by the C# smoke.)
+    runtime().block_on(sessions.prepare_view(s)).unwrap();
+    let deadline = Instant::now() + Duration::from_secs(10);
+    let stats = loop {
+        let stats = sessions.presenter_stats(s).expect("view is prepared");
+        if stats.updates_accepted >= 5 {
+            break stats;
+        }
+        assert!(
+            Instant::now() < deadline,
+            "no frames reached the canvas: {stats:?}"
+        );
+        std::thread::sleep(Duration::from_millis(20));
+    };
+    assert_eq!(stats.attaches, 0, "no panel was bound");
+    let counts = rig
+        .core
+        .test_connector_counts(FfiProtocol::Rdp)
+        .expect("probe");
+    assert!(counts.frames >= 5, "{counts:?}");
+    assert!(sessions.view_stats(s).unwrap().frames >= 5);
+
+    // Keys go through the wire mapping: an unmappable scancode never reaches the session.
+    let key = |scancode| FfiInputEvent::Key {
+        scancode,
+        extended: false,
+        down: true,
+    };
+    assert_eq!(sessions.send_input(s, key(0x1E)), FfiInputResult::Queued);
+    assert_eq!(sessions.send_input(s, key(0)), FfiInputResult::Ignored);
+    assert_eq!(
+        sessions.send_input(
+            s,
+            FfiInputEvent::Pointer {
+                x: f32::NAN,
+                y: 0.0,
+                buttons: 0
+            }
+        ),
+        FfiInputResult::Rejected
+    );
+    sessions.set_focused(Some(s));
+    sessions.set_focused(None);
+    sessions.set_fullscreen(s, false);
+
+    sessions.detach(s).unwrap();
+    assert!(sessions.presenter_stats(s).is_none(), "view released");
+    sessions.close(s).unwrap();
 }

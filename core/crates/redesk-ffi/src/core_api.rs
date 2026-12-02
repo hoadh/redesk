@@ -150,6 +150,13 @@ impl RedeskCore {
         shutdown_core(Arc::clone(&self.shared), timeout_ms).await
     }
 
+    /// Why the native platform layer did not start (the app still runs, but draws nothing and has
+    /// no clipboard sync or reconnect-on-resume): show a banner. `None` when it is healthy.
+    /// The text is for logs and diagnostics, not a string-table key.
+    pub fn platform_degraded(&self) -> Option<String> {
+        self.shared.platform_degraded.clone()
+    }
+
     /// Event delivery counters (diagnostics and tests). Cheap, lock-free reads.
     pub fn event_stats(&self) -> FfiEventStats {
         event_stats(&self.shared.queue, self.shared.bus.metrics())
@@ -158,7 +165,7 @@ impl RedeskCore {
 
 /// Counts the loopback connector of one protocol has seen (test builds only).
 #[cfg(feature = "test-connector")]
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+#[derive(Debug, Clone, PartialEq, uniffi::Record)]
 pub struct FfiLoopbackCounts {
     pub attempts: u64,
     pub inputs: u64,
@@ -166,6 +173,21 @@ pub struct FfiLoopbackCounts {
     pub actions: u64,
     /// Graceful disconnect requests (`close`, shutdown) the sessions received.
     pub disconnects: u64,
+    /// Test-pattern frames the connector pushed (`frames_fps` in its script).
+    pub frames: u64,
+    /// Local-clipboard change notifications the sessions received.
+    pub clipboard_changes: u64,
+    /// The latest pointer event the sessions received, in remote pixels.
+    pub last_pointer: Option<FfiLoopbackPointer>,
+}
+
+/// A pointer event as the loopback connector saw it (remote pixels).
+#[cfg(feature = "test-connector")]
+#[derive(Debug, Clone, Copy, PartialEq, uniffi::Record)]
+pub struct FfiLoopbackPointer {
+    pub x: f32,
+    pub y: f32,
+    pub buttons: u8,
 }
 
 #[cfg(feature = "test-connector")]
@@ -210,6 +232,13 @@ impl RedeskCore {
             resizes: p.resizes().len() as u64,
             actions: p.actions().len() as u64,
             disconnects: p.disconnects() as u64,
+            frames: p.frames(),
+            clipboard_changes: p.clipboard_changes(),
+            last_pointer: p.last_pointer().map(|(x, y, buttons)| FfiLoopbackPointer {
+                x,
+                y,
+                buttons,
+            }),
         })
     }
 }

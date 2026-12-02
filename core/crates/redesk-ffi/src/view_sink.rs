@@ -17,6 +17,8 @@ use redesk_core::session::{
     FrameSink, FrameSinkFactory, FrameSource, PointerUpdate, Rect, ViewHandle,
 };
 
+use crate::shell::{NullFrameSink, ShellView};
+
 /// Counters of what reached an attached view. Monotonic, lock-free.
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct FfiViewStats {
@@ -33,6 +35,8 @@ pub struct FfiViewStats {
 #[derive(Default)]
 pub struct ViewSlot {
     sink: RwLock<Option<Arc<dyn FrameSink>>>,
+    /// The shell view behind `sink` (panel binding, input mapping); set by `attach_view`.
+    view: RwLock<Option<Arc<dyn ShellView>>>,
     frames: AtomicU64,
     pointer_updates: AtomicU64,
     width: AtomicU32,
@@ -40,6 +44,11 @@ pub struct ViewSlot {
     /// The session ended (or was asked to) while a view was still attached; the registry frees
     /// the slot when that view detaches.
     ended: AtomicBool,
+    /// Serializes `ensure_view`: the slow part (device creation) runs under it, so concurrent
+    /// prepares of one session never create two views.
+    prepare: Mutex<()>,
+    /// The profile's host and port (app text, set when the session opened): shown by prompts.
+    endpoint: Mutex<Option<(String, u16)>>,
 }
 
 impl std::fmt::Debug for ViewSlot {
@@ -77,8 +86,53 @@ impl ViewSlot {
             .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(sink);
     }
 
-    /// Detaches the view; frames are discarded until the next `attach`.
+    /// Makes sure a shell view is attached: creates it with `make` only when there is none.
+    /// Check and store are one critical section per slot, so a second caller waits for the first
+    /// one's view and never replaces a view that may already be bound to a panel.
+    pub fn ensure_view(&self, make: impl FnOnce() -> Result<Arc<dyn ShellView>>) -> Result<()> {
+        let _prepare = self.prepare.lock().unwrap_or_else(PoisonError::into_inner);
+        if self.view().is_none() {
+            self.attach_view(make()?);
+        }
+        Ok(())
+    }
+
+    pub fn set_endpoint(&self, host: String, port: u16) {
+        *self.endpoint.lock().unwrap_or_else(PoisonError::into_inner) = Some((host, port));
+    }
+
+    pub fn endpoint(&self) -> Option<(String, u16)> {
+        self.endpoint
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone()
+    }
+
+    /// Attaches a shell view: its sink receives the frames, and it stays reachable for panel
+    /// binding and input mapping until `detach`. Callers go through [`Self::ensure_view`].
+    fn attach_view(&self, view: Arc<dyn ShellView>) {
+        let sink = view.sink();
+        *self
+            .view
+            .write()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = Some(view);
+        self.attach(sink);
+    }
+
+    /// The attached shell view, if any.
+    pub fn view(&self) -> Option<Arc<dyn ShellView>> {
+        self.view
+            .read()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .clone()
+    }
+
+    /// Detaches the view; frames are discarded until the next attach.
     pub fn detach(&self) {
+        *self
+            .view
+            .write()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = None;
         *self
             .sink
             .write()
@@ -120,17 +174,7 @@ impl FrameSink for ViewSlot {
     }
 }
 
-/// Sink that discards everything (placeholder until the D3D11 presenter factory of P05).
-#[derive(Debug, Default)]
-struct NullFrameSink;
-
-impl FrameSink for NullFrameSink {
-    fn set_size(&self, _width: u32, _height: u32) {}
-    fn update(&self, _rects: &[Rect], _source: FrameSource<'_>) {}
-    fn pointer(&self, _update: PointerUpdate) {}
-}
-
-/// Factory for [`NullFrameSink`]s. P05 replaces it with the presenter-backed factory.
+/// Factory for [`NullFrameSink`]s (tests, and hosts without a presenter).
 #[derive(Debug, Default)]
 pub struct NullFrameSinkFactory;
 
@@ -204,6 +248,7 @@ impl ViewRegistry {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::shell::NullView;
 
     #[test]
     fn detached_slot_discards_and_attach_replays_the_size() {
@@ -227,6 +272,38 @@ mod tests {
         slot.pointer(PointerUpdate::Hidden);
         assert_eq!(slot.stats().pointer_updates, 1);
         assert!(!slot.stats().attached);
+    }
+
+    #[test]
+    fn concurrent_prepares_create_one_view_and_never_replace_it() {
+        use std::sync::atomic::AtomicUsize;
+        let slot = Arc::new(ViewSlot::default());
+        let made = Arc::new(AtomicUsize::new(0));
+        let threads: Vec<_> = (0..8)
+            .map(|_| {
+                let (slot, made) = (Arc::clone(&slot), Arc::clone(&made));
+                std::thread::spawn(move || {
+                    slot.ensure_view(|| {
+                        made.fetch_add(1, Ordering::SeqCst);
+                        std::thread::sleep(std::time::Duration::from_millis(20));
+                        Ok(Arc::new(NullView))
+                    })
+                    .unwrap();
+                    slot.view().expect("view present after ensure")
+                })
+            })
+            .collect();
+        let views: Vec<_> = threads.into_iter().map(|t| t.join().unwrap()).collect();
+        assert_eq!(made.load(Ordering::SeqCst), 1, "one view was created");
+        assert!(views.iter().all(|v| Arc::ptr_eq(v, &views[0])));
+        // A failing maker leaves the slot empty and the next prepare can retry.
+        let empty = ViewSlot::default();
+        assert!(
+            empty
+                .ensure_view(|| Err(redesk_core::RedeskError::internal("no device")))
+                .is_err()
+        );
+        assert!(empty.view().is_none());
     }
 
     fn attached_slot() -> Arc<ViewSlot> {

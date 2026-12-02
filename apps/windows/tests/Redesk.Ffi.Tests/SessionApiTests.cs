@@ -29,6 +29,9 @@ public class SessionApiTests
         var credentials = Assert.IsType<FfiPrompt.Credentials>(raised.Prompt);
         Assert.Equal("alice", credentials.Username);
         Assert.Equal(FfiCredentialsReason.Missing, credentials.Reason);
+        Assert.Equal("loop.example.com", credentials.Host); // the prompt names the server it is for
+        Assert.NotEqual(0, credentials.Port);
+        Assert.Null(rig.Core.PlatformDegraded());
 
         Answer(rig.Core.Prompts(), session, raised.PromptId, "CANARY-pw");
         var connected = await rig.WaitState<FfiSessionState.Connected>(session);
@@ -43,18 +46,31 @@ public class SessionApiTests
         sessions.Action(session, FfiSessionAction.SendCtrlAltDel);
         Assert.Throws<CoreException.InvalidInput>(() => sessions.Resize(session, 0, 720, 100));
 
-        // Attach / detach (a counting stub until the D3D presenter lands in P05).
-        await sessions.Attach(session, 0x1234, 1280, 720, 125);
+        // Input mapping: a scancode the wire has no code for is dropped, not queued.
+        Assert.Equal(FfiInputResult.Ignored, sessions.SendInput(session, new FfiInputEvent.Key(0, false, true)));
+        Assert.Equal(FfiInputResult.Queued, sessions.SendInput(session, new FfiInputEvent.Key(0x1E, false, true)));
+
+        // View: PrepareView creates the presenter (WARP in test cores); binding a panel needs a real
+        // SwapChainPanel on a UI thread, which the app smoke test covers.
+        await sessions.PrepareView(session);
         Assert.True(sessions.ViewStats(session)!.Attached);
+        Assert.NotNull(sessions.PresenterStats(session));
+        Assert.Throws<CoreException.InvalidInput>(() => sessions.BindPanel(session, 0, 1280, 720, 100));
+        // Concurrent prepares share one view and never replace it.
+        await Task.WhenAll(sessions.PrepareView(session), sessions.PrepareView(session));
+        Assert.True(sessions.ViewStats(session)!.Attached);
+        sessions.SetFocused(session);
+        sessions.ReleaseFocus(session);
+        sessions.SetFullscreen(session, false);
         sessions.Detach(session);
         Assert.False(sessions.ViewStats(session)!.Attached);
-        await Assert.ThrowsAsync<CoreException.InvalidInput>(() => sessions.Attach(session, 0, 1280, 720, 100));
+        Assert.Null(sessions.PresenterStats(session));
 
         // Typed text is a method parameter (never a record field) and is bounded.
         Assert.Equal(FfiInputResult.Queued, sessions.SendText(session, "CANARY-typed"));
         Assert.Equal(FfiInputResult.Rejected, sessions.SendText(session, new string('a', 5000)));
 
-        var counts = await WaitCounts(rig, c => c.Actions >= 3 && c.Resizes >= 1 && c.Inputs >= 2);
+        var counts = await WaitCounts(rig, c => c.Actions >= 2 && c.Resizes >= 1 && c.Inputs >= 3);
         Assert.Equal(1ul, counts.Attempts);
 
         sessions.Close(session);
@@ -69,7 +85,7 @@ public class SessionApiTests
         sessions.Resize(session, 800, 600, 100);
         sessions.SetGrab(session, false);
         sessions.Detach(session);
-        await Assert.ThrowsAsync<CoreException.NotFound>(() => sessions.Attach(session, 0x1234, 800, 600, 100));
+        await Assert.ThrowsAsync<CoreException.NotFound>(() => sessions.PrepareView(session));
 
         // Close asked the session to disconnect gracefully before it was dropped.
         var closed = await WaitCounts(rig, c => c.Disconnects >= 1);

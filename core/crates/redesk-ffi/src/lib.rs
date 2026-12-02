@@ -22,6 +22,7 @@ pub mod descriptor_types;
 pub mod errors;
 pub mod event_sink;
 pub mod events_api;
+pub mod platform_wiring;
 pub mod profile_api;
 pub mod profile_types;
 pub mod prompt_api;
@@ -30,6 +31,7 @@ pub mod runtime;
 pub mod session_api;
 pub mod session_types;
 pub mod settings_api;
+pub mod shell;
 pub mod trust_api;
 pub mod view_sink;
 

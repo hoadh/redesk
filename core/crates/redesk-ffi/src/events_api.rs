@@ -16,6 +16,7 @@ use crate::errors::ListenerError;
 use crate::event_sink::{Delivery, EventSink};
 use crate::prompt_types::{FfiPrompt, PromptStash, prompt_to_ffi};
 use crate::session_types::{FfiDisconnectReason, FfiSessionState, millis};
+use crate::shell::{FfiViewStatus, PlatformShell};
 use crate::view_sink::ViewRegistry;
 
 /// Foreign listener. Called on one Rust delivery thread (never the UI thread, never twice at
@@ -93,6 +94,11 @@ pub enum FfiEvent {
         kind: FfiProfileChangeKind,
         profile_id: Option<String>,
     },
+    /// The release hotkey ended the keyboard grab of this session (the protocol was told
+    /// already): update the grab toggle.
+    GrabReleased { session: u64 },
+    /// The session presenter changed health (`Failed`: show "rendering error, reattach").
+    ViewStatusChanged { session: u64, status: FfiViewStatus },
 }
 
 /// Counters for diagnostics and tests. All monotonic except the `*_pending` gauge.
@@ -160,11 +166,17 @@ fn state_event(session: SessionId, snap: &StateSnapshot) -> FfiEvent {
     }
 }
 
-fn critical_event(session: SessionId, event: &Critical, stash: &PromptStash) -> Option<FfiEvent> {
+fn critical_event(
+    session: SessionId,
+    event: &Critical,
+    stash: &PromptStash,
+    views: &ViewRegistry,
+) -> Option<FfiEvent> {
     let session_raw = session.get();
     Some(match event {
         Critical::PromptRaised(req) => {
-            let Some(prompt) = prompt_to_ffi(&req.prompt) else {
+            let endpoint = views.get(session).and_then(|slot| slot.endpoint());
+            let Some(prompt) = prompt_to_ffi(&req.prompt, endpoint) else {
                 tracing::error!(session = %session, "prompt without UI form was raised");
                 return None;
             };
@@ -212,11 +224,19 @@ fn critical_event(session: SessionId, event: &Critical, stash: &PromptStash) -> 
 }
 
 /// Bus sink: converts domain events and queues them for the foreign listener. Never blocks.
-#[derive(Debug)]
 pub struct FfiBusSink {
     queue: Arc<FfiEventQueue>,
     stash: Arc<PromptStash>,
     views: Arc<ViewRegistry>,
+    /// Told when a session ends or reconnects: grab, focus and clipboard state must not outlive
+    /// a live connection.
+    shell: Arc<dyn PlatformShell>,
+}
+
+impl std::fmt::Debug for FfiBusSink {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("FfiBusSink").finish_non_exhaustive()
+    }
 }
 
 impl FfiBusSink {
@@ -224,11 +244,13 @@ impl FfiBusSink {
         queue: Arc<FfiEventQueue>,
         stash: Arc<PromptStash>,
         views: Arc<ViewRegistry>,
+        shell: Arc<dyn PlatformShell>,
     ) -> Self {
         Self {
             queue,
             stash,
             views,
+            shell,
         }
     }
 }
@@ -239,12 +261,26 @@ impl Sink<StateSnapshot, Critical> for FfiBusSink {
     }
 
     fn deliver_critical(&self, session: SessionId, event: Critical) {
-        if let Some(ev) = critical_event(session, &event, &self.stash) {
+        if let Some(ev) = critical_event(session, &event, &self.stash, &self.views) {
             self.queue.emit(ev);
         }
-        // The session is over: free its view slot (kept until `detach` while a view is shown).
-        if matches!(event, Critical::Disconnected(_) | Critical::Cancelled) {
-            self.views.release(session);
+        match event {
+            // The session is over: free its view slot (kept until `detach` while a view is
+            // shown) and forget its grab, focus and clipboard state, so the keyboard hook stops
+            // swallowing keys for a dead session.
+            Critical::Disconnected(_) | Critical::Cancelled => {
+                self.views.release(session);
+                self.shell.session_gone(session);
+            }
+            // The connection is down and about to be replaced: keys must not reach it, so the
+            // grab ends here and the UI toggle follows (`GrabReleased`).
+            Critical::Reconnecting { .. } => {
+                self.shell.set_grab(session, false);
+                self.queue.emit(FfiEvent::GrabReleased {
+                    session: session.get(),
+                });
+            }
+            _ => {}
         }
     }
 }
@@ -260,7 +296,63 @@ mod tests {
     use redesk_core::session::{DisconnectCode, DisconnectReason, SessionState};
     use std::time::Duration;
 
+    /// A shell that records what the sink told it.
+    #[derive(Default)]
+    struct RecordingShell {
+        calls: std::sync::Mutex<Vec<String>>,
+    }
+
+    impl PlatformShell for RecordingShell {
+        fn bind_output(&self, _: Arc<dyn crate::shell::ShellOutput>) {}
+        fn set_ui_thread(&self, _: Box<dyn crate::shell::UiThread>) -> bool {
+            false
+        }
+        fn release_ui_thread(&self) {}
+        fn run_ui_job(&self, _: u64) -> bool {
+            false
+        }
+        fn prepare_view(
+            &self,
+            _: SessionId,
+        ) -> redesk_core::error::Result<Arc<dyn crate::shell::ShellView>> {
+            Ok(Arc::new(crate::shell::NullView))
+        }
+        fn set_main_window(&self, _: u64) -> redesk_core::error::Result<()> {
+            Ok(())
+        }
+        fn set_focused(&self, _: Option<SessionId>) {}
+        fn release_focus(&self, _: SessionId) {}
+        fn set_grab(&self, session: SessionId, on: bool) {
+            self.calls
+                .lock()
+                .unwrap()
+                .push(format!("grab {} {on}", session.get()));
+        }
+        fn set_fullscreen(&self, _: SessionId, _: bool) {}
+        fn session_gone(&self, session: SessionId) {
+            self.calls
+                .lock()
+                .unwrap()
+                .push(format!("gone {}", session.get()));
+        }
+        fn translate_detached(
+            &self,
+            _: &crate::session_types::FfiInputEvent,
+        ) -> Option<redesk_core::session::InputEvent> {
+            None
+        }
+    }
+
     fn sink() -> (FfiBusSink, std::sync::mpsc::Receiver<FfiEvent>) {
+        let (sink, rx, _) = sink_with_shell();
+        (sink, rx)
+    }
+
+    fn sink_with_shell() -> (
+        FfiBusSink,
+        std::sync::mpsc::Receiver<FfiEvent>,
+        Arc<RecordingShell>,
+    ) {
         let (tx, rx) = std::sync::mpsc::channel();
         struct Fwd(std::sync::Mutex<std::sync::mpsc::Sender<FfiEvent>>);
         impl EventListener for Fwd {
@@ -270,12 +362,43 @@ mod tests {
             }
         }
         let queue = spawn_event_queue(Box::new(Fwd(std::sync::Mutex::new(tx)))).unwrap();
+        let shell = Arc::new(RecordingShell::default());
         let sink = FfiBusSink::new(
             queue,
             Arc::new(PromptStash::default()),
             Arc::new(ViewRegistry::default()),
+            shell.clone(),
         );
-        (sink, rx)
+        (sink, rx, shell)
+    }
+
+    #[test]
+    fn terminal_events_end_the_sessions_grab_and_focus() {
+        for terminal in [
+            Critical::Disconnected(DisconnectReason::new(DisconnectCode::ServerClosed)),
+            Critical::Cancelled,
+        ] {
+            let (sink, _rx, shell) = sink_with_shell();
+            sink.deliver_critical(SessionId::from_raw(5), terminal);
+            assert_eq!(*shell.calls.lock().unwrap(), ["gone 5"]);
+        }
+    }
+
+    #[test]
+    fn reconnecting_releases_the_grab_and_tells_the_ui() {
+        let (sink, rx, shell) = sink_with_shell();
+        sink.deliver_critical(
+            SessionId::from_raw(6),
+            Critical::Reconnecting {
+                attempt: 1,
+                max_attempts: 3,
+                delay: Duration::from_secs(1),
+            },
+        );
+        assert_eq!(*shell.calls.lock().unwrap(), ["grab 6 false"]);
+        let recv = || rx.recv_timeout(Duration::from_secs(5)).unwrap();
+        assert!(matches!(recv(), FfiEvent::Reconnecting { session: 6, .. }));
+        assert!(matches!(recv(), FfiEvent::GrabReleased { session: 6 }));
     }
 
     #[test]

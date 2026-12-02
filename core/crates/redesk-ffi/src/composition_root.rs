@@ -9,12 +9,13 @@ use std::time::{Duration, Instant};
 
 use redesk_core::RedeskError;
 use redesk_core::events::EventBus;
-use redesk_core::logging::{self, LogConfig, LogGuard, PanicHookConfig};
+use redesk_core::ids::SessionId;
+use redesk_core::logging::{self, LogConfig, LogGuard};
 use redesk_core::paths::AppPaths;
 use redesk_core::profile::{GroupStore, ProfileStore};
 use redesk_core::session::{
-    DirectTransportFactory, FrameSinkFactory, ManualSystemEvents, NoClipboard, PlatformServices,
-    ProfileService, SessionManager, SessionManagerConfig, SessionManagerDeps, TransportFactory,
+    DirectTransportFactory, InputEvent, ProfileService, SessionAction, SessionManager,
+    SessionManagerConfig, SessionManagerDeps, TransportFactory,
 };
 use redesk_core::settings::AppSettings;
 use redesk_core::trust::TrustStore;
@@ -22,11 +23,14 @@ use redesk_secrets::SecretStore;
 
 use crate::core_api::CoreConfig;
 use crate::events_api::{
-    CoreBus, EventListener, FfiBusSink, FfiEventQueue, profile_change_event, spawn_event_queue,
+    CoreBus, EventListener, FfiBusSink, FfiEvent, FfiEventQueue, profile_change_event,
+    spawn_event_queue,
 };
+use crate::platform_wiring::{PlatformWiring, build_platform, panic_hook_config};
 use crate::prompt_types::PromptStash;
 use crate::runtime::runtime;
-use crate::view_sink::{NullFrameSinkFactory, ViewRegistry};
+use crate::shell::{FfiViewStatus, PlatformShell, ShellOutput};
+use crate::view_sink::ViewRegistry;
 
 /// Everything the exported APIs share. Cheap to clone behind an `Arc`.
 pub struct CoreShared {
@@ -36,23 +40,42 @@ pub struct CoreShared {
     pub profile_service: Arc<ProfileService>,
     pub trust: Arc<TrustStore>,
     pub manager: SessionManager,
-    /// Creates the sink of an attached view (P05 swaps in the presenter-backed factory).
-    pub frame_sinks: Arc<dyn FrameSinkFactory>,
+    /// OS-facing session host: presenter views, keyboard grab, clipboard focus, UI thread.
+    pub shell: Arc<dyn PlatformShell>,
     pub queue: Arc<FfiEventQueue>,
     pub bus: Arc<CoreBus>,
     pub stash: Arc<PromptStash>,
     pub views: Arc<ViewRegistry>,
     /// Built by `start_test_core`: loopback transports; `register_test_connector` needs it.
     pub test_connector: bool,
+    /// Why the native platform layer is missing (no presenter, no clipboard sync, no
+    /// reconnect-on-resume); `None` when it started or when a portable core was asked for.
+    pub platform_degraded: Option<String>,
+    /// OS-facing services; torn down in order after the sessions ended (see `shutdown`).
+    platform: PlatformWiring,
 }
 
 impl CoreShared {
     /// Closes every session gracefully, waits for them to end and for their events to reach the
     /// listener queue, all within `timeout`. Returns whether everything finished in time. After
     /// this no session can be opened.
+    ///
+    /// The platform teardown (render threads, hooks, clipboard) cannot be interrupted: it is
+    /// bounded by its own per-view timeouts, not by `timeout`. When it overruns the deadline the
+    /// result is `false` and the listener-queue flush is skipped.
     pub async fn shutdown(&self, timeout: Duration) -> bool {
         let deadline = Instant::now() + timeout;
         let sessions_ended = self.manager.close_all_and_wait(timeout).await;
+        // Sessions are gone: run the platform teardown in its documented order (adapter watch,
+        // OS events, views detach, device, hooks, clipboard); the listener-queue flush below needs
+        // none of it. It may wait on render threads, so it must not hold a runtime worker hostage.
+        tokio::task::block_in_place(|| self.platform.shutdown());
+        // Nothing posts to the UI thread anymore: let go of the foreign object (reference cycle).
+        self.shell.release_ui_thread();
+        if Instant::now() >= deadline {
+            tracing::warn!("platform teardown overran the shutdown deadline");
+            return false;
+        }
         // The bus hands events to the listener queue on its own thread: poll until it is empty
         // and the queue delivered everything (two clean polls in a row, so a state snapshot that
         // was in flight behind the last critical event is not missed).
@@ -77,6 +100,34 @@ impl CoreShared {
             + c.listener_errors.load(Ordering::Relaxed)
             + c.delivery_panics.load(Ordering::Relaxed);
         self.bus.metrics().critical_pending == 0 && handled >= c.enqueued.load(Ordering::Relaxed)
+    }
+}
+
+/// What the platform shell may do to the core: native input into a session, grab and presenter
+/// notifications.
+struct CoreOutput {
+    manager: SessionManager,
+    queue: Arc<FfiEventQueue>,
+}
+
+impl ShellOutput for CoreOutput {
+    fn send_input(&self, session: SessionId, event: InputEvent) {
+        // A session that ended meanwhile is a normal race.
+        let _ = self.manager.send_input(session, event);
+    }
+
+    fn grab_released(&self, session: SessionId) {
+        let _ = self.manager.action(session, SessionAction::SetGrab(false));
+        self.queue.emit(FfiEvent::GrabReleased {
+            session: session.get(),
+        });
+    }
+
+    fn view_status(&self, session: SessionId, status: FfiViewStatus) {
+        self.queue.emit(FfiEvent::ViewStatusChanged {
+            session: session.get(),
+            status,
+        });
     }
 }
 
@@ -111,7 +162,7 @@ fn init_process_logging(paths: &AppPaths, settings: &AppSettings) {
         // Another subscriber is already installed (host process); keep going without our own.
         Err(e) => tracing::warn!(error = %e, "file logging not started"),
     }
-    logging::install_panic_hook(PanicHookConfig::new(paths.logs_dir(), paths.dumps_dir()));
+    logging::install_panic_hook(panic_hook_config(paths, settings));
 }
 
 fn resolve_paths(config: &CoreConfig) -> Result<AppPaths, RedeskError> {
@@ -161,9 +212,18 @@ pub fn build_shared(
     let paths = resolve_paths(config)?;
     paths.ensure_dirs()?;
     let transports = transports(test_connector)?;
+    // Before any store opens: the native platform installs the `ReplaceFileW` replacer that every
+    // store writes through. Loopback test cores stay free of OS hooks.
+    let platform = build_platform(!test_connector);
     let (settings, settings_warning) = AppSettings::load_or_default(&paths.settings_file())?;
     if config.init_logging {
         init_process_logging(&paths, &settings);
+    }
+    // Logging is up: what the platform layer could not do is recorded (and reported to the
+    // host through `RedeskCore::platform_degraded`).
+    let platform_degraded = platform.degraded.clone();
+    if let Some(reason) = &platform_degraded {
+        tracing::warn!(error = %reason, "Windows platform services unavailable; running without presenter and OS integration");
     }
     if let Some(w) = settings_warning {
         tracing::warn!(error = %w, "settings file was unreadable; defaults in use");
@@ -194,6 +254,7 @@ pub fn build_shared(
             Arc::clone(&queue),
             Arc::clone(&stash),
             Arc::clone(&views),
+            Arc::clone(&platform.shell),
         )))
         .map_err(RedeskError::internal)?,
     );
@@ -202,24 +263,22 @@ pub fn build_shared(
         change_queue.emit(profile_change_event(change));
     });
 
-    let frame_sinks: Arc<dyn FrameSinkFactory> = Arc::new(NullFrameSinkFactory);
     let manager = SessionManager::new(
         SessionManagerDeps {
             profiles: Arc::clone(&profiles),
             secrets: Arc::clone(&secrets),
             trust: Arc::clone(&trust),
             transports,
-            platform: PlatformServices {
-                frame_sinks: Arc::clone(&frame_sinks),
-                clipboard: Arc::new(NoClipboard),
-                // The platform crate supplies the real source in P05.
-                system_events: Arc::new(ManualSystemEvents::new()),
-            },
+            platform: platform.services.clone(),
             bus: Arc::clone(&bus),
             runtime: runtime().handle().clone(),
         },
         SessionManagerConfig::default(),
     );
+    platform.shell.bind_output(Arc::new(CoreOutput {
+        manager: manager.clone(),
+        queue: Arc::clone(&queue),
+    }));
     Ok(Arc::new(CoreShared {
         profile_service: Arc::new(ProfileService::new(Arc::clone(&profiles), secrets)),
         paths,
@@ -227,11 +286,13 @@ pub fn build_shared(
         groups: Arc::new(groups),
         trust,
         manager,
-        frame_sinks,
+        shell: Arc::clone(&platform.shell),
         queue,
         bus,
         stash,
         views,
         test_connector,
+        platform_degraded,
+        platform,
     }))
 }

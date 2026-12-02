@@ -128,21 +128,20 @@ impl From<&SessionInfo> for FfiSessionInfo {
 /// text goes through `SessionApi.send_text` as a plain parameter.
 #[derive(Debug, Clone, PartialEq, uniffi::Enum)]
 pub enum FfiInputEvent {
+    /// OS scancode and extended flag as WinUI `KeyStatus` reports them; the platform layer
+    /// normalizes them to the wire convention (NumLock / Pause) and drops unmappable keys.
     Key {
         scancode: u16,
         extended: bool,
         down: bool,
     },
-    /// Position in remote-desktop pixels; `buttons` is the pressed-button bitmask.
-    Pointer {
-        x: f32,
-        y: f32,
-        buttons: u8,
-    },
-    Wheel {
-        dx: i16,
-        dy: i16,
-    },
+    /// Position in view-local DIPs (what WinUI reports); the platform layer maps it to remote
+    /// pixels with the layout the presenter draws. `buttons` is the pressed-button bitmask
+    /// (`1` left, `2` right, `4` middle, `8` X1, `16` X2).
+    Pointer { x: f32, y: f32, buttons: u8 },
+    /// Raw wheel deltas, 120 per notch, positive = up / right. The platform layer accumulates
+    /// sub-notch deltas and emits whole notches.
+    Wheel { dx: i16, dy: i16 },
     /// The view lost focus: release every held key and button.
     FocusLost,
 }
@@ -185,6 +184,9 @@ pub enum FfiInputResult {
     SessionGone,
     /// Malformed event (non-finite coordinates) or oversized text: discarded.
     Rejected,
+    /// Valid but dropped by input mapping: a key the wire has no code for, a button press in the
+    /// letterbox, a pointer move before the first frame, sub-notch wheel movement.
+    Ignored,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]

@@ -70,6 +70,11 @@ pub struct FfiKeyboardInteractiveItem {
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Enum)]
 pub enum FfiPrompt {
     Credentials {
+        /// Target the answer is for (the profile's host and port, app text; empty / 0 when the
+        /// session is unknown). Show it: with several sessions connecting, the user must see which
+        /// server asks.
+        host: String,
+        port: u16,
         username: String,
         fields: Vec<FfiCredentialField>,
         reason: FfiCredentialsReason,
@@ -96,9 +101,12 @@ pub enum FfiPrompt {
 }
 
 /// Converts a prompt for the UI. `None` for `Trusted` decisions (nothing to ask; never raised).
-pub fn prompt_to_ffi(prompt: &Prompt) -> Option<FfiPrompt> {
+/// `endpoint`: host and port of the session's profile, for prompts that do not carry their own.
+pub fn prompt_to_ffi(prompt: &Prompt, endpoint: Option<(String, u16)>) -> Option<FfiPrompt> {
     Some(match prompt {
         Prompt::Credentials(c) => FfiPrompt::Credentials {
+            host: endpoint.clone().map(|(h, _)| h).unwrap_or_default(),
+            port: endpoint.map_or(0, |(_, p)| p),
             username: c.username.clone(),
             fields: c
                 .fields
@@ -363,13 +371,16 @@ mod tests {
     #[test]
     fn credentials_prompt_converts() {
         let FfiPrompt::Credentials {
+            host,
+            port,
             username,
             fields,
             reason,
-        } = prompt_to_ffi(&creds_prompt()).unwrap()
+        } = prompt_to_ffi(&creds_prompt(), Some(("srv.example".into(), 3389))).unwrap()
         else {
             panic!("wrong prompt");
         };
+        assert_eq!((host.as_str(), port), ("srv.example", 3389));
         assert_eq!(username, "alice");
         assert_eq!(fields.len(), 2);
         assert_eq!(reason, FfiCredentialsReason::BindingChanged);
@@ -416,7 +427,7 @@ mod tests {
             fingerprint: Fingerprint::of_der(b"a"),
             chain: ChainValidation::Invalid("self signed".into()),
         });
-        let info = prompt_to_ffi(&unknown).unwrap();
+        let info = prompt_to_ffi(&unknown, None).unwrap();
         let FfiPrompt::Trust { decision } = info else {
             panic!("wrong prompt");
         };
