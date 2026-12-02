@@ -8,6 +8,14 @@ No releases yet. Pre-alpha.
 
 ### Added
 
+- **Phase 05, Windows platform and session host** (`platform-windows`, `redesk-ffi` shell, C# app):
+  - D3D11 presenter: shared device pool, view epochs, quiesce before detach, canvas with dirty-rect upload, scaling and letterbox shaders precompiled by `build.rs`, software cursor overlay, device-lost recovery, one-restart render supervisor.
+  - Input: scancode table, `WH_KEYBOARD_LL` grab path with release hotkey (Ctrl+Alt+Home), pressed-key tracker, text resolution, pointer mapping, wheel accumulation.
+  - Clipboard text bridge: focus-only routing, exclusion formats, no redesk-owned delayed formats after exit.
+  - System events: power, display, network, DXGI adapter change. Monitors and KLID.
+  - Shutdown in fixed stages. `panic_guard` on native entry points. Opt-in local minidump.
+  - C#: `SessionView`, `PromptDialog` (Changed and Downgrade have no plain accept; server text labeled; credentials prompt shows host:port), `InstallCorruptedDialog`, `DevQuickConnectPage`, `--p05-loopback-smoke` self-test.
+  - Docs: self-tests and desktop interactive test how-tos; Phase 05 code-standards rules.
 - **Phase 03, IronRDP capability spike** (`spikes/ironrdp-capability/`, throwaway, not in `core/`). Result: PENDING-LAB. xrdp dev run: 3 rows PASS, 2 PARTIAL, 7 BLOCKED-LAB. Windows lab still needed. ADR 0001 stays Proposed. Report: `plans/261127-1912-redesk-windows-client/reports/g2a-ironrdp-capability-results.md`.
 - **Phase 04, core domain** (`redesk-core`):
   - Profiles, groups, settings descriptors, additive schema with unknown-field round trip, batch migration with crash recovery.
@@ -20,6 +28,13 @@ No releases yet. Pre-alpha.
 - **Phase 04, FFI** (`redesk-ffi`, uniffi 0.32): `CoreApi`, `ProfileApi`, `SessionApi`, `PromptApi`, `TrustApi`, `SettingsApi`, `EventsApi`. Diagnostics and test connector only in diagnostics builds.
 - **Phase 04, C# tests** (`apps/windows/tests/Redesk.Ffi.Tests`): profile, session, no-secrets-in-records, event delivery under a stalled listener.
 - **Docs:** threat model, profile schema registry, FFI reference, architecture, codebase summary.
+
+### Known issues (P05, hardware verification pending)
+
+- Full-frame 4K30 on-time is bimodal on the dev box (85-100 %, target 99 %) while the desktop is in use; 4K with dirty regions meets it. Re-measure on team laptops.
+- LL hook is installed while grab is wanted, not only while the window is foreground (it swallows nothing unless the target is foreground). Spec says foreground + grab; decision pending.
+- Fixed in the P05 review round: shared immediate context lock across views, stale LL swallow bits, stuck modifiers on window deactivation, `ReplaceFileW` error 1176/1177 (plus a core rescue when the target is lost), idle-view repaint after device loss, resize re-present, bounded legacy render-thread stop, panic-injection tests for the hook proc and WndProcs.
+- Desktop tests can skip without a visible failure on hosted runners. See [desktop interactive tests](../how-to/run-desktop-interactive-tests.md).
 
 ### Changed
 

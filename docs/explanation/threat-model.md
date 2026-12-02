@@ -1,6 +1,6 @@
 # Threat model
 
-**Type:** Explanation. **Snapshot:** 2026-12-01 (end of Phase 04 core; P03 spike). **Scope:** `redesk-core`, `redesk-secrets`, `redesk-ffi`, and the C# glue that calls them.
+**Type:** Explanation. **Snapshot:** 2026-12-01 (Phase 05 code; hardware verification pending). **Scope:** `redesk-core`, `redesk-secrets`, `redesk-ffi`, `platform-windows`, and the C# glue that calls them.
 
 This page explains why the code is built the way it is. It does not list steps. Use it to judge a change: if a change weakens a control below, it needs a decision record.
 
@@ -69,7 +69,7 @@ Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), 
 | ID | Threat | Control | Status | Where |
 |---|---|---|---|---|
 | T10 | **Spoofed application dialog.** A server text looks like an app prompt or a system message. | `ServerText` can only be built by `sanitize`. It strips C0/C1 controls, bidi and invisible characters, and variation selectors. It caps length at 2000 characters, two consecutive newlines, 30 lines, and four combining marks in a row. CR, LS, PS, and NEL become newlines. The UI must add the label "Message from server:". | Core: **Implemented**. Label rendering in the shell: **Planned (P10)**. | `prompt/server_text.rs` |
-| T11 | **Server text in FFI events.** A raw string reaches the UI with no label. | FFI type `FfiServerText` carries `Text`, `Display` (labelled), and `LabelKey`. Docs say to render `Display` only. | Implemented (API). Shell rendering: **Planned (P10)** | `common_types.rs`; [FFI reference](../reference/ffi-api.md#events) |
+| T11 | **Server text in FFI events.** A raw string reaches the UI with no label. | FFI type `FfiServerText` carries `Text`, `Display` (labelled), and `LabelKey`. The shell binds only `Display` (`PromptViewModel`). | Implemented (API and shell) | `common_types.rs`; [FFI reference](../reference/ffi-api.md#events) |
 | T12 | **Hostile prompt answers.** Another session or a confused caller answers a prompt. | Broker checks prompt id, owning session, and answer kind. A wrong answer keeps the prompt pending. Answers to a closed prompt return `NotFound`. | Implemented | `prompt/broker.rs`; `prompt_api.rs` |
 | T13 | **Hostile server flooding the UI.** Many state events or critical events. | State is latest-wins per session. Critical events are never dropped. A stuck listener does not block session I/O. | Partial. The FFI queue behind the bus is unbounded (section 5, R5). | `events/bus.rs`; [ffi-api Events](../reference/ffi-api.md#events) |
 | T14 | **Reconnect loop burns resources or hides a failure.** | Only sessions connected at least once retry. The retry budget resets only after 30 s of stable connection. Auth, trust, and downgrade stop the policy. | Implemented | `session/driver.rs`; `reconnect_policy.rs` |
@@ -98,8 +98,18 @@ Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), 
 
 | ID | Threat | Control | Status | Where |
 |---|---|---|---|---|
-| T25 | **Background session reads the local clipboard or files.** | Clipboard announce and answer only for the focused session. Clipboard-exclusion formats are honored. File clipboard is off by default. Remote file names are sanitized. | **Planned (P09)**. Current core uses `NoClipboard`. | [red-team #10](../../plans/261127-1912-redesk-windows-client/reports/red-team-261127-1953-adjudication.md) |
-| T26 | **Clipboard payload in memory or logs.** | Clipboard payloads use `Secret<T>` (planned). The clipboard key name is on the deny list. | Partial (deny list, no clipboard wired) | `logging/redaction.rs` |
+| T25 | **Background session reads the local clipboard or files.** | Text clipboard: announce and answer only for the focused session. Exclusion formats honored. Remote text is never sent to clipboard history or cloud. Ownership revoked on exit. File clipboard and name sanitizing: **Planned (P09)**. | Implemented (text only). File clipboard: **Planned (P09)** | [red-team #10](../../plans/261127-1912-redesk-windows-client/reports/red-team-261127-1953-adjudication.md) |
+| T26 | **Clipboard payload in memory or logs.** | Clipboard text is never logged. Clipboard key name is on the deny list. Typed-text payloads use `Secret<T>` where the wire type allows it. | Partial (clipboard payload is not `Secret<T>` yet) | `logging/redaction.rs`; `clipboard/text_clipboard.rs` |
+
+### 3.5a Native desktop paths (P05)
+
+| ID | Threat | Control | Status | Where |
+|---|---|---|---|---|
+| T41 | **Keyboard hook captures keys outside the session.** A global hook sees typing in other apps. | Hook thread runs only while grab is wanted. The callback only posts and returns. Keys are swallowed only while grab is on **and** the target window is foreground. Other keys pass through. | Implemented. **Residual:** the hook is installed whenever grab is wanted, not only while foreground (R12). | `input/keyboard_hook.rs` `decide()`; `input/grab_policy.rs` |
+| T42 | **Key contents in a log line.** Keystrokes or text reach the log. | Hook and input code log only errors and counts. No key code or text is logged. | Implemented (code review). Not covered by a canary test. | `input/*.rs` |
+| T43 | **Minidump leaks session data or leaves files.** | Opt-in only (`minidump_opt_in`, default off). Local only; nothing is uploaded. Dump type is normal + thread info: thread stacks and modules, no heap, no full memory. Newest files kept (default count). One dump writer at a time. | Implemented. **Residual:** stack frames can hold short-lived locals (R13). | `minidump.rs` |
+| T44 | **Panic in a native callback crashes the app or unwinds across the OS.** | `panic_guard` on the hook proc, every WndProc, the clipboard window, and every thread entry. Render supervisor restarts the render thread once. | Implemented. Panic-injection tests: render thread, LL hook proc (`keyboard_hook` unit + SendInput case), system-events and clipboard WndProcs (`tests/panic_injection.rs`). | `panic_guard.rs`; `presenter/render_supervisor.rs` |
+| T45 | **Stale clipboard formats after exit.** Delayed-render data stays readable by other apps. | All clipboard formats rendered immediately. Ownership revoked at shutdown stage `RevokeClipboard`. | Implemented. Test checks immediate text only, not delayed formats (R15). | `clipboard/mod.rs`; `services.rs` |
 
 ### 3.6 FFI and native code
 
@@ -108,7 +118,7 @@ Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), 
 | T27 | **Secret in a generated C# record.** Generated `ToString()` prints every field. | Rule: no secret and no typed text is a field of any FFI record or enum. Secrets come in as method parameters only. A reflection test checks the generated types. | Implemented | `NoSecretsInRecordsTests.cs`; [ffi-api Secrets](../reference/ffi-api.md#secrets) |
 | T28 | **Secret stays in a .NET string.** | Strings cannot be wiped. Keep them short-lived. | **Residual** (R7) | ffi-api |
 | T29 | **Panic crosses FFI.** | uniffi turns exported-function panics into `PanicException`. Session panics end only that session as `InternalError`. Event-thread panics are caught by their own `catch_unwind`. | Implemented. `panic_guard.rs` exists in `platform-windows` (P02). Wrapping every COM method and window procedure: **Planned (P05)**. | `redesk-ffi/src/lib.rs`; `session/manager.rs`; `platform-windows/src/panic_guard.rs` |
-| T30 | **Tampered or mismatched native dll.** | Bindings are generated from the exact dll. Its SHA-256 is embedded. `NativeLibraryGuard.Verify()` runs before the first call. A test connector symbol is absent from release bindings. | Implemented (hash check). Authenticode signing: **Planned (P12)**. | [ADR 0002](./decisions/0002-ffi-uniffi-0-32.md) rule 7; `NativeLibraryGuard.cs` |
+| T30 | **Tampered or mismatched native dll.** | Bindings are generated from the exact dll. Its SHA-256 is embedded. `NativeLibraryGuard.Verify()` runs before the first call. On mismatch, `InstallCorruptedDialog` shows and the core is not started (fail safe). A test connector symbol is absent from release bindings. | Implemented (hash check and dialog). Authenticode signing: **Planned (P12)**. | [ADR 0002](./decisions/0002-ffi-uniffi-0-32.md) rule 7; `NativeLibraryGuard.cs` |
 | T31 | **Test connector in a shipped build.** A loopback connector could fake a server. | Feature `test-connector` is off in release. `StartTestCore` and `Diag*` exist only in diagnostics builds. `RegisterTestConnector` refuses a core from `StartCore`. | Implemented. A packaging guard that fails MSIX builds with diagnostics on: **Planned (P12)**. | `redesk-ffi/Cargo.toml`; `GenerateBindings.targets` |
 
 ### 3.7 Storage and profiles
@@ -139,10 +149,8 @@ Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), 
 | Connector wiring: pin before CredSSP, NLA-only request bits, refusal of weak modes | P06 (RDP), P07 (VNC), P08 (SSH) | T2, T4, T5 |
 | Imported `.rdp` files: gateway, alternate shell, RemoteApp, redirections default off | P06, P10 | T1, B4 |
 | Gateway: two-pass TLS probe, async decision, pinned-only reconnect; default `connect` banned | P09 | T1, T5 |
-| Clipboard focus rule, exclusion formats, file clipboard off, name sanitizing | P09 | T25 |
-| Server-text label in the shell | P10 | T10 |
+| File clipboard off, remote file name sanitizing | P09 | T25 |
 | Trusted-hosts page (list and forget) | P10 | T9, T35 |
-| Minidump writer (opt-in, local) | P05 | T16 |
 | Single-instance mutex and activation redirect | P10 | T22 |
 | Update channel, Authenticode, apply on exit | P12 | T39 |
 | SSH host-key pins and `known_hosts` | P08 | B3 |
@@ -167,6 +175,10 @@ Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), 
 | R9 | Native dll check is a hash, not a signature, until P12. | Hash only proves the match with bindings. | T30 |
 | R10 | The profile store holds its write lock during fsync (deferred Low L11). | Contention only, no data risk. | P04 review |
 | R11 | Deferred Lows: profile read not retried on a locked file (L10); token guarantee wording in `trust_decision.rs` (L9). | Low severity. | P04 reviews |
+| R12 | Hook installed while grab is wanted but the window is not foreground. Keys still pass through; no key is forwarded to a background session. | Swallow check needs foreground. Review H-level finding; fix tracked in P05 review. | P05 native review |
+| R13 | Minidump stacks can hold short-lived locals. `MiniDumpWriteDump` runs in the crashing process, has no timeout, and can hang (not measured). | Opt-in and local. A hang blocks the crash path only. | P05 design, `minidump.rs` |
+| R15 | Clipboard shutdown test checks immediate text only. Delayed formats are not asserted. | All formats are rendered now, so none should exist. Test gap. | P05 tester report |
+| R16 | Stuck modifiers on the remote side after window deactivation (Alt+Tab, Win) or a stale LL swallow bit. | Fixed in code (window deactivation releases focus and held keys; swallow bits cleared on pass-through and grab off). Not yet verified by hand on a live session. | P05 reviews |
 
 ### 5.2 Open questions
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-**Type:** Project. **Snapshot:** 2026-12-01 (status section added; dates unchanged). Week numbers are raw weeks; buffered weeks add 25 % (W22 for v1.0).
+**Type:** Project. **Snapshot:** 2026-12-01 (P05 status added; dates unchanged). Week numbers are raw weeks; buffered weeks add 25 % (W22 for v1.0).
 
 ## Status (2026-12-01)
 
@@ -10,7 +10,8 @@
 | P02 FFI and render spike, **G1** | **Passed** (2026-11-28, criteria 1-5). Storm re-run 2026-11-30. | [ADR 0002](../explanation/decisions/0002-ffi-uniffi-0-32.md) |
 | P03 IronRDP spike, **G2a** | **PENDING-LAB.** No FAIL on xrdp. 7 rows wait for a Windows lab. | [ADR 0001](../explanation/decisions/0001-rdp-engine-ironrdp.md), G2a report |
 | P04 core domain and FFI | **Core and FFI done. Tests green.** Docs done 2026-12-01. Trait stabilization waits for P07. | [Threat model](../explanation/threat-model.md), [FFI API](../reference/ffi-api.md) |
-| P05 to P12 | Not started. `platform-windows` holds the P02 presenter spike code, which P05 builds on. | - |
+| P05 Windows platform and session host | **Implemented (code, 2026-12-01). Hardware verification pending.** Self-tests and WARP tests green. Review High/Medium items fixed. Open: full-frame 4K30 on-time not reproducible >= 99 % on the busy dev iGPU (re-measure on laptops), LL hook foreground rule (R12), live checks (grab, Alt+Tab, cursor hiding, real TDR, IME). See [threat model](../explanation/threat-model.md#5-residual-risks-and-open-questions). | [Architecture](../explanation/architecture.md#windows-platform-layer-p05), [self-tests](../how-to/run-self-tests.md), `plans/reports/*-261201-1645-p05-*.md` |
+| P06 to P12 | Not started. | - |
 
 Gate status: G1 passed. G2a pending lab. G2b and G-SIGN not started.
 

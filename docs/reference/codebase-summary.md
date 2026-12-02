@@ -1,6 +1,6 @@
 # Codebase summary
 
-**Type:** Reference. **Snapshot:** 2026-12-01 (Phase 03 spike, Phase 04 core and FFI). Line counts are source files only, excluding generated code, `bin/`, and `obj/`. Built from a repomix compaction of the working tree (kept outside the repo, not committed) and checked against the source.
+**Type:** Reference. **Snapshot:** 2026-12-01 (Phase 03 spike, Phase 04 core and FFI, Phase 05 platform code). Line counts are source files only, excluding generated code, `bin/`, and `obj/`. Checked against the source tree.
 
 ## Top level
 
@@ -22,14 +22,51 @@
 |---|---|---|---|
 | `redesk-core` | Built: domain, profiles, trust, prompts, session manager, event bus, logging, settings | 9,082 (src) + 3,390 (tests) | `redesk-secrets` |
 | `redesk-secrets` | Built: `Secret<T>`, host-bound keys, Credential Manager store, memory store | 825 | none |
-| `redesk-ffi` | Built: uniffi 0.32 API (`CoreApi` through `EventsApi`), diagnostics feature | 3,989 (src) + 572 (tests) | all crates below |
-| `platform-windows` | Phase 02 spike: `panic_guard.rs`, `owned_handle.rs`, `presenter/` (D3D11 device, frame stats, render thread, swap-chain panel binding, test pattern) | 1,056 | `redesk-core` |
+| `redesk-ffi` | Built: uniffi 0.32 API (`CoreApi` through `EventsApi`), native shell (`shell/`, P05), diagnostics feature | 3,989 (src, of which `shell/` + `platform_wiring.rs` = 1,517) + 572 (tests) | all crates below |
+| `platform-windows` | Built (P05): presenter, input, clipboard, system events, services, minidump, panic containment | 9,056 (src) + 2,864 (tests) + 123 (`build.rs`, shader) | `redesk-core` |
 | `redesk-rdp` | Stub (P06) | 5 | `redesk-core` |
 | `redesk-vnc` | Stub (P07) | 5 | `redesk-core` |
 | `redesk-ssh` | Stub (P08) | 5 | `redesk-core` |
 | `redesk-term` | Stub (P08) | 5 | `redesk-core` |
 
 Dependency direction: see [architecture](../explanation/architecture.md#crate-dependency-direction).
+
+### `platform-windows` source layout (P05)
+
+Path: `core/crates/platform-windows/`. Line counts are `src/` unless noted.
+
+| Path | Lines | Purpose |
+|---|---|---|
+| `src/presenter/` (23 files, 4,329 total) | | D3D11 presenter (see table below) |
+| `src/input/` (`keyboard_hook` 600, `grab_policy` 437, `pointer` 326, `text_resolution` 228, `scancode` 200, `key_state_tracker` 118, `mod` 16) | 1,925 | LL hook thread, grab policy, scancode table, pointer mapping, text, pressed keys |
+| `src/clipboard/` (`sta_thread` 313, `text_clipboard` 255, `mod` 279, `ownership` 124, `exclusion_formats` 85) | 1,056 | STA clipboard thread, text bridge, focus routing, exclusion markers, ownership |
+| `src/system_events.rs` | 449 | Power, display, network, adapter-change window thread |
+| `src/adapter_watch.rs` (63), `src/monitors.rs` (158), `src/keyboard_layout.rs` (77) | 298 | DXGI adapter watch, monitor enumeration, KLID |
+| `src/services.rs` | 248 | `WindowsPlatformBuilder`, `ShutdownStage`, teardown |
+| `src/minidump.rs` (250) | 250 | Opt-in local minidump writer |
+| `src/file_replacer.rs` | 313 | `ReplaceFileW` replacer with sharing-violation backoff |
+| `src/panic_guard.rs` (117) | 117 | `guard`, `guard_wndproc`, `spawn_guarded` |
+| `src/owned_handle.rs` (50), `src/lib.rs` (21) | 71 | Handle wrapper, crate root |
+| `build.rs` (90), `shaders/quad.hlsl` (33) | 123 | `fxc` precompile of the scaling shader |
+
+`presenter/` key files:
+
+| File | Lines | Purpose |
+|---|---|---|
+| `mod.rs` | 262 | `Presenter`, `PresenterConfig`, `PresenterError` |
+| `frame_sink_impl.rs` | 184 | `PresenterFrameSinkFactory`: protocol-facing sink, view create/resize/detach |
+| `presenter_view.rs` | 370 | `PresenterView`: attach, detach, quiesce, dispose |
+| `view_binding.rs` (188), `swapchain_panel_binding.rs` (186) | 374 | `UiDispatcher`, panel slots, UI-thread `SetSwapChain` |
+| `view_epoch.rs` (169), `view_shared.rs` (185) | 354 | Epoch gate, quiesce, shared view state |
+| `device_pool.rs` (166), `d3d11_device.rs` (161) | 327 | Per-adapter shared device, generation counter, `lock_context` |
+| `render_thread.rs` (209), `render_loop.rs` (244), `render_supervisor.rs` (181) | 634 | Render thread, frame loop, one-restart supervisor |
+| `device_lost.rs` (99), `frame_wake.rs` (50) | 149 | Device-lost recovery, per-vsync wake |
+| `canvas.rs` (438), `canvas_texture.rs` (154) | 592 | CPU canvas (dirty rects), GPU texture upload |
+| `renderer.rs` (141), `scaling.rs` (251), `shaders.rs` (111) | 503 | Draw path, scaling math, embedded DXBC |
+| `cursor_overlay.rs` | 221 | Software pointer overlay |
+| `frame_stats.rs` (153), `test_pattern.rs` (77), `test_hooks.rs` (129) | 359 | DXGI stats, test pattern, `test-hooks` feature only |
+
+Tests (`core/crates/platform-windows/tests/`, 15 files): `presenter_*` (WARP offscreen, scaling golden, lifecycle fuzz, shared device, hardware numbers `#[ignore]`), `keyboard_hook_sendinput` (desktop, tagged input), `scancode_table`, `clipboard_text_roundtrip`, `clipboard_focus_and_exclusion`, `system_events`, `minidump`, `panic_injection`, `file_replacer`.
 
 ### `redesk-core` source layout
 
@@ -71,6 +108,11 @@ Tests (`core/crates/redesk-core/tests/`):
 | `composition_root.rs` | Wiring of all stores and services |
 | `runtime.rs`, `blocking.rs`, `errors.rs` | Shared runtime, blocking helper, error mapping |
 | `diagnostics_api.rs` | G1 probes (feature `diagnostics`) |
+| `platform_wiring.rs` (228) | Builds `PlatformServices` and the shell on Windows; opt-in minidump hook config |
+| `shell/mod.rs` (106) | `PlatformShell` and `ShellView` traits |
+| `shell/windows_shell/` | `mod.rs` (272), `view.rs` (317; key/pointer translation, `os_to_wire`), `grab_pump.rs` (255; LL grab pump) |
+| `shell/ui_thread.rs` (196) | `UiThread` bridge: token post and `RunUiJob` |
+| `shell/null_shell.rs` (95), `shell/presenter_types.rs` (48) | Non-Windows shell; presenter-facing types |
 | `lib.rs` | uniffi scaffolding, `core_version()` |
 
 Contract: [FFI API](./ffi-api.md). Test: `tests/core_flow.rs` (needs `--features test-connector`).
@@ -81,7 +123,17 @@ Contract: [FFI API](./ffi-api.md). Test: `tests/core_flow.rs` (needs `--features
 |---|---|
 | `src/Redesk.App/App.xaml(.cs)`, `MainWindow.xaml(.cs)` | Shell |
 | `src/Redesk.App/Services/CoreHost.cs` | Starts the core, owns `RedeskCore` |
-| `src/Redesk.App/Services/LaunchOptions.cs` | `--g1-storm=`, `--g1-present=`, `--out=`, `--diagnostics` |
+| `src/Redesk.App/Services/LaunchOptions.cs` | `--g1-storm=`, `--g1-present=`, `--p05-loopback-smoke=`, `--out=`, `--diagnostics` |
+| `src/Redesk.App/Controls/SessionView.xaml(.cs)` (79 + 375) | `SwapChainPanel` host: Loaded/Unloaded, `PrepareView` then `BindPanel`, key and pointer forwarding |
+| `src/Redesk.App/ViewModels/SessionViewModel.cs` (694) | Session tab state, attach/detach, geometry |
+| `src/Redesk.App/ViewModels/PromptViewModel.cs` (373), `TrustPromptViewModels.cs` (110) | Typed prompts; Changed and Downgrade have no plain accept |
+| `src/Redesk.App/Views/PromptDialog.xaml(.cs)` (108 + 89) | Prompt dialog; server text shown as labeled `Display` |
+| `src/Redesk.App/Views/InstallCorruptedDialog.xaml(.cs)` (47 + 33) | Fail-safe dialog when the native dll hash check fails |
+| `src/Redesk.App/Views/DevQuickConnectPage.xaml(.cs)` (73 + 62) | Dev-only quick connect page |
+| `src/Redesk.App/Services/SessionRegistry.cs` (145), `PromptCoordinator.cs` (127) | Opens sessions and routes events by session id; shows prompt dialogs one at a time |
+| `src/Redesk.App/Services/DispatcherUiThread.cs` (42) | `UiThread` implementation: `DispatcherQueue.TryEnqueue` then `RunUiJob(token)` |
+| `src/Redesk.App/Services/LoopbackSmoke.cs` (209) | P05 loopback smoke self-test (`--p05-loopback-smoke=`) |
+| `src/Redesk.App/Interop/LocalCursor.cs` (45), `SwapChainPanelInterop.cs` (19) | Hides the local cursor over a session picture; `ISwapChainPanelNative` interop |
 | `src/Redesk.App/Views/DiagnosticsPage.xaml(.cs)` | Diagnostics page (Debug and diagnostics builds) |
 | `src/Redesk.App/OsSupport.cs`, `app.manifest` | Windows 11 gate, PerMonitorV2 manifest |
 | `src/Redesk.Core.Bindings/NativeLibraryGuard.cs` | dll hash check before the first FFI call |
@@ -119,8 +171,7 @@ Commands used by CI and the how-tos: `cargo test --workspace --all-features` (fr
 | Item | Phase |
 |---|---|
 | Protocol connectors and transports (RDP, VNC, SSH, terminal) | P06-P08 |
-| D3D11 presenter wired behind `Attach` | P05 |
-| Clipboard, file dialogs, `.rdp` import, trusted-hosts page | P09, P10 |
+| Protocol clipboard exchange, file clipboard, file dialogs, `.rdp` import, trusted-hosts page | P09, P10 |
 | Win11 lab build-out | P01 (see [lab how-to](../how-to/set-up-windows-test-lab.md)) |
 | Installer, updater, signing | P12 |
 

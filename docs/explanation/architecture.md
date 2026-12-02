@@ -1,6 +1,6 @@
 # System architecture
 
-**Type:** Explanation. **Snapshot:** 2026-12-01 (end of Phase 04 core and FFI; Phase 03 spike done). Built today: the domain core, secrets, FFI, and the C# glue with tests. Not built: protocol connectors (RDP P06, VNC P07, SSH P08), the D3D11 presenter (P05), and the real clipboard and file dialogs (P09, P10). Those parts appear below as **planned**.
+**Type:** Explanation. **Snapshot:** 2026-12-01 (Phase 05 code done; hardware verification pending). Built today: the domain core, secrets, FFI, the C# glue with tests, and the Windows platform layer (D3D11 presenter, input, clipboard text bridge, system events). Not built: protocol connectors (RDP P06, VNC P07, SSH P08), protocol clipboard exchange and file dialogs (P09, P10). Those parts appear below as **planned**.
 
 ## Shape
 
@@ -17,7 +17,7 @@ core/crates/redesk-core  (domain: profiles, trust, prompts, session manager, eve
       |                   settings, logging)
       +--> redesk-secrets   (Credential Manager, host-bound keys, Secret<T>)
       +--> protocol crates  (redesk-rdp, redesk-vnc, redesk-ssh: stubs until P06-P08)
-      +--> platform-windows (Win32 presenter spike; D3D11 presenter lands in P05)
+      +--> platform-windows (D3D11 presenter, input, clipboard, system events; P05)
 ```
 
 Frames never cross the FFI or the event bus. A protocol pushes pixels straight into a `FrameSink` (see [data flow](#data-flow)).
@@ -119,6 +119,124 @@ Within one session, criticals arrive in send order. A state snapshot may skip in
 
 `RedeskCore.Shutdown(timeoutMs)` refuses new sessions, asks each session to disconnect, waits for their terminal events to reach the listener, and gives up at the timeout (capped at 60 s). `Close` gives each session a 2 s grace period. A dropped core closes sessions without waiting.
 
+## Windows platform layer (P05)
+
+`core/crates/platform-windows` holds the native Windows code. `redesk-ffi/src/shell/windows_shell/` wires it to the WinUI shell. Non-Windows hosts use `NullShell`, which accepts every call and draws nothing.
+
+### Presenter pipeline
+
+```
+protocol thread
+  -> FrameSink::update(dirty rects)         bounds-checked copy into the CPU canvas (short lock)
+  -> render thread (one wake per vsync)
+       take_changes -> copy to scratch -> upload dirty region to canvas texture
+       -> quad.hlsl (scaling, letterbox) -> cursor overlay -> Present
+  -> DXGI composition swapchain
+  -> SwapChainPanel (bound on the UI thread)
+```
+
+| Part | Source | Role |
+|---|---|---|
+| Canvas | `presenter/canvas.rs` | CPU source of truth. Updates between two presents coalesce into one upload. |
+| Scaling | `presenter/scaling.rs`, `shaders/quad.hlsl` | Fit (letterbox), actual size with pan, remote-resize 1:1. |
+| Shaders | `build.rs` | `fxc.exe` compiles `quad.hlsl` to DXBC at build time. No runtime `d3dcompiler` dependency. |
+| Device pool | `presenter/device_pool.rs` | One refcounted `SharedDevice` per adapter kind (hardware, WARP for tests). Created off the UI thread (`prewarm`). A generation counter signals adapter change. |
+| Immediate context | `presenter/d3d11_device.rs` | Used only under `SharedDevice::lock_context()`. Never held across `Present`. |
+| View epochs | `presenter/view_epoch.rs` | Each attach starts a new epoch. The render thread presents only for a live epoch (`try_begin_present`). Stale work is rejected. |
+| Render thread | `presenter/render_thread.rs` | Waits on the frame-latency object, uploads, presents, samples DXGI stats. |
+| Render supervisor | `presenter/render_supervisor.rs` | Catches a panic, rebuilds GPU state from the CPU canvas, restarts once. A second panic marks the view `Failed`. The session keeps running. |
+| Device lost | `presenter/device_lost.rs` | Detects removal HRESULTs, a failed `GetDeviceRemovedReason`, or a pool generation change. Target: back on screen within 1 s. |
+| Cursor overlay | `presenter/cursor_overlay.rs` | Software pointer (ADR 0003, option b), drawn as an alpha-blended quad after the canvas. |
+
+### Panel binding and the UI thread
+
+`SwapChainPanel` calls must run on the UI thread. A session view attaches in two steps.
+
+| Step | Thread | Call | Effect |
+|---|---|---|---|
+| 1 | Async, off the UI thread | `PrepareView` | Creates the presenter view and its device. |
+| 2 | UI thread (`Loaded`) | `BindPanel` | Binds the swapchain (`SetSwapChain`) and starts the render thread. |
+
+Detach (`Unloaded`) runs on the UI thread. It stops the render thread, quiesces the view (up to 500 ms, then forces), and calls `SetSwapChain(null)`.
+
+When a render thread needs UI work (re-bind after device loss, or clear a panel of a view dropped off the UI thread), it calls `UiDispatcher::post`. The shell enqueues a token on the `DispatcherQueue`. The UI thread calls back `RunUiJob(token)`. Closures do not cross the FFI; only tokens do.
+
+### Input path
+
+```
+Windowed:  XAML PreviewKeyDown/Up (Handled)
+             -> OS scancode + extended flag
+             -> os_to_wire()                    (shell/windows_shell/view.rs)
+             -> InputEvent::Key { scancode, extended, down, text }
+             -> session input queue
+
+Grab (fullscreen or explicit):
+  WH_KEYBOARD_LL thread                         (input/keyboard_hook.rs)
+    callback: copy the event into a bounded channel, decide swallow, return
+    consumer: grab policy (release hotkey, pressed-key tracker) -> session input queue
+```
+
+| Rule | Detail | Source |
+|---|---|---|
+| Hook callback does little work | It posts the event. The release hotkey is detected on the consumer side. | `input/keyboard_hook.rs`, `input/grab_policy.rs` |
+| Swallow only while grab is on and the target is foreground | Other keys pass through. | `keyboard_hook.rs`, `decide()` |
+| Full channel drops events | Count kept in `dropped_events()`. | `keyboard_hook.rs` |
+| Release hotkey | Default Ctrl+Alt+Home. Ends the grab. | `grab_policy.rs` |
+| Text | `ToUnicodeEx` with flag `0x4`, so keyboard state does not change. | `input/text_resolution.rs` |
+| Pointer | View DIP coordinates map to remote pixels and clamp to the desktop. A press in the letterbox is dropped. Releases are never dropped. | `input/pointer.rs` |
+| Stuck keys | Pressed-key tracker releases held keys on focus loss, grab release, or session switch. | `input/key_state_tracker.rs` |
+
+SAS (Ctrl+Alt+Del) and Win+L cannot be hooked. They reach the remote side only through a toolbar action.
+
+### Clipboard focus routing
+
+The clipboard bridge (`clipboard/mod.rs`) runs one STA thread with a message-only window.
+
+- A local clipboard change is announced **only to the focused session**. Background sessions never see it or read it.
+- On focus change, the last eligible local text is offered to the newly focused session.
+- Remote text is written locally only when the focused session sends it. It is written as `CF_UNICODETEXT`.
+- Content with an exclusion marker is never forwarded. Markers: `ExcludeClipboardContentFromMonitorProcessing`, `CanIncludeInClipboardHistory = 0`, and `Clipboard Viewer Ignore`. An unreadable history marker counts as excluded.
+- Writes from redesk set `CanIncludeInClipboardHistory = 0` and `CanUploadToCloudClipboard = 0`.
+- All formats are rendered immediately. No delayed-render format survives exit.
+- An echo guard (sequence number and ownership flag) keeps redesk's own writes from returning as changes.
+
+### System events
+
+`system_events.rs` runs a thread with a hidden **top-level** window. A message-only window does not receive the broadcasts.
+
+| Source | Event |
+|---|---|
+| `WM_POWERBROADCAST` | `Suspend`, `Resume` |
+| `WM_DISPLAYCHANGE` | `DisplayChanged` |
+| `NotifyNetworkConnectivityHintChange` | `NetworkChanged` (debounced) |
+| DXGI adapters-changed event (`adapter_watch.rs`) | `AdapterChanged`: device pool rebuilds, views rebind |
+
+`monitors.rs` reports bounds, work area, and effective DPI. `keyboard_layout.rs` gives the KLID for RDP client info.
+
+### Panic containment
+
+Every native entry point runs under `panic_guard`: the LL hook proc, every WndProc (`guard_wndproc`), the clipboard window, and every thread entry (`spawn_guarded`). A panic is logged and contained. It does not unwind across an OS or FFI boundary.
+
+### Shutdown order
+
+`WindowsPlatform::shutdown()` runs these stages in order. It is idempotent.
+
+| # | Stage | Action |
+|---|---|---|
+| 1 | `CancelSessions` | Sessions cancel. System events stop right after this stage. |
+| 2 | `JoinRenderThreads` | Render threads join. |
+| 3 | `DetachViews` | Views detach on the UI thread. |
+| 4 | `ReleaseDevice` | Device pool releases the D3D device. |
+| 5 | `RuntimeShutdown` | Runtime shuts down. |
+| 6 | `UninstallHooks` | LL hook uninstalls. |
+| 7 | `RevokeClipboard` | Clipboard ownership is revoked. |
+
+A panicking stage is logged. The remaining stages still run.
+
+### Minidumps (opt-in)
+
+`minidump.rs` writes a local dump only when `minidump_opt_in` is set. Nothing is uploaded. Dumps hold thread stacks, not heap. See the [threat model](./threat-model.md) for residual risk.
+
 ## Threading and blocking rules
 
 | Rule | Why | Where |
@@ -161,8 +279,7 @@ Within one session, criticals arrive in send order. A state snapshot may skip in
 | Part | Phase | Note |
 |---|---|---|
 | RDP, VNC, SSH connectors and transports | P06-P08 | Test connector covers the session path today. |
-| D3D11 presenter and `NullFrameSinkFactory` replacement | P05 | `Attach` binds a view but drops pixels until then. |
-| Clipboard exchange | P09 | `NoClipboard` today. |
+| Protocol clipboard exchange (connector side) | P09 | Native text bridge is built; see [clipboard focus routing](#clipboard-focus-routing). |
 | Trusted-hosts page, file dialogs, `.rdp` import | P10 | |
 | Update channel and installer | P12 | |
 

@@ -56,17 +56,9 @@ The arm64 aws-lc-rs build finished in 19 s with LLVM 23 on PATH; the x64 build f
    The `--solution` form matches CI (`ci.yml`, `dotnet` job). Release without diagnostics runs only
    the always-on tests. CI adds `-p:RedeskDiagnostics=true`.
 
-5. Optional: the G1 self-tests (diagnostics build). They write JSON and exit:
+5. Optional: the self-tests (diagnostics build). They write JSON and exit. Steps, flags, and the JSON fields are in [Run self-tests](./run-self-tests.md).
 
-   ```powershell
-   # Outputs are split per diagnostics flag: bin/diag-true/... vs bin/diag-false/...
-   dotnet build apps/windows/src/Redesk.App -c Release -p:Platform=x64 -p:RedeskDiagnostics=true
-   $exe = "apps/windows/src/Redesk.App/bin/diag-true/x64/Release/net10.0-windows10.0.26100.0/win-x64/Redesk.exe"
-   $env:REDESK_LOG_FILE = "$PWD/redesk.log"     # optional: file log incl. unhandled exceptions
-   & $exe --g1-storm=60 --out=g1-storm.json      # window minimized for the whole run
-   & $exe --g1-present=300 --out=g1-present.json # full screen; takes over the display for 5 min
-   & $exe --diagnostics                          # interactive diagnostics page
-   ```
+   Always start `Redesk.exe` with `Start-Process -Wait`. A plain `&` call returns before the test writes its JSON.
 
 ## Verify
 
@@ -95,4 +87,4 @@ cargo test --workspace --exclude platform-windows --all-features
 
 ## Related
 
-[Integration tests](./run-integration-tests.md), [code standards](../reference/code-standards.md), [ADR 0005](../explanation/decisions/0005-license-policy-clean-room.md)
+[Integration tests](./run-integration-tests.md), [self-tests](./run-self-tests.md), [desktop interactive tests](./run-desktop-interactive-tests.md), [code standards](../reference/code-standards.md), [ADR 0005](../explanation/decisions/0005-license-policy-clean-room.md)

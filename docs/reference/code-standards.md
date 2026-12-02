@@ -70,6 +70,21 @@ Crate names: kebab-case. Module files: snake_case (e.g. `render_thread.rs`).
 | A new kind of secret is added to the canary tests. | Each secret kind needs proof that it never reaches a file or a log. | `redesk-core/tests/canary_files.rs`, `redesk-core/tests/redaction_canary.rs` |
 | The host-binding golden vectors in `redesk-secrets` do not change. | A change makes every stored secret unreadable. | `redesk-secrets/src/secret_key.rs` |
 
+## Conventions added in Phase 05
+
+| Rule | Why | Where |
+|---|---|---|
+| Use the D3D11 immediate context only under `SharedDevice::lock_context()`. Never hold the guard across `Present`. | The guard serializes call sequences from different views on the shared context. Holding it across `Present` would stall the other views. | `presenter/d3d11_device.rs`; [architecture](../explanation/architecture.md#presenter-pipeline) |
+| Wrap every Win32 callback in `panic_guard`: `guard` for the hook proc and thread bodies, `guard_wndproc` for WndProcs, `spawn_guarded` for threads. | A panic must not unwind across an OS boundary. | `panic_guard.rs` |
+| Call `SwapChainPanel` APIs (`BindPanel`, `Detach`, `SetSwapChain`) only on the UI thread. From other threads, post a job through `UiDispatcher`. | WinUI objects are thread-affine. | `presenter/view_binding.rs`; `redesk-ffi/src/shell/ui_thread.rs` |
+| Tag every injected test key with the test's `dwExtraInfo`. Make the test hook ignore untagged events. | Real typing must not be swallowed, counted, or mistaken for test input. | `tests/keyboard_hook_sendinput.rs`; [desktop interactive tests](../how-to/run-desktop-interactive-tests.md) |
+| A desktop test that writes the clipboard saves the previous text and restores it. It takes the `ClipboardSession` lock. | The machine clipboard is shared with the user. | `tests/clipboard_support/`; [desktop interactive tests](../how-to/run-desktop-interactive-tests.md) |
+| No unbounded wait on the UI thread. Use a timeout and a documented fallback (for example `QUIESCE_TIMEOUT`, then force). | A blocked UI thread freezes every session tab. | `presenter/view_epoch.rs`; `presenter/presenter_view.rs` |
+| A silent skip is not a pass. A skipped desktop test prints to stderr and can fail on a lab runner. | Hosted runners can skip without warning. | `tests/keyboard_hook_sendinput.rs` |
+| Input and pointer code logs only error and count values, never key codes or typed text. | Keystrokes are secrets. | `input/*.rs`; [threat model T42](../explanation/threat-model.md#35a-native-desktop-paths-p05) |
+
+`RenderThread::stop` (legacy diagnostics presenter) waits at most `STOP_TIMEOUT`, then detaches the thread.
+
 ## Security
 
 - No secrets on disk or in logs. Credentials go to Credential Manager (ADR 0004).
