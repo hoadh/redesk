@@ -22,7 +22,7 @@ redesk-term = { path = "crates/redesk-term" }
 platform-windows = { path = "crates/platform-windows" }
 
 # FFI: exact patch pin, must match uniffi-bindgen-cs v0.12.0+v0.32.0 (ADR 0002)
-uniffi = "=0.32.2"
+uniffi = "=0.33.0"
 
 # Shared
 tokio = { version = "1.54", default-features = false }
