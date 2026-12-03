@@ -14,7 +14,7 @@ No releases yet. Pre-alpha.
   - Decoders: Raw, CopyRect, Hextile, ZRLE, Tight (fill, JPEG, basic with copy, palette and gradient filters), Cursor, DesktopSize, ExtendedDesktopSize, LastRect. Bounded zlib.
   - Input (keysyms, AltGr handling, QEMU extended key), view-only, Extended Clipboard (text) and legacy cut text.
   - Quality presets `best`, `balanced`, `low_bandwidth`, `custom`.
-  - Fuzz: 7 targets with checked-in seed corpora (nightly job not run yet). Live test servers: nine TigerVNC and x11vnc variants (`tests/servers/vnc`).
+  - Fuzz: 7 targets with checked-in seed corpora (nightly libFuzzer job, 10 min per target). Live test servers: nine TigerVNC and x11vnc variants (`tests/servers/vnc`).
   - Core: lazy credentials, connector reopen, TCP keepalive on direct TCP, `SessionError::with_message_key`, security-only trust check (`decide_security_only`).
   - Profile `[vnc]`: `preset`, `auth`, `allow_unencrypted`, `shared`, `dynamic_resize`.
   - FFI: `FfiVncSettings` gains the five fields; `FfiVncQualityPreset`, `FfiVncAuthMode`. VNC connector registered for real cores.
@@ -44,7 +44,6 @@ No releases yet. Pre-alpha.
 
 - Idle CPU (gate 2, 1 %) is not measured. No harness yet.
 - Keyboard matrix (de-DE AltGr, fr-FR dead keys) is not run on a real remote.
-- Nightly libFuzzer runs have no result yet.
 - Handshake deadline is per step, not per handshake; a slow server can stretch it. Other VNC limits: [VNC session, known limits](../explanation/vnc-session.md#known-limits).
 
 ### Known issues (P05, hardware verification pending)
@@ -65,6 +64,7 @@ No releases yet. Pre-alpha.
 
 ### Fixed
 
+- CI fuzz job: it had never run a target. The pinned nightly did not exist, and the target lister had no exec bit, so an empty target list passed green. The job now fails on an empty list.
 - All High and Medium findings from the two P04 review rounds are fixed. Deferred Lows are listed in the [threat model](../explanation/threat-model.md#5-residual-risks-and-open-questions). Reports: `plans/reports/code-reviewer-261201-1030-p04-*.md`.
 - Credential Manager calls run under one process-wide lock. Concurrent writes to the vault had lost entries.
 - The FFI rejects `RegisterTestConnector` on a core started with `StartCore`.

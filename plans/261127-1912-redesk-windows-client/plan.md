@@ -24,7 +24,7 @@ Rust cargo workspace `core/` (IronRDP, own RFB crate, russh, alacritty_terminal)
 | 04 | [Core Domain + FFI API](./phase-04-core-domain-ffi-contract.md) | In Progress (all done except trait stabilization after P07) |
 | 05 | [Windows Platform Foundations + Session Host](./phase-05-windows-platform-session-host.md) | In Progress (implementation done; hardware/lab verification pending) |
 | 06 | [RDP MVP](./phase-06-rdp-mvp.md) | Pending |
-| 07 | [VNC Client](./phase-07-vnc-client.md) | In Progress (code, tests, review done; LIVE: fuzz nightly, idle CPU, de-DE/fr-FR matrix, RealVNC/macOS) |
+| 07 | [VNC Client](./phase-07-vnc-client.md) | In Progress (code, tests, review done; LIVE: idle CPU, de-DE/fr-FR matrix, RealVNC/macOS; fuzz done 2026-12-03) |
 | 08 | [SSH Terminal + Tunnels](./phase-08-ssh-terminal-tunnels.md) | Pending |
 | 09 | [RDP Advanced (G2b per track)](./phase-09-rdp-advanced.md) | Pending |
 | 10 | [Windows UX Shell](./phase-10-windows-ux-shell.md) | Pending |
@@ -139,7 +139,7 @@ Propagated to: plan.md, P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11 (a
 10. Who runs the row-11 H.264 laptop baseline and the 10-min minimized storm (P04)? Owner unassigned. (2026-12-01)
 11. Win11 lab CI job on every push to main blocks runs until a self-hosted runner exists. Gate it behind a repo variable? Owner: E3. (2026-12-01)
 16. ~~Credentials after trust (P06/P07)~~ RESOLVED 2026-12-02: core `CredentialSource` is lazy; `resolve()` runs only after the trust check and only when the security type sends a secret. Trust prompt precedes credentials prompt.
-17. First green nightly `fuzz.yml` run (VNC targets included) not recorded; no libFuzzer on Windows. Owner: E3. (2026-12-02)
+17. ~~First green nightly `fuzz.yml` run not recorded.~~ **Resolved 2026-12-03:** [run 47032649407](https://github.com/hoadh/redesk/actions/runs/47032649407), 7 targets x 10 min, 39.3M execs, 0 crashes. The job had never run a target before (unpublished nightly pin; non-executable lister passed green on an empty list); fixed in `6b38dac`, `77389f9`.
 18. VNC idle-CPU harness (gating #2) does not exist. Owner: E3. (2026-12-02)
 19. VNC known limits N2 (per-step deadline) and N5 (trust-memory write failure only logged): accept and document, or fix? Owner: E3, decide before v0.1. (2026-12-02)
 20. ~~`jpeg-encoder` (dev-dep) IJG term.~~ **Resolved 2026-12-02:** `cargo deny` does not see it (dev-dependencies are outside its graph; `cargo deny list` has no `jpeg-encoder`). Test-only JPEG generator, never built into the app. IJG is a permissive attribution license. No `deny.toml` change. Revisit only if dev-deps are ever added to the deny graph.

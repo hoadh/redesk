@@ -93,7 +93,7 @@ Modify (conditional): `C:\Users\dev\workspace\redesk\NOTICE` (only if vnc-rs cod
 - [x] clipboard legacy + extended (UTF-8 Extended Clipboard; Request/Peek only after our Notify)
 - [x] session loop + reconnect + view-only (4 view-only unit tests; 20 s step deadlines; core reconnect policy)
 - [x] tests: unit, recorded, golden, integration matrix (tigervnc live 17/17; golden 4/4; 4 recorded fixtures)
-- [x] fuzz targets + corpus (7 targets compile; seeds under `fuzz/corpus/`; libFuzzer run is LIVE)
+- [x] fuzz targets + corpus (7 targets; seeds under `fuzz/corpus/`; first real libFuzzer run green: [run 47032649407, 2026-12-03 04:05-05:18 UTC, commit 77389f9: 7 targets x 601 s, 39.3M execs total (cursor 10.6M, ext_clipboard 2.2M, handshake 6.2M, hextile 3.9M, server_messages 5.0M, tight 5.4M, zrle 6.0M), 0 crashes/timeouts/OOM](https://github.com/hoadh/redesk/actions/runs/47032649407))
 - [x] bench + perf numbers; docs (bench observational; `docs/explanation/vnc-session.md`; idle CPU is LIVE)
 
 ## Success Criteria
@@ -141,13 +141,13 @@ Modify (conditional): `C:\Users\dev\workspace\redesk\NOTICE` (only if vnc-rs cod
 - **Review**: code-reviewer 2026-12-02 round 2 = 9/10. All H/M and L1-L8 fixed. Fix pass also fixed N1 (UI strings for `disconnect.vnc.*`), N3 (wheel remainder clamped per axis), N4 (only clean EOF after credentials = AuthFailed; resets = network error). Open Low: N2 (deadline is per step, not per handshake), N5 (failed trust-memory write only logged; downgrade protection lost for that host). Record both as known limits in `docs/explanation/vnc-session.md`, or fix.
 - **Flaky test fixed**: `wrong_vnc_password_is_auth_failed_and_not_retried` (6/10 failures). Causes: failed SecurityResult now always AuthFailed; TigerVNC login blacklist handled in fixture.
 - **Bench (observational, 1080p, single thread, dev laptop)**: ZRLE desktop 174 fps; Tight copy 132 fps; Tight fill 656 fps; ZRLE noise/smooth 34-35 fps (worst case). >= 60 fps met for desktop-like content only. Team-laptop numbers still to record.
-- **Fuzz**: `cargo-fuzz` cannot link on Windows MSVC (LNK1561). Local substitute `tests/corpus_smoke.rs` (about 1.2M mutated decodes, no panic/hang/OOM). Real run = nightly `.github/workflows/fuzz.yml` (cron 02:17 daily, pinned nightly, cargo-fuzz 0.13.2, 10 min/target). No green run recorded yet.
+- **Fuzz**: `cargo-fuzz` cannot link on Windows MSVC (LNK1561). Local substitute `tests/corpus_smoke.rs` (about 1.2M mutated decodes, no panic/hang/OOM). Real run = nightly `.github/workflows/fuzz.yml` (cron 02:17 daily, pinned nightly, cargo-fuzz 0.13.2, 10 min/target). 2026-12-03: the job had never run a target (pinned `nightly-2026-11-27` was never published; lister script lacked the exec bit and an empty list passed green). Fixed in `6b38dac` + `77389f9`; first real run green, 0 crashes.
 - **P05 carry-over resolved**: numpad -> KP digit keysyms (server applies NumLock); Pause -> XF Pause / QEMU 0xC6; X2 mouse button not sent; queued input dropped on reconnect (driver `discard_stale`, same as loopback); size cap 8192 per axis, no total-pixel cap (same as P05).
 - **Scope**: no scope cut. Cut-list item 5 (VeNCrypt X509, Extended Clipboard) built, not cut.
 - **Status**: In Progress, not Completed. Open LIVE items below.
 
 ## Pending Live Verification
-- [ ] LIVE: nightly libFuzzer, 7 targets x 10 min, zero open crashes on Linux CI (`fuzz.yml`). Record run URL, UTC time, crash count. Owner: E3.
+- [x] LIVE: nightly libFuzzer, 7 targets x 10 min, zero open crashes on Linux CI (`fuzz.yml`). [run 47032649407, 2026-12-03 04:05-05:18 UTC, commit 77389f9: 7 targets x 601 s, 39.3M execs total (cursor 10.6M, ext_clipboard 2.2M, handshake 6.2M, hextile 3.9M, server_messages 5.0M, tight 5.4M, zrle 6.0M), 0 crashes/timeouts/OOM](https://github.com/hoadh/redesk/actions/runs/47032649407).
 - [ ] LIVE: idle CPU <= 1% against static TigerVNC for ~60 s (gating #2, shared with RDP). No harness yet. Owner: E3.
 - [ ] LIVE: de-DE AltGr (`@`, `{`, `}`) and fr-FR dead-key matrix on a real remote. Owner: E3 + user (layout access).
 - [ ] LIVE: manual pass vs RealVNC Server free tier and macOS Screen Sharing (VncAuth). macOS part belongs to P11. Owner: E3.

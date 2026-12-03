@@ -220,7 +220,7 @@ Decoders read untrusted server data. The crate uses these rules:
 * `#![deny(clippy::unwrap_used, clippy::indexing_slicing)]` in every decoder module, `framebuffer.rs` and `zlib_stream.rs`.
 * Every decode error ends the session. No resync.
 
-Seven fuzz targets (`handshake`, `server_messages`, `ext_clipboard`, `hextile`, `zrle`, `tight`, `cursor`) call the decoders through `redesk_vnc::fuzz_entry`. Each target has a checked-in seed corpus in `fuzz/corpus/`. The nightly job runs each target for 10 minutes on Linux (`.github/workflows/fuzz.yml`).
+Seven fuzz targets (`handshake`, `server_messages`, `ext_clipboard`, `hextile`, `zrle`, `tight`, `cursor`) call the decoders through `redesk_vnc::fuzz_entry`. Each target has a checked-in seed corpus in `fuzz/corpus/`. The nightly job runs each target for 10 minutes on Linux (`.github/workflows/fuzz.yml`). First run (2026-12-03): 39.3 million inputs across the seven targets, no crash, timeout or OOM.
 
 ## Known limits
 
@@ -236,4 +236,3 @@ These are known and accepted for P07. They are not fixed.
 | K6 | Supported: VeNCrypt X509 (X509None, X509Vnc, X509Plain), VNC auth (tunnel or opt-in), and None (`auth = "none"`). | No anonymous TLS, no SASL, no Tight security type, no RA2 or ARD. |
 | K7 | Idle CPU (gate 2, 1 %) is not measured yet. | No harness. |
 | K8 | Keyboard matrix (de-DE AltGr, fr-FR dead keys) is not run on a real remote. | Manual check. |
-| K9 | Nightly libFuzzer runs on Linux CI have not produced results yet. Seed corpora and a mutation smoke test pass. | No crash found so far. |
