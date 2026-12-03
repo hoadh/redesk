@@ -11,14 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Pinned nightly + cargo-fuzz; bump deliberately.
-      - run: rustup toolchain install nightly-2026-11-27 --profile minimal && cargo +nightly-2026-11-27 install cargo-fuzz --version 0.13.2 --locked
+      - run: rustup toolchain install nightly-2026-12-02 --profile minimal && cargo +nightly-2026-12-02 install cargo-fuzz --version 0.13.2 --locked
       - name: Run every fuzz target for 10 minutes
         run: |
           status=0
           for entry in $(tools/ci/list-fuzz-targets.sh); do
             dir="${entry%%:*}"; target="${entry##*:}"
             echo "::group::$dir $target"
-            (cd "$dir" && cargo +nightly-2026-11-27 fuzz run "$target" -- -max_total_time=600) || status=1
+            (cd "$dir" && cargo +nightly-2026-12-02 fuzz run "$target" -- -max_total_time=600) || status=1
             echo "::endgroup::"
           done
           exit $status
