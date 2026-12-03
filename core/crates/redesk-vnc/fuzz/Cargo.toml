@@ -1,0 +1,66 @@
+[package]
+name = "redesk-vnc-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+redesk-vnc = { path = ".." }
+redesk-core = { path = "../../redesk-core" }
+tokio = { version = "1", default-features = false, features = ["rt"] }
+
+# Own workspace root: the crate is `exclude`d from the main workspace.
+[workspace]
+
+[[bin]]
+name = "handshake"
+path = "fuzz_targets/handshake.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "server_messages"
+path = "fuzz_targets/server_messages.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ext_clipboard"
+path = "fuzz_targets/ext_clipboard.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "hextile"
+path = "fuzz_targets/hextile.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "zrle"
+path = "fuzz_targets/zrle.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tight"
+path = "fuzz_targets/tight.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "cursor"
+path = "fuzz_targets/cursor.rs"
+test = false
+doc = false
+bench = false

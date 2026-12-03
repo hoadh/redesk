@@ -8,7 +8,7 @@
 use redesk_core::ids::{GroupId, ProfileId};
 use redesk_core::profile::{
     AudioMode, Group, Profile, RdpSettings, ResolutionMode, SshAuthMethod, SshSettings,
-    VncEncoding, VncSettings,
+    VncAuthMode, VncEncoding, VncQualityPreset, VncSettings,
 };
 
 use crate::common_types::{FfiProtocol, parse_id};
@@ -33,6 +33,20 @@ pub enum FfiVncEncoding {
     Zrle,
     Tight,
     Raw,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum FfiVncQualityPreset {
+    Best,
+    Balanced,
+    LowBandwidth,
+    Custom,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum FfiVncAuthMode {
+    Password,
+    None,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
@@ -63,6 +77,12 @@ pub struct FfiVncSettings {
     pub view_only: bool,
     pub clipboard: bool,
     pub show_remote_cursor: bool,
+    pub preset: FfiVncQualityPreset,
+    pub auth: FfiVncAuthMode,
+    /// Send a VNC password without TLS (not through an SSH tunnel). Show as a warning.
+    pub allow_unencrypted: bool,
+    pub shared: bool,
+    pub dynamic_resize: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
@@ -122,6 +142,12 @@ macro_rules! enum_pair {
 enum_pair!(ResolutionMode, FfiResolutionMode, [FitWindow, Fixed]);
 enum_pair!(AudioMode, FfiAudioMode, [Local, Remote, Off]);
 enum_pair!(VncEncoding, FfiVncEncoding, [Auto, Zrle, Tight, Raw]);
+enum_pair!(
+    VncQualityPreset,
+    FfiVncQualityPreset,
+    [Best, Balanced, LowBandwidth, Custom]
+);
+enum_pair!(VncAuthMode, FfiVncAuthMode, [Password, None]);
 enum_pair!(SshAuthMethod, FfiSshAuthMethod, [Password, Key, Agent]);
 
 impl From<&RdpSettings> for FfiRdpSettings {
@@ -149,6 +175,11 @@ impl From<&VncSettings> for FfiVncSettings {
             view_only: s.view_only,
             clipboard: s.clipboard,
             show_remote_cursor: s.show_remote_cursor,
+            preset: s.preset.into(),
+            auth: s.auth.into(),
+            allow_unencrypted: s.allow_unencrypted,
+            shared: s.shared,
+            dynamic_resize: s.dynamic_resize,
         }
     }
 }
@@ -247,6 +278,11 @@ impl FfiProfile {
             vnc.view_only = s.view_only;
             vnc.clipboard = s.clipboard;
             vnc.show_remote_cursor = s.show_remote_cursor;
+            vnc.preset = s.preset.into();
+            vnc.auth = s.auth.into();
+            vnc.allow_unencrypted = s.allow_unencrypted;
+            vnc.shared = s.shared;
+            vnc.dynamic_resize = s.dynamic_resize;
         }
         if let Some(s) = self.ssh {
             let ssh = p.ssh.get_or_insert_with(SshSettings::default);

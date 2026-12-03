@@ -2,6 +2,8 @@
 /core/target/
 **/fuzz/target/
 **/fuzz/corpus/
+# Small seed corpora are checked in (fuzz targets start from them in CI).
+!core/crates/redesk-vnc/fuzz/corpus/
 **/fuzz/artifacts/
 
 # .NET

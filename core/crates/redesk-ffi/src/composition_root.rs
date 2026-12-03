@@ -275,6 +275,11 @@ pub fn build_shared(
         },
         SessionManagerConfig::default(),
     );
+    // Real cores speak VNC natively; test cores (loopback transports) get their connector from
+    // `register_test_connector` instead.
+    if !test_connector {
+        manager.register_connector(Arc::new(redesk_vnc::VncConnector::new()));
+    }
     platform.shell.bind_output(Arc::new(CoreOutput {
         manager: manager.clone(),
         queue: Arc::clone(&queue),

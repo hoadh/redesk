@@ -1,13 +1,43 @@
+# One container per security variant; same image. Ports 159xx on loopback.
+x-vnc: &vnc
+  build: .
 services:
   vnc-none:
-    build: .
+    <<: *vnc
     environment: { SECURITY: None }
     ports: ["127.0.0.1:15900:5900"]
   vnc-vncauth:
-    build: .
+    <<: *vnc
     environment: { SECURITY: VncAuth }
     ports: ["127.0.0.1:15901:5900"]
+  # Anonymous TLS: offered only to prove the client refuses it.
   vnc-tlsvnc:
-    build: .
+    <<: *vnc
     environment: { SECURITY: TLSVnc }
     ports: ["127.0.0.1:15902:5900"]
+  vnc-x509vnc:
+    <<: *vnc
+    environment: { SECURITY: X509Vnc }
+    ports: ["127.0.0.1:15903:5900"]
+  vnc-x509plain:
+    <<: *vnc
+    environment: { SECURITY: X509Plain }
+    ports: ["127.0.0.1:15904:5900"]
+  vnc-x509none:
+    <<: *vnc
+    environment: { SECURITY: X509None }
+    ports: ["127.0.0.1:15905:5900"]
+  # VeNCrypt Plain (256, no TLS): offered only to prove the client refuses it.
+  vnc-plain:
+    <<: *vnc
+    environment: { SECURITY: Plain }
+    ports: ["127.0.0.1:15906:5900"]
+  # TigerVNC default offer: VeNCrypt with anonymous TLS only, plus plain VNC auth (restart test).
+  vnc-tlsvnc-vncauth:
+    <<: *vnc
+    environment: { SECURITY: "TLSVnc,VncAuth" }
+    ports: ["127.0.0.1:15908:5900"]
+  vnc-x11vnc:
+    <<: *vnc
+    environment: { SECURITY: X11VNC }
+    ports: ["127.0.0.1:15907:5900"]
