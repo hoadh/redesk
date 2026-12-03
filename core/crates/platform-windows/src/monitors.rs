@@ -152,7 +152,12 @@ mod tests {
                 m.dpi_x >= DEFAULT_DPI / 2 && m.dpi_y >= DEFAULT_DPI / 2,
                 "{m:?}"
             );
-            assert!(m.device_name.starts_with("\\\\.\\DISPLAY"), "{m:?}");
+            // A disconnected session (RDP/console session left in "Disc" state) reports its
+            // single virtual display as "WinDisc" instead of `\\.\DISPLAYn`.
+            assert!(
+                m.device_name.starts_with("\\\\.\\DISPLAY") || m.device_name == "WinDisc",
+                "{m:?}"
+            );
         }
     }
 }
