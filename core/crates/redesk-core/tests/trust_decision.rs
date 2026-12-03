@@ -603,3 +603,48 @@ fn concurrent_writers_keep_every_endpoint() {
     let (reloaded, _) = TrustStore::load(s.path()).unwrap();
     assert_eq!(reloaded.len(), 8);
 }
+
+#[test]
+fn security_only_decision_blocks_only_downgrades() {
+    use redesk_core::trust::{VncSecurity, decide_security_only};
+    let vnc_ep = TrustEndpoint::new(Protocol::Vnc, "vnc.example.com", 5900);
+    let stored = |s: Option<VncSecurity>| EndpointRecord {
+        pin: None,
+        first_connect_confirmed: None,
+        strongest: s.map(VncSecurity::level),
+        extra: toml::Table::new(),
+    };
+    // Never seen / same / stronger: silent.
+    let none = VncSecurity::None.level();
+    let auth = VncSecurity::VncAuth.level();
+    assert_eq!(
+        decide_security_only(&vnc_ep, &auth, None),
+        TrustDecision::Trusted
+    );
+    assert_eq!(
+        decide_security_only(&vnc_ep, &auth, Some(&stored(Some(VncSecurity::VncAuth)))),
+        TrustDecision::Trusted
+    );
+    assert_eq!(
+        decide_security_only(&vnc_ep, &auth, Some(&stored(Some(VncSecurity::None)))),
+        TrustDecision::Trusted
+    );
+    assert_eq!(
+        decide_security_only(&vnc_ep, &none, Some(&stored(None))),
+        TrustDecision::Trusted
+    );
+    // A host that once used X509 and now offers none: blocked, and only a Replace token lifts it.
+    let d = decide_security_only(
+        &vnc_ep,
+        &auth,
+        Some(&stored(Some(VncSecurity::VeNCryptX509))),
+    );
+    assert!(matches!(d, TrustDecision::Downgrade { .. }));
+    assert_eq!(resolve(&d, UserChoice::Reject).unwrap(), Resolution::Abort);
+    assert!(resolve(&d, UserChoice::Accept).is_err());
+    let token = token_of(&d);
+    assert!(matches!(
+        resolve(&d, UserChoice::Replace(token)).unwrap(),
+        Resolution::Proceed(StoreUpdate::AcceptDowngrade(_))
+    ));
+}

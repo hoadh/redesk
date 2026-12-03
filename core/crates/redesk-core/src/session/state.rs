@@ -203,6 +203,14 @@ impl SessionError {
         self.reason.retryable = retryable;
         self
     }
+
+    /// A more specific UI string key than the code's default (for example
+    /// `disconnect.vnc.unencrypted_refused`). Must be a key in the UI string table; the code still
+    /// decides retry behavior.
+    pub fn with_message_key(mut self, key: &'static str) -> Self {
+        self.reason.message_key = key;
+        self
+    }
 }
 
 impl From<RedeskError> for SessionError {

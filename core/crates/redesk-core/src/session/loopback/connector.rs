@@ -197,7 +197,7 @@ impl ProtocolConnector for LoopbackConnector {
         let n = self.attempts.fetch_add(1, Ordering::SeqCst);
         let behavior = self.config.behavior(n);
         // Logged on purpose: a leak through Debug formatting must show up in the canary test.
-        tracing::info!(session = %ctx.session, attempt = n, credentials = ?ctx.credentials, "loopback connect");
+        tracing::info!(session = %ctx.session, attempt = n, "loopback connect");
         let notify_probe = self.probe.clone();
         ctx.clipboard.on_local_change(Arc::new(move || {
             notify_probe.data().clipboard_changes += 1;
@@ -206,13 +206,9 @@ impl ProtocolConnector for LoopbackConnector {
         tracing::info!(clipboard = ?clipboard, "loopback clipboard");
         let mut record = AttemptRecord {
             at: Instant::now(),
-            username: ctx.credentials.username.clone(),
-            password: ctx
-                .credentials
-                .password
-                .as_ref()
-                .map(|p| p.expose().clone()),
-            domain: ctx.credentials.domain.clone(),
+            username: ctx.credentials.username().to_owned(),
+            password: None,
+            domain: None,
             clipboard: clipboard.map(|t| t.expose().clone()),
             answers: Vec::new(),
             server_name: ctx.target.server_name.clone(),
@@ -242,6 +238,23 @@ impl ProtocolConnector for LoopbackConnector {
             if let TrustVerdict::Abort(e) = verdict {
                 self.probe.data().attempts.push(record);
                 return Err(e);
+            }
+        }
+        // Lazy credentials: only after the trust check, and only when the login needs a secret.
+        if self.config.needs_credentials {
+            match ctx.credentials.resolve().await {
+                Ok(creds) => {
+                    // Logged on purpose: a leak through Debug formatting must show up in the
+                    // canary test.
+                    tracing::info!(session = %ctx.session, credentials = ?creds, "loopback credentials");
+                    record.username = creds.username.clone();
+                    record.password = creds.password.as_ref().map(|p| p.expose().clone());
+                    record.domain = creds.domain.clone();
+                }
+                Err(e) => {
+                    self.probe.data().attempts.push(record);
+                    return Err(e);
+                }
             }
         }
         ctx.events.authenticating();

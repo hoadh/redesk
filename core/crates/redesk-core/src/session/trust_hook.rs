@@ -8,8 +8,10 @@
 //! resulting store update is applied before `Proceed` is returned. Every other path, including a
 //! declined or malformed answer, is `Abort`: fail closed.
 //!
-//! The strongest-security memory is only raised by [`TrustHook::commit_security`], which the
-//! driver calls once the connection is established, never for an attempt that fails earlier.
+//! The strongest-security memory is only raised by [`TrustHook::commit_security`]: by
+//! [`TrustHook::check`] as soon as a certificate passed (an accepted certificate proves the host
+//! speaks that level, even if the login then fails), and by the driver once the connection is
+//! established (covers certificate-less levels). Never for a rejected or unanswered decision.
 //! Every store access runs on the blocking pool (the store fsyncs under a lock).
 
 use std::fmt;
@@ -23,7 +25,7 @@ use crate::events::{Critical, TrustBlockKind};
 use crate::prompt::{Prompt, PromptResponse};
 use crate::trust::{
     ChainValidation, Fingerprint, Resolution, SecurityLevel, TrustDecision, TrustEndpoint,
-    TrustInput, TrustStore, UserChoice, decide, resolve,
+    TrustInput, TrustStore, UserChoice, decide, decide_security_only, resolve,
 };
 
 /// What the connector observed on the wire.
@@ -105,7 +107,12 @@ impl TrustHook {
         &self.inner.endpoint
     }
 
-    pub async fn check(&self, input: TrustCheckInput) -> TrustVerdict {
+    /// Records the negotiated level and loads the stored record (blocking pool: the store
+    /// takes a lock that a writer holds across an fsync).
+    async fn begin(
+        &self,
+        negotiated: &SecurityLevel,
+    ) -> Result<Option<crate::trust::EndpointRecord>, SessionError> {
         let inner = &self.inner;
         if inner.core.state() == SessionState::Connecting {
             inner.core.transition(SessionState::TrustCheck);
@@ -113,23 +120,49 @@ impl TrustHook {
         *inner
             .negotiated
             .lock()
-            .unwrap_or_else(PoisonError::into_inner) = Some(input.negotiated.clone());
+            .unwrap_or_else(PoisonError::into_inner) = Some(negotiated.clone());
+        let (store, endpoint) = (Arc::clone(&inner.store), inner.endpoint.clone());
+        off_thread(inner.inline_blocking, move || store.lookup(&endpoint)).await
+    }
 
-        // Store access takes a lock that a writer holds across an fsync: blocking pool only.
-        let stored = {
-            let (store, endpoint) = (Arc::clone(&inner.store), inner.endpoint.clone());
-            match off_thread(inner.inline_blocking, move || store.lookup(&endpoint)).await {
-                Ok(stored) => stored,
-                Err(e) => return TrustVerdict::Abort(e),
-            }
+    pub async fn check(&self, input: TrustCheckInput) -> TrustVerdict {
+        let stored = match self.begin(&input.negotiated).await {
+            Ok(stored) => stored,
+            Err(e) => return TrustVerdict::Abort(e),
         };
         let decision = decide(&TrustInput {
-            endpoint: inner.endpoint.clone(),
+            endpoint: self.inner.endpoint.clone(),
             presented: input.presented,
             chain: input.chain,
             negotiated: input.negotiated,
             stored,
         });
+        let verdict = self.settle(decision).await;
+        if verdict == TrustVerdict::Proceed {
+            // A certificate the user (or the pin, or the chain) accepted proves the host speaks
+            // this security level: record it now, not only after a fully successful connect.
+            // Otherwise a failed login (wrong password) leaves no memory and a later
+            // certificate-less offer for the same host would not be seen as a downgrade.
+            self.commit_security().await;
+        }
+        verdict
+    }
+
+    /// Trust check for a security type that presents no certificate (VNC `None` / VNC
+    /// authentication): only the strongest-security memory applies, so a host that used to
+    /// offer a certificate and now offers none is a blocked `Downgrade`.
+    pub async fn check_security_only(&self, negotiated: SecurityLevel) -> TrustVerdict {
+        let stored = match self.begin(&negotiated).await {
+            Ok(stored) => stored,
+            Err(e) => return TrustVerdict::Abort(e),
+        };
+        let decision = decide_security_only(&self.inner.endpoint, &negotiated, stored.as_ref());
+        self.settle(decision).await
+    }
+
+    /// Prompts for a blocking decision and applies the user's answer.
+    async fn settle(&self, decision: TrustDecision) -> TrustVerdict {
+        let inner = &self.inner;
         let kind = match &decision {
             TrustDecision::Changed { .. } => Some(TrustBlockKind::Changed),
             TrustDecision::Downgrade { .. } => Some(TrustBlockKind::Downgrade),

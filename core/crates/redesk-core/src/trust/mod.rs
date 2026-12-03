@@ -11,5 +11,5 @@ pub use security_memory::{RdpSecurity, SecurityLevel, VncSecurity};
 pub use tls_pins::{EndpointRecord, PinEntry, TrustStore};
 pub use trust_decision::{
     ChainValidation, ReplaceToken, Resolution, StoreUpdate, TrustDecision, TrustInput, UserChoice,
-    decide, resolve,
+    decide, decide_security_only, resolve,
 };

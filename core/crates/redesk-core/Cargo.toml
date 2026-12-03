@@ -15,6 +15,7 @@ toml.workspace = true
 thiserror.workspace = true
 async-trait.workspace = true
 tokio = { workspace = true, features = ["sync", "time", "rt", "macros", "net", "io-util"] }
+socket2 = { version = "0.6", features = ["all"] }
 tracing.workspace = true
 tracing-appender.workspace = true
 tracing-subscriber = { workspace = true, features = ["fmt", "registry", "std"] }

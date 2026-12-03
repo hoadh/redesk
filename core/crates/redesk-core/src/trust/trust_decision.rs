@@ -173,6 +173,36 @@ pub fn decide(input: &TrustInput) -> TrustDecision {
     downgrade.map_or(TrustDecision::Trusted, make_downgrade)
 }
 
+/// Decision for a security type that presents no certificate at all (VNC `None` / VNC
+/// authentication). There is nothing to pin and no chain to validate, so only the
+/// strongest-security memory applies: weaker than stored is a `Downgrade`, anything else is
+/// `Trusted`. A host that once offered a certificate and now offers none is exactly the
+/// downgrade an attacker would force.
+pub fn decide_security_only(
+    endpoint: &TrustEndpoint,
+    negotiated: &SecurityLevel,
+    stored: Option<&EndpointRecord>,
+) -> TrustDecision {
+    let Some(strongest) = stored
+        .and_then(|r| r.strongest.as_ref())
+        .filter(|s| negotiated.is_downgrade_from(s))
+    else {
+        return TrustDecision::Trusted;
+    };
+    TrustDecision::Downgrade {
+        endpoint: endpoint.clone(),
+        stored: strongest.clone(),
+        negotiated: negotiated.clone(),
+        token: ReplaceToken {
+            endpoint: endpoint.clone(),
+            kind: TokenKind::Security {
+                stored: strongest.clone(),
+                negotiated: negotiated.clone(),
+            },
+        },
+    }
+}
+
 /// What the user chose in the dialog.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum UserChoice {

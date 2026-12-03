@@ -3,12 +3,12 @@
 //! Flow of one session (all on a task spawned by [`SessionManager::open`]):
 //!
 //! 1. load and validate the profile;
-//! 2. resolve credentials (vault entry bound to the profile's current host/port/user, else a
-//!    prompt);
-//! 3. open the transport (direct TCP or SSH tunnel);
-//! 4. `ProtocolConnector::connect`, which runs the trust check through [`TrustHook`] after TLS
-//!    and before any credential is sent;
-//! 5. `ActiveSession::run` until it reports a [`DisconnectReason`]; then the
+//! 2. open the transport (direct TCP or SSH tunnel);
+//! 3. `ProtocolConnector::connect`, which runs the trust check through [`TrustHook`] after TLS
+//!    and only then resolves credentials through the lazy [`CredentialSource`] (vault entry
+//!    bound to the profile's current host/port/user, else a prompt), if the negotiated security
+//!    needs any;
+//! 4. `ActiveSession::run` until it reports a [`DisconnectReason`]; then the
 //!    [`ReconnectPolicy`] decides.
 //!
 //! **The traits in `traits.rs`, `input.rs` and `transport.rs` are provisional until P07 (VNC)
@@ -41,7 +41,7 @@ mod trust_hook;
 
 pub use cancel::CancelToken;
 pub use connect_context::{ConnectContext, SessionEvents, SessionPrompts};
-pub use credentials::{CredentialResolver, ResolvedCredentials, SavePolicy};
+pub use credentials::{CredentialResolver, CredentialSource, ResolvedCredentials, SavePolicy};
 pub use input::{
     ControlMsg, ControlQueue, InputEvent, MAX_QUEUED, PushOutcome, SessionAction, ViewGeometry,
 };
@@ -61,6 +61,7 @@ pub use traits::{
     ActiveSession, FrameSink, FrameSource, PointerUpdate, ProtocolConnector, Rect, SessionControl,
 };
 pub use transport::{
-    ConnectTarget, DirectTransportFactory, Transport, TransportFactory, TunnelProvider, Via,
+    ConnectTarget, DirectTransportFactory, Transport, TransportFactory, TransportOpener,
+    TunnelProvider, Via,
 };
 pub use trust_hook::{TrustCheckInput, TrustHook, TrustVerdict};

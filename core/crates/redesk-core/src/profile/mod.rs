@@ -19,4 +19,4 @@ pub use ssh_settings::{SshAuthMethod, SshSettings};
 pub use store::{
     GroupFilter, LoadIssue, LoadIssueKind, LoadReport, ProfileChange, ProfileQuery, ProfileStore,
 };
-pub use vnc_settings::{VncEncoding, VncSettings};
+pub use vnc_settings::{VncAuthMode, VncEncoding, VncQualityPreset, VncSettings};

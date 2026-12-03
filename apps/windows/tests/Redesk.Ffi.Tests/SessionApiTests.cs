@@ -202,13 +202,15 @@ public class SessionApiTests
         var prompts = rig.Core.Prompts();
         var profile = await rig.AddProfileAsync("trust.example.com");
 
+        // Trust is decided first; the password is asked for only afterwards (lazy credentials).
         var first = await sessions.Open(profile);
-        var creds = await rig.WaitPrompt(first);
-        Answer(prompts, first, creds.PromptId, "pw", save: true);
         var unknown = await rig.WaitPrompt(first);
         var info = Assert.IsType<FfiPrompt.Trust>(unknown.Prompt).Decision;
         Assert.Equal(FfiTrustKind.Unknown, info.Kind);
         prompts.Respond(first, unknown.PromptId, new FfiPromptResponse.Trust(FfiTrustChoice.Accept));
+        var creds = await rig.WaitPrompt(first);
+        Assert.IsType<FfiPrompt.Credentials>(creds.Prompt);
+        Answer(prompts, first, creds.PromptId, "pw", save: true);
         await rig.WaitState<FfiSessionState.Connected>(first);
         sessions.Close(first);
         await rig.WaitFor(e => e is FfiEvent.Cancelled c && c.Session == first ? c : null);

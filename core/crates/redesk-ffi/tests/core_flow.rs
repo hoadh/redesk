@@ -261,11 +261,9 @@ fn trust_pin_then_changed_key_needs_replace() {
     };
     let trust = rig.core.trust();
 
-    // Unknown certificate: accept pins it.
+    // Unknown certificate: accept pins it. Trust is decided before the password is asked for
+    // (credentials are resolved lazily, after the trust check).
     let s1 = rig.open(&profile);
-    let (pid, prompt) = rig.wait_prompt(s1);
-    assert!(matches!(prompt, FfiPrompt::Credentials { .. }));
-    answer_password(&rig, s1, pid, "pw", true).unwrap();
     let (pid, prompt) = rig.wait_prompt(s1);
     let FfiPrompt::Trust { decision } = prompt else {
         panic!("expected a trust prompt, got {prompt:?}");
@@ -281,6 +279,9 @@ fn trust_pin_then_changed_key_needs_replace() {
             },
         )
         .unwrap();
+    let (pid, prompt) = rig.wait_prompt(s1);
+    assert!(matches!(prompt, FfiPrompt::Credentials { .. }));
+    answer_password(&rig, s1, pid, "pw", true).unwrap();
     rig.wait_connected(s1);
     rig.core.sessions().close(s1).unwrap();
     let record = runtime()

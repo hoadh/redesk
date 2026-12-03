@@ -157,6 +157,50 @@ static VNC: &[SettingDescriptor] = &[
     d(
         Vnc,
         "display",
+        "preset",
+        "setting.vnc.preset",
+        K::Enum {
+            options: &["best", "balanced", "low_bandwidth", "custom"],
+        },
+        V::Text("balanced"),
+    ),
+    d(
+        Vnc,
+        "display",
+        "dynamic_resize",
+        "setting.vnc.dynamic_resize",
+        K::Bool,
+        V::Bool(true),
+    ),
+    d(
+        Vnc,
+        "security",
+        "auth",
+        "setting.vnc.auth",
+        K::Enum {
+            options: &["password", "none"],
+        },
+        V::Text("password"),
+    ),
+    d(
+        Vnc,
+        "security",
+        "allow_unencrypted",
+        "setting.vnc.allow_unencrypted",
+        K::Bool,
+        V::Bool(false),
+    ),
+    d(
+        Vnc,
+        "connection",
+        "shared",
+        "setting.vnc.shared",
+        K::Bool,
+        V::Bool(true),
+    ),
+    d(
+        Vnc,
+        "display",
         "encoding",
         "setting.vnc.encoding",
         K::Enum {

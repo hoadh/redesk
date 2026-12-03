@@ -124,7 +124,7 @@ pub(super) struct Inner {
     pub deps: SessionManagerDeps,
     pub config: SessionManagerConfig,
     pub broker: PromptBroker,
-    pub resolver: CredentialResolver,
+    pub resolver: Arc<CredentialResolver>,
     router: Arc<PromptRouter>,
     connectors: RwLock<HashMap<Protocol, Arc<dyn ProtocolConnector>>>,
     sessions: Mutex<HashMap<SessionId, Live>>,
@@ -157,8 +157,10 @@ impl SessionManager {
     pub fn new(deps: SessionManagerDeps, config: SessionManagerConfig) -> Self {
         let router = Arc::new(PromptRouter::default());
         let broker = PromptBroker::new(router.clone());
-        let resolver = CredentialResolver::new(Arc::clone(&deps.secrets), config.save_policy)
-            .with_inline_blocking(config.inline_blocking);
+        let resolver = Arc::new(
+            CredentialResolver::new(Arc::clone(&deps.secrets), config.save_policy)
+                .with_inline_blocking(config.inline_blocking),
+        );
         Self {
             inner: Arc::new(Inner {
                 deps,

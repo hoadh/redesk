@@ -4,9 +4,15 @@
 //! The vault key carries `HostBinding(host, port, user)` of the profile as it is now. After the
 //! host, port or user was edited the old entry has a different binding, is not found, and is
 //! never sent to the new endpoint; the user is asked again (`BindingChanged`).
+//!
+//! Resolution is **lazy**: a connector gets a [`CredentialSource`] and calls
+//! [`CredentialSource::resolve`] only once the negotiated security actually needs a secret, and
+//! only after the trust check. A VNC server with security type `None` or an SSH agent login
+//! never touches the vault or raises a prompt, and the user is never asked for a password before
+//! the server identity was accepted.
 
 use std::fmt;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 
 use redesk_secrets::{HostBinding, SecretField, SecretKey, SecretStore, SecretString};
 
@@ -49,6 +55,80 @@ pub enum SavePolicy {
     #[default]
     Never,
     WhenPrompted,
+}
+
+/// Lazy, per-attempt access to the credentials of one session. Cheap to clone.
+///
+/// What a prompt returned is cached for the whole session (across reconnect attempts) as long as
+/// the profile's host, port and user stay the same; [`Self::forget`] drops the cache after the
+/// server rejected the credentials.
+#[derive(Clone)]
+pub struct CredentialSource {
+    resolver: Arc<CredentialResolver>,
+    prompts: SessionPrompts,
+    profile: Profile,
+    cache: Arc<Mutex<Option<(Profile, ResolvedCredentials)>>>,
+}
+
+impl fmt::Debug for CredentialSource {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("CredentialSource")
+            .field("username", &self.profile.username)
+            .finish_non_exhaustive()
+    }
+}
+
+/// Per-session cache shared by the [`CredentialSource`]s of successive attempts.
+pub(crate) type CredentialCache = Arc<Mutex<Option<(Profile, ResolvedCredentials)>>>;
+
+impl CredentialSource {
+    pub(crate) fn new(
+        resolver: Arc<CredentialResolver>,
+        prompts: SessionPrompts,
+        profile: Profile,
+        cache: CredentialCache,
+    ) -> Self {
+        Self {
+            resolver,
+            prompts,
+            profile,
+            cache,
+        }
+    }
+
+    /// The user name configured in the profile (no vault access, no prompt).
+    pub fn username(&self) -> &str {
+        &self.profile.username
+    }
+
+    fn cached(&self) -> Option<ResolvedCredentials> {
+        let cache = self.cache.lock().unwrap_or_else(PoisonError::into_inner);
+        let (p, creds) = cache.as_ref()?;
+        let same = (p.host.as_str(), p.port, p.username.as_str())
+            == (
+                self.profile.host.as_str(),
+                self.profile.port,
+                self.profile.username.as_str(),
+            );
+        same.then(|| creds.duplicate())
+    }
+
+    /// Vault entry bound to the profile's current endpoint, else a prompt. Call only after the
+    /// trust check, and only when the negotiated security sends a secret.
+    pub async fn resolve(&self) -> Result<ResolvedCredentials, SessionError> {
+        if let Some(creds) = self.cached() {
+            return Ok(creds);
+        }
+        let creds = self.resolver.resolve(&self.prompts, &self.profile).await?;
+        *self.cache.lock().unwrap_or_else(PoisonError::into_inner) =
+            Some((self.profile.clone(), creds.duplicate()));
+        Ok(creds)
+    }
+
+    /// Drops the cached credentials (the server rejected them): the next attempt resolves again.
+    pub fn forget(&self) {
+        *self.cache.lock().unwrap_or_else(PoisonError::into_inner) = None;
+    }
 }
 
 pub struct CredentialResolver {

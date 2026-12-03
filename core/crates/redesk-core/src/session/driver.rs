@@ -1,4 +1,4 @@
-//! The per-session task: credentials -> transport -> connect (trust inside) -> run -> reconnect.
+//! The per-session task: transport -> connect (trust, then lazy credentials) -> run -> reconnect.
 //!
 //! Every await that can wait on the outside world (prompt, tunnel, connect, run, backoff) is
 //! raced against the session's [`CancelToken`]; losing the race drops the future, which tears the
@@ -30,15 +30,15 @@ use tokio::time::Instant;
 
 use super::cancel::CancelToken;
 use super::connect_context::{ConnectContext, SessionEvents, SessionPrompts};
-use super::credentials::ResolvedCredentials;
+use super::credentials::{CredentialCache, CredentialSource};
 use super::input::{ControlMsg, ControlQueue};
 use super::manager::Inner;
 use super::reconnect_policy::{ReconnectDecision, ReconnectPolicy};
 use super::session_core::SessionCore;
-use super::state::{DisconnectCode, DisconnectReason, SessionError, SessionState};
+use super::state::{DisconnectCode, DisconnectReason, SessionState};
 use super::system_events::SystemEvent;
 use super::traits::{ActiveSession, FrameSink, ProtocolConnector, SessionControl};
-use super::transport::{ConnectTarget, Via};
+use super::transport::{ConnectTarget, TransportOpener, Via};
 use super::trust_hook::TrustHook;
 use crate::events::Critical;
 use crate::ids::{ProfileId, SessionId};
@@ -112,7 +112,7 @@ impl SessionDriver {
             None => ReconnectPolicy::from_entropy(cfg),
         };
         let mut sys_rx = self.inner.deps.platform.system_events.subscribe();
-        let mut cached: Option<(Profile, ResolvedCredentials)> = None;
+        let cache = CredentialCache::default();
         let mut first = Some(self.first_profile.clone());
         let mut ever_connected = false;
 
@@ -124,7 +124,7 @@ impl SessionDriver {
                     Err(reason) => return Outcome::Disconnected(reason),
                 },
             };
-            match self.attempt(profile, &mut cached).await {
+            match self.attempt(profile, &cache).await {
                 Attempt::Cancelled => return Outcome::Cancelled,
                 Attempt::Ended {
                     reason,
@@ -207,44 +207,17 @@ impl SessionDriver {
         }
     }
 
-    async fn credentials(
-        &self,
-        prompts: &SessionPrompts,
-        profile: &Profile,
-        cached: &mut Option<(Profile, ResolvedCredentials)>,
-    ) -> Result<ResolvedCredentials, SessionError> {
-        // Prompted credentials are reused for reconnects of the same endpoint and user.
-        if let Some((p, creds)) = cached
-            && (p.host.as_str(), p.port, p.username.as_str())
-                == (
-                    profile.host.as_str(),
-                    profile.port,
-                    profile.username.as_str(),
-                )
-        {
-            return Ok(creds.duplicate());
-        }
-        let creds = self.inner.resolver.resolve(prompts, profile).await?;
-        *cached = Some((profile.clone(), creds.duplicate()));
-        Ok(creds)
-    }
-
-    async fn attempt(
-        &self,
-        profile: Profile,
-        cached: &mut Option<(Profile, ResolvedCredentials)>,
-    ) -> Attempt {
+    async fn attempt(&self, profile: Profile, cache: &CredentialCache) -> Attempt {
         let inner = &self.inner;
         let prompts = SessionPrompts::new(inner.broker.clone(), self.id);
         let target = ConnectTarget::from_profile(&profile);
 
-        let creds =
-            match until_cancelled(&self.cancel, self.credentials(&prompts, &profile, cached)).await
-            {
-                None => return Attempt::Cancelled,
-                Some(Err(e)) => return ended(e.reason, None),
-                Some(Ok(c)) => c,
-            };
+        let credentials = CredentialSource::new(
+            Arc::clone(&inner.resolver),
+            prompts.clone(),
+            profile.clone(),
+            Arc::clone(cache),
+        );
 
         let tunnelled = matches!(target.via, Via::Tunnel(_));
         self.core.transition(if tunnelled {
@@ -271,12 +244,18 @@ impl SessionDriver {
             Arc::clone(&self.core),
             inner.config.inline_blocking,
         );
+        let reopen = TransportOpener::new(
+            Arc::clone(&inner.deps.transports),
+            target.clone(),
+            prompts.clone(),
+        );
         let ctx = ConnectContext {
             session: self.id,
             profile,
             target,
-            credentials: creds,
+            credentials,
             transport,
+            reopen,
             trust: trust.clone(),
             prompts,
             frames: Arc::clone(&self.frames),
@@ -292,7 +271,18 @@ impl SessionDriver {
         };
         let active = match until_cancelled(&self.cancel, self.connector.connect(ctx)).await {
             None => return Attempt::Cancelled,
-            Some(Err(e)) => return ended(e.reason, None),
+            Some(Err(e)) => {
+                // `detail` is our own diagnostic text (never secrets, server text is sanitized):
+                // the UI shows `message_key`, the log keeps the why.
+                tracing::warn!(
+                    session = %self.id,
+                    code = ?e.code(),
+                    key = e.reason.message_key,
+                    detail = %e.detail,
+                    "connect failed"
+                );
+                return ended(e.reason, None);
+            }
             Some(Ok(a)) => a,
         };
 

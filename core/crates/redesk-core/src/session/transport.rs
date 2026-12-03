@@ -67,6 +67,58 @@ pub trait TransportFactory: Send + Sync {
     ) -> Result<Box<dyn Transport>, SessionError>;
 }
 
+/// Opens another transport to the same target within one connect attempt. For protocols whose
+/// negotiation cannot back out of a choice once made (VNC: after picking VeNCrypt the server
+/// may turn out to offer only anonymous TLS) and must start over on a fresh connection with a
+/// different choice. Cheap to clone.
+#[derive(Clone)]
+pub struct TransportOpener {
+    factory: Arc<dyn TransportFactory>,
+    target: ConnectTarget,
+    prompts: SessionPrompts,
+}
+
+impl fmt::Debug for TransportOpener {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("TransportOpener")
+            .field("target", &self.target)
+            .finish_non_exhaustive()
+    }
+}
+
+impl TransportOpener {
+    pub(crate) fn new(
+        factory: Arc<dyn TransportFactory>,
+        target: ConnectTarget,
+        prompts: SessionPrompts,
+    ) -> Self {
+        Self {
+            factory,
+            target,
+            prompts,
+        }
+    }
+
+    pub async fn open(&self) -> Result<Box<dyn Transport>, SessionError> {
+        self.factory.open(&self.target, &self.prompts).await
+    }
+}
+
+/// TCP keepalive on direct connections: an idle remote desktop legitimately sends nothing, so
+/// without it a half-open connection (Wi-Fi switch, NAT timeout) is never noticed and reconnect
+/// never starts. About 60 s from the last traffic to the error.
+const KEEPALIVE_IDLE: Duration = Duration::from_secs(30);
+const KEEPALIVE_INTERVAL: Duration = Duration::from_secs(10);
+
+fn set_keepalive(stream: &TcpStream) {
+    let keepalive = socket2::TcpKeepalive::new()
+        .with_time(KEEPALIVE_IDLE)
+        .with_interval(KEEPALIVE_INTERVAL);
+    if let Err(e) = socket2::SockRef::from(stream).set_tcp_keepalive(&keepalive) {
+        tracing::debug!(error = %e, "tcp keepalive not set");
+    }
+}
+
 /// Default factory: TCP with a connect timeout, or the tunnel provider for `Via::Tunnel`.
 pub struct DirectTransportFactory {
     connect_timeout: Duration,
@@ -123,6 +175,7 @@ impl TransportFactory for DirectTransportFactory {
                     .map_err(|e| SessionError::new(DisconnectCode::ConnectFailed, e))?;
                 // Interactive protocols: small writes must not wait for Nagle.
                 let _ = stream.set_nodelay(true);
+                set_keepalive(&stream);
                 Ok(Box::new(stream))
             }
         }

@@ -341,6 +341,28 @@ async fn failed_auth_on_first_connect_ends_without_retry() {
 }
 
 #[tokio::test]
+async fn an_accepted_certificate_is_remembered_even_when_the_login_fails() {
+    // Review M2: the strongest-security memory must not wait for a fully successful connect,
+    // or a later certificate-less offer for this host would not count as a downgrade.
+    let mut cfg = rdp();
+    cfg.trust = trust_script("server-a", RdpSecurity::HybridEx, false);
+    cfg.attempts = vec![Behavior::FailAuth];
+    let mut r = rig(cfg);
+    save_password(&r.h, &r.profile, "wrong");
+    let id = r.open();
+    r.h.answer_prompt(id, PromptResponse::Trust(UserChoice::Accept))
+        .await;
+    let Critical::Disconnected(reason) = r.h.finish(id).await else {
+        panic!("expected disconnect");
+    };
+    assert_eq!(reason.code, DisconnectCode::AuthFailed);
+    assert_eq!(
+        r.h.trust.lookup(&endpoint()).unwrap().strongest,
+        Some(RdpSecurity::HybridEx.level())
+    );
+}
+
+#[tokio::test]
 async fn panic_in_connector_ends_only_that_session() {
     let dir = tempfile::tempdir().unwrap();
     let mut h = Harness::new(dir.path(), HarnessOptions::default());
@@ -392,7 +414,42 @@ async fn close_during_prompt_cancels_the_session_and_its_prompt() {
             .is_err()
     );
     assert_eq!(r.h.transition_names().last(), Some(&"cancelled"));
-    assert!(r.probe.attempts().is_empty(), "connector was never reached");
+    assert!(r.probe.attempts().is_empty(), "no attempt completed");
+}
+
+#[tokio::test]
+async fn trust_is_decided_before_the_password_is_asked_for() {
+    let mut cfg = rdp();
+    cfg.trust = trust_script("server-a", RdpSecurity::HybridEx, false);
+    let mut r = rig(cfg); // no saved password
+    let id = r.open();
+    let first =
+        r.h.answer_prompt(id, PromptResponse::Trust(UserChoice::Accept))
+            .await;
+    assert!(
+        matches!(first.prompt, Prompt::Trust(_)),
+        "{:?}",
+        first.prompt
+    );
+    let second = r.h.answer_prompt(id, creds_response("alice", "pw")).await;
+    assert!(matches!(second.prompt, Prompt::Credentials(_)));
+    r.h.wait_state(id, &SessionState::Connected).await;
+    assert_eq!(r.probe.attempts()[0].password.as_deref(), Some("pw"));
+}
+
+#[tokio::test]
+async fn a_login_without_a_secret_never_touches_the_vault_or_prompts() {
+    let mut cfg = rdp();
+    cfg.needs_credentials = false;
+    let mut r = rig(cfg); // no saved password, and none is needed
+    let id = r.open();
+    let criticals = r.criticals_until_connected(id).await;
+    assert!(criticals.is_empty(), "no prompt expected: {criticals:?}");
+    let attempt = &r.probe.attempts()[0];
+    assert_eq!(
+        (attempt.username.as_str(), attempt.password.as_deref()),
+        ("alice", None)
+    );
 }
 
 fn credentials_prompt(request: &PromptRequest) -> &CredentialsPrompt {

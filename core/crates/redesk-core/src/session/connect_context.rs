@@ -6,13 +6,13 @@ use std::sync::Arc;
 use tokio::sync::broadcast;
 
 use super::cancel::CancelToken;
-use super::credentials::ResolvedCredentials;
+use super::credentials::CredentialSource;
 use super::platform_services::Clipboard;
 use super::session_core::SessionCore;
 use super::state::{SessionError, SessionState};
 use super::system_events::SystemEvent;
 use super::traits::FrameSink;
-use super::transport::{ConnectTarget, Transport};
+use super::transport::{ConnectTarget, Transport, TransportOpener};
 use super::trust_hook::TrustHook;
 use crate::ids::SessionId;
 use crate::profile::Profile;
@@ -85,8 +85,12 @@ pub struct ConnectContext {
     pub profile: Profile,
     /// Real target; `target.server_name` is the TLS / SPN name.
     pub target: ConnectTarget,
-    pub credentials: ResolvedCredentials,
+    /// Lazy: call `resolve` only after the trust check and only when the negotiated security
+    /// sends a secret (VNC `None` and SSH agent auth never resolve).
+    pub credentials: CredentialSource,
     pub transport: Box<dyn Transport>,
+    /// Another connection to the same target, for a negotiation that must start over.
+    pub reopen: TransportOpener,
     /// The async trust check: call after TLS, before CredSSP / credentials.
     pub trust: TrustHook,
     pub prompts: SessionPrompts,

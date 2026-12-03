@@ -118,6 +118,14 @@ pub struct LoopbackConfig {
     /// only: it lets a UI show pixels end to end without a protocol.
     #[serde(default)]
     pub frames_fps: u32,
+    /// Resolve credentials after the trust check (like a password login). `false` models a
+    /// login that needs no secret (VNC `None`, SSH agent): the source is never touched.
+    #[serde(default = "default_true")]
+    pub needs_credentials: bool,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 fn default_width() -> u32 {
@@ -138,6 +146,7 @@ impl LoopbackConfig {
             width: default_width(),
             height: default_height(),
             frames_fps: 0,
+            needs_credentials: true,
         }
     }
 
