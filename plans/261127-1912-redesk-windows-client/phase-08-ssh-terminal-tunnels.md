@@ -150,3 +150,8 @@ Stretch (after 10): `C:\Users\dev\workspace\redesk\core\crates\redesk-ssh\src\sf
 
 ## Next Steps
 - With 06/07 -> phase 10. Terminal snapshot API consumed by 10 a11y peer.
+
+## Carry-over notes (2026-12-02, from P07)
+- **Tunnel e2e (VNC over SSH)**: VNC side ready (P07). Add the VNC case to `tunnel_e2e.rs` now; RDP case waits P06.
+- **VncAuth over tunnel**: accepted without `allow_unencrypted` opt-in (tunnel = encrypted transport). Apply the same rule to RDP tunnels; verify in e2e.
+- **Keepalive**: tunnel sessions rely on SSH keepalive (direct-TCP keepalive does not apply).

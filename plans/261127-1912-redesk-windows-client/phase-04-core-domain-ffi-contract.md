@@ -184,3 +184,7 @@ Create C# tests: `C:\Users\dev\workspace\redesk\apps\windows\tests\Redesk.Ffi.Te
 
 **Design decisions carried over**
 - Credentials lazy (after trust check): P06, P07. ReplaceFileW: P05. Release log clamp: P05. ZWJ/ZWNJ: P10.
+
+## Carry-over notes (2026-12-02, from P07)
+- **Trait stabilization unblocked**: P07 landed (third consumer after RDP and SSH model). Review P07 core additions as candidate trait shapes: `CredentialSource`, `TransportOpener` / `ConnectContext.reopen`, `SessionError::with_message_key`.
+- **Credentials lazy**: done in P07 core. Resolved.

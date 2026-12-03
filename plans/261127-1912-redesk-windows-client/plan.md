@@ -24,7 +24,7 @@ Rust cargo workspace `core/` (IronRDP, own RFB crate, russh, alacritty_terminal)
 | 04 | [Core Domain + FFI API](./phase-04-core-domain-ffi-contract.md) | In Progress (all done except trait stabilization after P07) |
 | 05 | [Windows Platform Foundations + Session Host](./phase-05-windows-platform-session-host.md) | In Progress (implementation done; hardware/lab verification pending) |
 | 06 | [RDP MVP](./phase-06-rdp-mvp.md) | Pending |
-| 07 | [VNC Client](./phase-07-vnc-client.md) | Pending |
+| 07 | [VNC Client](./phase-07-vnc-client.md) | In Progress (code, tests, review done; LIVE: fuzz nightly, idle CPU, de-DE/fr-FR matrix, RealVNC/macOS) |
 | 08 | [SSH Terminal + Tunnels](./phase-08-ssh-terminal-tunnels.md) | Pending |
 | 09 | [RDP Advanced (G2b per track)](./phase-09-rdp-advanced.md) | Pending |
 | 10 | [Windows UX Shell](./phase-10-windows-ux-shell.md) | Pending |
@@ -35,6 +35,8 @@ _Progress 2026-11-30: P01 + P02 In Progress. P01 local proof done; CI never run 
 
 _Progress 2026-12-01: CI green on main (repo public; Q4/Q5 resolved). P03 In Progress: G2a PENDING-LAB, xrdp evidence only (PASS 1, 9, 10; PARTIAL 3, 12; BLOCKED-LAB 2, 4-8, 11, 13). Row-12 deny/audit/ADR 0005 fixes deferred to P06. P04 In Progress: core + FFI + C# tests done, Rust 214 x8 green, 2 review rounds 0 critical; threat-model + schema-registry docs not on disk, trait stabilization after P07. Reports: [G2a](./reports/g2a-ironrdp-capability-results.md), [P04 domain review](../reports/code-reviewer-261201-1030-p04-domain-secrets-trust-review.md), [P04 session/FFI review](../reports/code-reviewer-261201-1030-p04-session-events-ffi-review.md), [tester P03+P04](../reports/tester-261201-1030-p03-p04-test-report.md)._
 
+_Progress 2026-12-02 (P07): code, tests, review done. Lead verification: `cargo test --all-features` 529 pass / 0 fail / 26 ignored; live tigervnc 17/17, golden 4/4; clippy/fmt/deny/audit/vet pass; dotnet 112/112. Core carry-over: lazy credentials (resolves credentials-after-trust), TCP keepalive (all protocols), reopen, message-key overrides. Status In Progress, not Completed: LIVE = fuzz nightly, idle CPU, de-DE/fr-FR matrix, RealVNC/macOS. P04 trait stabilization now unblocked. Report: [P07 phase](./phase-07-vnc-client.md#progress--2026-12-02)._
+
 _Progress 2026-12-01 (P05): implementation done (presenter, input, clipboard, monitors, SystemEvents, panic containment, C# SessionView/PromptDialog/DevQuickConnect). Status In Progress, not Completed: open LIVE items = 4K30 on team laptops, 5-min 1080p60, real TDR, arm64 hardware, grab-by-eye, JP/IME key matrix, KLID hardware, input p95. Q6 resolved. Reviews 0 critical, High/Medium fixed. Report: [P05 phase](./phase-05-windows-platform-session-host.md#progress--2026-12-01)._
 
 ## Milestones <!-- RT#2 -->
@@ -44,7 +46,7 @@ _Progress 2026-12-01 (P05): implementation done (presenter, input, clipboard, mo
 ## Dependencies
 - 01 (lab + perf-HW specs) -> {02 || 03, 04}; 02 -> 05; russh 2-day spike in W2; traits provisional until 07 lands
 - {03 G2a GO, 04, 05} -> 06 -> 09 (each 09 feature starts with its own G2b check)
-- {04, 05} -> {07 || 08}; 08 tunnel e2e waits 06 + 07
+- {04, 05} -> {07 || 08}; 08 tunnel e2e waits 06 + 07 (07 landed 2026-12-02)
 - {06, 07, 08, 10-thin, 12A} -> **v0.1 preview**; **signing gate G-SIGN due at v0.1**
 - v0.1 -> {09, 10-rest}; 10 multimon fullscreen waits 09 multimon API
 - {09, 10, G-SIGN} -> 12B -> **v1.0**; 04 -> 11 portability check (required CI, not a v1.0 dependency); Swift smoke non-blocking
@@ -136,3 +138,8 @@ Propagated to: plan.md, P01, P02, P03, P04, P05, P06, P07, P08, P09, P10, P11 (a
 9. Is RD Gateway (`ironrdp-mstsgu`) a hard v1 requirement? If not, feature-gate it (drops ~43 HTTP crates from must-have tree). Owner: user. (2026-12-01)
 10. Who runs the row-11 H.264 laptop baseline and the 10-min minimized storm (P04)? Owner unassigned. (2026-12-01)
 11. Win11 lab CI job on every push to main blocks runs until a self-hosted runner exists. Gate it behind a repo variable? Owner: E3. (2026-12-01)
+16. ~~Credentials after trust (P06/P07)~~ RESOLVED 2026-12-02: core `CredentialSource` is lazy; `resolve()` runs only after the trust check and only when the security type sends a secret. Trust prompt precedes credentials prompt.
+17. First green nightly `fuzz.yml` run (VNC targets included) not recorded; no libFuzzer on Windows. Owner: E3. (2026-12-02)
+18. VNC idle-CPU harness (gating #2) does not exist. Owner: E3. (2026-12-02)
+19. VNC known limits N2 (per-step deadline) and N5 (trust-memory write failure only logged): accept and document, or fix? Owner: E3, decide before v0.1. (2026-12-02)
+20. ~~`jpeg-encoder` (dev-dep) IJG term.~~ **Resolved 2026-12-02:** `cargo deny` does not see it (dev-dependencies are outside its graph; `cargo deny list` has no `jpeg-encoder`). Test-only JPEG generator, never built into the app. IJG is a permissive attribution license. No `deny.toml` change. Revisit only if dev-deps are ever added to the deny graph.

@@ -152,3 +152,10 @@ Delete: `C:\Users\dev\workspace\redesk\spikes\ironrdp-capability\` (after merge)
 - **Queued input on auto-reconnect**: semantics undecided. Decide: drop vs replay. Input never sent to disconnected sessions (P05 rule).
 - **Remote size cap**: presenter caps each axis at 8192 (`MAX_DIMENSION`). No total-pixel cap. Set policy for hostile servers (e.g. max total pixels).
 - **Clipboard**: `Clipboard::on_local_change` + `for_session` now available for connectors. Use for text clipboard.
+
+## Carry-over notes (2026-12-02, from P07)
+- **Credentials lazy**: resolved. Core `CredentialSource` (P07). Call `resolve()` only after trust and only when CredSSP needs a secret. Reuse, do not re-implement.
+- **Reopen for negotiation fallback**: `TransportOpener` / `ConnectContext.reopen` exists (VeNCrypt restart). Use if RDP needs reconnect-on-fallback.
+- **Message-key overrides**: `SessionError::with_message_key` available for `disconnect.rdp.*` keys.
+- **TCP keepalive**: already set on direct TCP in core (30 s idle / 10 s interval). No RDP work needed. Tunnels rely on SSH keepalive.
+- **Queued input on reconnect**: P07 chose drop (`discard_stale`). Align RDP.

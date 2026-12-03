@@ -151,3 +151,8 @@ Create docs: `C:\Users\dev\workspace\redesk\docs\reference\design-guidelines.md`
 - **Fullscreen toggle UI**: `SetFullscreen` exists in core, no UI caller. Build toggle here.
 - **Remote cursor**: WinUI `ProtectedCursor` cannot hide cursor. Use software overlay + `ShowCursor` (`Interop/LocalCursor.cs`). Keep.
 - **Multimon fullscreen**: waits P09 multimon API (cut list item 7, protected).
+
+## Carry-over notes (2026-12-02, from P07)
+- **VNC profile editor**: fields for preset, auth, allow_unencrypted, shared, dynamic_resize (FFI already carries them) + warning badge when unencrypted.
+- **Disconnect text**: `disconnect.vnc.*` keys (unencrypted_refused, anon_tls_unsupported, auth_stripped, plain_refused) already have UI text in `MessageKeys.cs`. Keep them in any localization pass.
+- **Tunnel hint**: policy messages suggest an SSH tunnel; one-click "use SSH tunnel" action still open.

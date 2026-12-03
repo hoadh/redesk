@@ -10,7 +10,7 @@
 
 ## Overview
 - Priority: P1
-- Status: Pending
+- Status: In Progress (code, tests, review done; open items = LIVE only)
 - Effort: ~4 wk, E3 W5-W8. Blocked by 04, 05. Parallel with 06, 08. Part of v0.1 preview. Its landing is the point where P04 traits get stabilized (third consumer after RDP + SSH model). <!-- RT#3 RT#2 -->
 - Cut-list item 5: VeNCrypt X509 + Extended Clipboard are built last within this phase, so they can be cut without touching the rest. <!-- RT#4 --> <!-- Updated: Validation Session 1 - cut order renumbered -->
 - Pure-Rust, portable, clean-room RFB client in `redesk-vnc`: handshake 3.3/3.7/3.8; security None, VNC (DES), VeNCrypt X509*; encodings Raw, CopyRect, Hextile, ZRLE, Tight (JPEG via permissive decoder); pseudo Cursor, DesktopSize, ExtendedDesktopSize, LastRect, Extended Clipboard, QEMU Extended Key (S). Heavily fuzzed.
@@ -83,18 +83,18 @@ Modify (conditional): `C:\Users\dev\workspace\redesk\NOTICE` (only if vnc-rs cod
 15. Bench decode throughput; manual tests vs TigerVNC, x11vnc, (optional lab) RealVNC Server free tier, macOS Screen Sharing in VncAuth mode (ARD auth = macOS phase).
 
 ## Todo List
-- [ ] vnc-rs license decision recorded
-- [ ] limits + handshake + security (None/VncAuth/VeNCrypt X509*)
-- [ ] trust hook for X509
-- [ ] pixel format + presets table
-- [ ] Raw/CopyRect/DesktopSize/ExtendedDesktopSize
-- [ ] Hextile, ZRLE, Tight(+JPEG), Cursor, LastRect
-- [ ] keysym + pointer input (+QEMU ext key)
-- [ ] clipboard legacy + extended
-- [ ] session loop + reconnect + view-only
-- [ ] tests: unit, recorded, golden, integration matrix
-- [ ] fuzz targets + corpus
-- [ ] bench + perf numbers; docs
+- [x] vnc-rs license decision recorded (no vnc-rs code borrowed; no NOTICE entry; decision in `docs/explanation/vnc-session.md`)
+- [x] limits + handshake + security (None/VncAuth/VeNCrypt X509*) (3.3/3.7/3.8; scripted handshake tests; VeNCrypt 0.2 ack; 2 review rounds)
+- [x] trust hook for X509 (capture-only verifier; chain check in `spawn_blocking` before trust decision; creds after trust; live X509 tests)
+- [x] pixel format + presets table (`quality_presets_table` test)
+- [x] Raw/CopyRect/DesktopSize/ExtendedDesktopSize (golden Raw hash; 20 resizes < 1 s live)
+- [x] Hextile, ZRLE, Tight(+JPEG), Cursor, LastRect (golden exact; JPEG >= 35 dB; decoder round-trip; corpus smoke)
+- [x] keysym + pointer input (+QEMU ext key) (keysym + input_mapper tests; de-DE/fr-FR matrix is LIVE)
+- [x] clipboard legacy + extended (UTF-8 Extended Clipboard; Request/Peek only after our Notify)
+- [x] session loop + reconnect + view-only (4 view-only unit tests; 20 s step deadlines; core reconnect policy)
+- [x] tests: unit, recorded, golden, integration matrix (tigervnc live 17/17; golden 4/4; 4 recorded fixtures)
+- [x] fuzz targets + corpus (7 targets compile; seeds under `fuzz/corpus/`; libFuzzer run is LIVE)
+- [x] bench + perf numbers; docs (bench observational; `docs/explanation/vnc-session.md`; idle CPU is LIVE)
 
 ## Success Criteria
 - Golden frames: per forced encoding (Raw, CopyRect, Hextile, ZRLE, Tight JPEG/lossless) client fb hash == expected vs TigerVNC docker (lossless) or PSNR >= 35 dB (JPEG).
@@ -132,3 +132,22 @@ Modify (conditional): `C:\Users\dev\workspace\redesk\NOTICE` (only if vnc-rs cod
 - **Queued input on auto-reconnect**: same open semantics as P06 (drop vs replay). Align both connectors.
 - **Remote size cap**: per-axis 8192 in presenter; no total-pixel cap. Apply same policy as P06.
 - **Clipboard**: `on_local_change` available now. Focus-only announce applies to VNC cut text.
+
+## Progress — 2026-12-02
+- **Delivered**: `redesk-vnc` client (handshake; None, VncAuth, VeNCrypt X509None/X509Vnc/X509Plain; Raw, CopyRect, Hextile, ZRLE, Tight+JPEG, Cursor, DesktopSize, ExtendedDesktopSize, LastRect; Extended Clipboard; QEMU ext key). `redesk-ffi` registers `VncConnector` for real cores. Docker VNC matrix (8 variants). Fuzz crate (7 targets). Docs.
+- **Core changes (shared with all protocols)**: lazy `CredentialSource` (resolve only after trust, only if security sends a secret); `trust::decide_security_only` for None/VncAuth downgrade checks; `TransportOpener` + `ConnectContext.reopen` (VeNCrypt restart); TCP keepalive 30 s idle / 10 s interval on direct TCP (review M7, all protocols); `SessionError::with_message_key`; early security commit after accepted cert; `VncSettings` + FFI fields (preset, auth, allow_unencrypted, shared, dynamic_resize).
+- **Platform**: monitors test accepts `WinDisc` (disconnected session).
+- **Verification (lead, 2026-12-02)**: `cargo test --all-features` 529 pass / 0 fail / 26 ignored. Live `tigervnc_integration` 17/17; `golden_frames` 4/4. clippy `-D warnings`, fmt, cargo deny/audit/vet pass. dotnet build x64 0 warnings; dotnet tests 112/112.
+- **Review**: code-reviewer 2026-12-02 round 2 = 9/10. All H/M and L1-L8 fixed. Fix pass also fixed N1 (UI strings for `disconnect.vnc.*`), N3 (wheel remainder clamped per axis), N4 (only clean EOF after credentials = AuthFailed; resets = network error). Open Low: N2 (deadline is per step, not per handshake), N5 (failed trust-memory write only logged; downgrade protection lost for that host). Record both as known limits in `docs/explanation/vnc-session.md`, or fix.
+- **Flaky test fixed**: `wrong_vnc_password_is_auth_failed_and_not_retried` (6/10 failures). Causes: failed SecurityResult now always AuthFailed; TigerVNC login blacklist handled in fixture.
+- **Bench (observational, 1080p, single thread, dev laptop)**: ZRLE desktop 174 fps; Tight copy 132 fps; Tight fill 656 fps; ZRLE noise/smooth 34-35 fps (worst case). >= 60 fps met for desktop-like content only. Team-laptop numbers still to record.
+- **Fuzz**: `cargo-fuzz` cannot link on Windows MSVC (LNK1561). Local substitute `tests/corpus_smoke.rs` (about 1.2M mutated decodes, no panic/hang/OOM). Real run = nightly `.github/workflows/fuzz.yml` (cron 02:17 daily, pinned nightly, cargo-fuzz 0.13.2, 10 min/target). No green run recorded yet.
+- **P05 carry-over resolved**: numpad -> KP digit keysyms (server applies NumLock); Pause -> XF Pause / QEMU 0xC6; X2 mouse button not sent; queued input dropped on reconnect (driver `discard_stale`, same as loopback); size cap 8192 per axis, no total-pixel cap (same as P05).
+- **Scope**: no scope cut. Cut-list item 5 (VeNCrypt X509, Extended Clipboard) built, not cut.
+- **Status**: In Progress, not Completed. Open LIVE items below.
+
+## Pending Live Verification
+- [ ] LIVE: nightly libFuzzer, 7 targets x 10 min, zero open crashes on Linux CI (`fuzz.yml`). Record run URL, UTC time, crash count. Owner: E3.
+- [ ] LIVE: idle CPU <= 1% against static TigerVNC for ~60 s (gating #2, shared with RDP). No harness yet. Owner: E3.
+- [ ] LIVE: de-DE AltGr (`@`, `{`, `}`) and fr-FR dead-key matrix on a real remote. Owner: E3 + user (layout access).
+- [ ] LIVE: manual pass vs RealVNC Server free tier and macOS Screen Sharing (VncAuth). macOS part belongs to P11. Owner: E3.
