@@ -85,6 +85,19 @@ Crate names: kebab-case. Module files: snake_case (e.g. `render_thread.rs`).
 
 `RenderThread::stop` (legacy diagnostics presenter) waits at most `STOP_TIMEOUT`, then detaches the thread.
 
+## Conventions added in Phase 07
+
+| Rule | Why | Where |
+|---|---|---|
+| Every decoder module, `framebuffer.rs` and `zlib_stream.rs` start with `#![deny(clippy::unwrap_used, clippy::indexing_slicing)]`. Use checked access and return an error. | A panic or out-of-range index on server data is a remote crash. | `redesk-vnc/src/encodings/*.rs`, `framebuffer.rs`, `zlib_stream.rs` |
+| Every length read from the wire is checked against `Limits` before any allocation. A violation is fatal for the session. | Zlib streams cannot resync, and a size field is the usual memory-exhaustion path. | `redesk-vnc/src/limits.rs` |
+| Each fuzz target has a seed corpus under `fuzz/corpus/`, checked in. Every crash found gets a fixture. | Seeds keep coverage from restarting at zero. The root `.gitignore` ignores `**/fuzz/corpus/` and re-includes the VNC corpus. | `.gitignore`; `core/crates/redesk-vnc/fuzz/` |
+| Wrap each network wait in the handshake with `stream::within`. Never wrap a trust check, a credential prompt or a tunnel open. | Prompts take user time. A deadline on them fails the connect. | `redesk-vnc/src/stream.rs` |
+| No secret leaves the core before `TrustHook` returns `Proceed`. Types without a secret never resolve credentials. | Blocks a password from reaching a host the user has not trusted. | `redesk-vnc/src/security/mod.rs`; `redesk-core/src/session/credentials.rs` |
+| Password, DES key and clipboard text use `zeroize::Zeroizing` (or `Zeroize` on drop). | Keeps secrets out of freed memory. | `vencrypt.rs`, `vnc_des.rs`, `session.rs` |
+| Scripted in-process servers (`tokio::io::duplex`, in-process rustls) cover the state machine. Protocol evidence comes from the live TigerVNC and x11vnc containers. | Scripted servers are unit doubles. They do not prove server behaviour. | `redesk-vnc/tests/`; [run VNC integration tests](../how-to/run-vnc-integration-tests.md) |
+| Live tests are `#[ignore]` and run only with `REDESK_TEST_SERVERS=1`. The VNC fixture disables TigerVNC's login blacklist, because the tests fail logins on purpose. | Keeps `cargo test` offline by default. | `redesk-vnc/tests/live/mod.rs`; `tests/servers/vnc/entrypoint.sh` |
+
 ## Security
 
 - No secrets on disk or in logs. Credentials go to Credential Manager (ADR 0004).

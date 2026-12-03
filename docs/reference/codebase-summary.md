@@ -1,6 +1,6 @@
 # Codebase summary
 
-**Type:** Reference. **Snapshot:** 2026-12-01 (Phase 03 spike, Phase 04 core and FFI, Phase 05 platform code). Line counts are source files only, excluding generated code, `bin/`, and `obj/`. Checked against the source tree.
+**Type:** Reference. **Snapshot:** 2026-12-02 (Phase 03 spike, Phase 04 core and FFI, Phase 05 platform code, Phase 07 VNC). Line counts: `.rs` files under `src/` (recursive) and `tests/`, measured 2026-12-02. Generated code, `bin/`, and `obj/` excluded.
 
 ## Top level
 
@@ -10,7 +10,7 @@
 | `apps/windows/` | WinUI 3 app (`src/Redesk.App`), bindings project (`src/Redesk.Core.Bindings`), tests, `Redesk.slnx`, `BannedSymbols.txt`, `build/GenerateBindings.targets` |
 | `apps/macos/` | Placeholder README (later fork) |
 | `spikes/ironrdp-capability/` | Phase 03 IronRDP capability harness. Throwaway; standalone Cargo project. See [architecture](../explanation/architecture.md#spike-location). |
-| `tests/servers/` | Docker test servers: RDP (xrdp), VNC, SSH. Test-only credentials. |
+| `tests/servers/` | Docker test servers: RDP (xrdp), VNC (TigerVNC, x11vnc, test CA), SSH. Test-only credentials. |
 | `tools/` | `install-uniffi-bindgen-cs.ps1`; `ci/` helpers (`awslc-proof/`, `setup.d/`, `list-fuzz-targets.sh`, NuGet license lists) |
 | `.github/workflows/` | `ci.yml`, `fuzz.yml` |
 | `docs/` | This documentation (Diataxis) |
@@ -20,16 +20,35 @@
 
 | Crate | State | Lines | Depends on |
 |---|---|---|---|
-| `redesk-core` | Built: domain, profiles, trust, prompts, session manager, event bus, logging, settings | 9,082 (src) + 3,390 (tests) | `redesk-secrets` |
-| `redesk-secrets` | Built: `Secret<T>`, host-bound keys, Credential Manager store, memory store | 825 | none |
-| `redesk-ffi` | Built: uniffi 0.32 API (`CoreApi` through `EventsApi`), native shell (`shell/`, P05), diagnostics feature | 3,989 (src, of which `shell/` + `platform_wiring.rs` = 1,517) + 572 (tests) | all crates below |
-| `platform-windows` | Built (P05): presenter, input, clipboard, system events, services, minidump, panic containment | 9,056 (src) + 2,864 (tests) + 123 (`build.rs`, shader) | `redesk-core` |
+| `redesk-core` | Built: domain, profiles, trust, prompts, session manager, event bus, logging, settings | 9,711 (src) + 3,545 (tests) | `redesk-secrets` |
+| `redesk-secrets` | Built: `Secret<T>`, host-bound keys, Credential Manager store, memory store | 825 (src) + 168 (tests) | none |
+| `redesk-ffi` | Built: uniffi 0.32 API (`CoreApi` through `EventsApi`), native shell (`shell/`, P05), diagnostics feature, VNC connector registered for real cores (P07) | 5,950 (src) + 641 (tests) | all crates below |
+| `platform-windows` | Built (P05): presenter, input, clipboard, system events, services, minidump, panic containment | 9,061 (src) + 3,229 (tests) + 123 (`build.rs`, shader) | `redesk-core` |
 | `redesk-rdp` | Stub (P06) | 5 | `redesk-core` |
-| `redesk-vnc` | Stub (P07) | 5 | `redesk-core` |
+| `redesk-vnc` | Built (P07): RFB 3.3/3.7/3.8 client, VNC auth, VeNCrypt X509, 7 decoders, input, clipboard, session loop. Fuzz crate under `fuzz/` (own lockfile, excluded from the workspace). | 7,137 (src) + 3,607 (`tests/`; benches and fuzz harness not counted) | `redesk-core`, `redesk-secrets` |
 | `redesk-ssh` | Stub (P08) | 5 | `redesk-core` |
 | `redesk-term` | Stub (P08) | 5 | `redesk-core` |
 
 Dependency direction: see [architecture](../explanation/architecture.md#crate-dependency-direction).
+
+### `redesk-vnc` source layout (P07)
+
+Path: `core/crates/redesk-vnc/`. Line counts are `src/` unless noted. Layers: [VNC session](../explanation/vnc-session.md#layers).
+
+| Path | Lines | Purpose |
+|---|---|---|
+| `src/session.rs` | 546 | Reader task, main loop, view-only rules, pacing |
+| `src/clipboard.rs` | 546 | Legacy cut text, Extended Clipboard |
+| `src/encodings/` (12 files) | 2,205 | Raw, CopyRect, Hextile, ZRLE, Tight (+ filters, JPEG), Cursor, DesktopSize, LastRect, byte reader |
+| `src/input_mapper.rs`, `src/keysym.rs` | 512, 145 | Input to keysyms, pointer masks, QEMU extended key |
+| `src/security/` (`mod`, `vencrypt`, `tls`, `vnc_des`) | 783 | Policy, VeNCrypt, capturing TLS verifier, VNC DES |
+| `src/handshake.rs`, `src/connector.rs`, `src/stream.rs` | 254, 220, 106 | Version and restart, `VncConnector`, per-step deadlines |
+| `src/framebuffer.rs`, `src/zlib_stream.rs`, `src/limits.rs` | 427, 273, 39 | Canvas, bounded inflate, caps |
+| `src/quality_presets.rs`, `src/init.rs`, `src/error_map.rs`, `src/wire.rs` | 191, 51, 179, 103 | Presets table, ClientInit and ServerInit, error mapping, wire helpers |
+| `fuzz/fuzz_targets/` (7), `fuzz/corpus/` | | Targets and checked-in seed corpora |
+| `tests/` (9 files plus `live/`, `support/`, `fixtures/`) | 3,607 | Scripted, recorded, golden, live and table tests |
+
+`session.rs`, `clipboard.rs`, `input_mapper.rs` and `encodings/tight.rs` are above the 500-line guideline in [code standards](./code-standards.md#files-and-prs) (546, 546, 512, 520). Split them in a later change.
 
 ### `platform-windows` source layout (P05)
 
@@ -162,7 +181,7 @@ Tests:
 | `tools/ci/setup.d/10-enable-rdp-nla-test-user.ps1` | Win11 runner prerequisite check |
 | `tests/servers/compose.yml` | Includes the RDP, VNC, and SSH compose files |
 
-Test server host ports (loopback only): RDP `13389`, SSH `12222`, VNC `15900`-`15902`.
+Test server host ports (loopback only): RDP `13389`, SSH `12222`, VNC `15900`-`15908` (nine variants, see [run VNC integration tests](../how-to/run-vnc-integration-tests.md#servers-and-ports)).
 
 Commands used by CI and the how-tos: `cargo test --workspace --all-features` (from `core/`) and `dotnet test --solution Redesk.slnx -c Debug -p:Platform=x64` (from `apps/windows/`). See [build from source](../how-to/build-from-source.md).
 
@@ -170,7 +189,7 @@ Commands used by CI and the how-tos: `cargo test --workspace --all-features` (fr
 
 | Item | Phase |
 |---|---|
-| Protocol connectors and transports (RDP, VNC, SSH, terminal) | P06-P08 |
+| RDP and SSH connectors and transports, terminal (VNC is built in P07) | P06, P08 |
 | Protocol clipboard exchange, file clipboard, file dialogs, `.rdp` import, trusted-hosts page | P09, P10 |
 | Win11 lab build-out | P01 (see [lab how-to](../how-to/set-up-windows-test-lab.md)) |
 | Installer, updater, signing | P12 |

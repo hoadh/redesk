@@ -1,6 +1,6 @@
 # Threat model
 
-**Type:** Explanation. **Snapshot:** 2026-12-01 (Phase 05 code; hardware verification pending). **Scope:** `redesk-core`, `redesk-secrets`, `redesk-ffi`, `platform-windows`, and the C# glue that calls them.
+**Type:** Explanation. **Snapshot:** 2026-12-02 (Phase 05 code, Phase 07 VNC code; hardware and live checks pending). **Scope:** `redesk-core`, `redesk-secrets`, `redesk-ffi`, `platform-windows`, and the C# glue that calls them.
 
 This page explains why the code is built the way it is. It does not list steps. Use it to judge a change: if a change weakens a control below, it needs a decision record.
 
@@ -13,7 +13,7 @@ This page explains why the code is built the way it is. It does not list steps. 
 | **Planned (Pxx)** | Decided in the plan. Phase Pxx builds it. No code yet. |
 | **Open** | No decision yet. Needs a user or product call. |
 
-Protocol connectors (RDP, VNC, SSH) are stubs in Phase 04. Every control that needs a live server is **Partial** or **Planned**.
+The VNC connector is built (P07). RDP and SSH connectors are still stubs. For RDP and SSH, every control that needs a live server is **Partial** or **Planned**. VNC controls are in section 3.9.
 
 Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), the P04 code review (2026-12-01), and the G2a spike report.
 
@@ -55,10 +55,10 @@ Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), 
 | ID | Threat | Control | Status | Where |
 |---|---|---|---|---|
 | T1 | **Phishing via imported `.rdp`.** An attacker host with a CA-valid certificate gets credentials without a prompt. | Never-seen endpoints with a valid chain still need a one-time first-connect confirmation (`ConfirmFirstConnect`). Imported gateway, alternate shell, RemoteApp, and redirections are off by default. | Partial. Confirmation logic: **Implemented**. Import UI and "imports default off": **Planned (P06, P10)**. | `trust/trust_decision.rs` row 5; `session/trust_hook.rs` |
-| T2 | **MITM on first contact** with a rogue CA. | The dialog shows the full SHA-256 fingerprint. Accept pins only what the user saw. | Implemented (core). Connector wiring: Planned (P06). | `trust_decision.rs`; `prompt/types.rs` |
+| T2 | **MITM on first contact** with a rogue CA. | The dialog shows the full SHA-256 fingerprint. Accept pins only what the user saw. | Implemented (core). VNC connector wiring: Implemented (P07). RDP connector wiring: Planned (P06). | `trust_decision.rs`; `prompt/types.rs` |
 | T3 | **MITM after pinning.** A new certificate or host key appears. | Pinned fingerprint wins over the chain. A different fingerprint gives `Changed`, which blocks. Only a `Replace` token (second step) continues. Plain `Accept` cannot replace a pin. | Implemented | `decide` rows 1-3; `resolve`; `TrustStore::replace_pin` (stale check) |
 | T4 | **Chain check before pin check.** A valid chain hides a changed key, or a self-signed pin is rejected. | Pin is checked first. A matching pin trusts even an invalid chain (self-signed RDP). A differing pin blocks even with a valid chain. | Implemented in the decision table. Spike proved the hook order on the wire (P03 row 1). | `trust_decision.rs` precedence notes |
-| T5 | **Downgrade.** An attacker strips NLA or TLS so the client connects with weaker security. | Per-endpoint strongest-security memory. A weaker level than the stored one gives `Downgrade`, which blocks and needs `Replace`. Levels of different protocols fail closed. The security level is recorded only after a successful connection. | Implemented (core). NLA-only request bits and refusal of weak modes: **Partial** (spike verified offline; live NLA in lab). | `security_memory.rs`; `TrustHook::commit_security`; spike row 2 |
+| T5 | **Downgrade.** An attacker strips NLA or TLS so the client connects with weaker security. | Per-endpoint strongest-security memory. A weaker level than the stored one gives `Downgrade`, which blocks and needs `Replace`. Levels of different protocols fail closed. The level is recorded when a certificate passes trust, and again after a successful connection. | Implemented (core). VNC: both paths (P07). NLA-only request bits and refusal of weak modes for RDP: **Partial** (spike verified offline; live NLA in lab). | `security_memory.rs`; `TrustHook::check`, `TrustHook::commit_security`; spike row 2 |
 | T6 | **Downgrade on first contact.** No stored level exists yet, so nothing to compare. | None. The first successful connection sets the baseline. | **Residual** (see section 5) | `decide` rule 4-7 |
 | T7 | **Changed-key or downgrade approved in one click.** | The two blocking reasons never share a dialog step. `Changed` outranks `Downgrade`. After a pin replace, the next attempt shows the downgrade, if any. | Implemented | `trust_decision.rs` precedence notes |
 | T8 | **Stale approval applied later.** A user approves an old decision after the store changed. | `ReplaceToken` binds endpoint and both sides of the change. The store re-checks the stored value and returns `Conflict` when it moved. | Implemented | `TrustStore::replace_pin`, `accept_downgrade` |
@@ -86,7 +86,7 @@ Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), 
 | T20 | **Saved password replayed to a changed endpoint.** A user edits the host, port, or user. | Vault key = profile id + field + host binding (SHA-256 of host, port, and user, length-framed, 16 hex chars). Editing any of the three drops secrets saved for the old endpoint. A new endpoint prompts again (`BindingChanged`). Delete cascades. | Implemented | `redesk-secrets/src/secret_key.rs`; `session/profile_service.rs` |
 | T21 | **Stale vault entries pile up.** | `save_bound` writes first, then deletes other bindings for the same profile and field, under one lock. A failed cleanup returns `StaleCleanupFailed`, and the save still counts. | Implemented | `credential_manager_store.rs` `save_bound` |
 | T22 | **Lost writes in the vault.** Concurrent `CredWriteW` and `CredDeleteW` in one process lose data. | Every credential call runs under one process-wide lock. Cross-process races are out of scope. A single-instance mutex is planned (P10). | Implemented | `credential_manager_store.rs` `VAULT_LOCK` |
-| T23 | **Password typed before the host is trusted.** The user types a password for an unknown host, then sees the trust prompt. | Credentials are resolved (vault or prompt) before the transport opens. They are **sent** only after the trust decision. Order changes are a plan item. | **Open** (section 5, Q2). The send-after-trust rule is **Implemented** in the driver. | `session/driver.rs` `attempt`; `session/credentials.rs` |
+| T23 | **Password typed before the host is trusted.** The user types a password for an unknown host, then sees the trust prompt. | Credentials are resolved lazily: only after the trust decision, and only when the negotiated type sends a secret. VNC uses this since P07. Credentials are **sent** only after trust. RDP and SSH connectors must use the same rule. | **Implemented** for VNC (P07). **Open** for RDP and SSH (section 5, Q2). | `session/credentials.rs` `CredentialSource`; `session/connect_context.rs`; `redesk-vnc/src/security/mod.rs` |
 
 ### 3.4 Username and metadata before trust
 
@@ -140,13 +140,32 @@ Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), 
 | T39 | **Update tampered on the way to the user.** | Planned: Authenticode with a pinned publisher, minisign-signed manifest with the key off GitHub, apply on exit. | **Planned (P12)** | red-team #6 |
 | T40 | **Vulnerable or unmaintained dependency.** | `cargo deny`, `cargo audit`, `cargo vet` in CI. The G2a spike found RUSTSEC-2023-0071 in the must-have set. | Partial. The ignore and license exception are **Pending (P06)**, see ADR 0005. | `core/deny.toml`; `core/.cargo/audit.toml` |
 
+### 3.9 VNC protocol (P07)
+
+Details of the policy and the order of checks: [VNC session](./vnc-session.md).
+
+| ID | Threat | Control | Status | Where |
+|---|---|---|---|---|
+| T46 | **Downgrade from VeNCrypt X509 to VNC auth or None**, also through the VeNCrypt restart. | Security memory is raised once a certificate passes trust. Types without a certificate go through `decide_security_only`: a weaker level is a `Downgrade`. The restart runs before any trust call, so this check still applies. | Implemented. First contact: R1. | `trust/trust_decision.rs`; `session/trust_hook.rs`; `redesk-vnc/src/handshake.rs` |
+| T47 | **Anonymous TLS** (TLSNone, TLSVnc, TLSPlain). The server is not authenticated. | Refused. rustls has no anonymous key exchange, so the client does not complete these. Key `disconnect.vnc.anon_tls_unsupported`. | Implemented | `redesk-vnc/src/security/vencrypt.rs` |
+| T48 | **Password without TLS** (VNC auth). The DES response can be attacked offline. | Refused unless the path is an SSH tunnel or the profile sets `allow_unencrypted`. The password is sent only after the trust check. | Implemented. DES: R17. | `redesk-vnc/src/security/mod.rs`; `security/vnc_des.rs` |
+| T49 | **Authentication stripped.** Server offers None (or X509None) to a password profile. | Abort, unless `auth = "none"`. Key `disconnect.vnc.auth_stripped`. | Implemented | `security/mod.rs`; `security/vencrypt.rs` |
+| T50 | **Cleartext password** (VeNCrypt Plain, 256). | Refused. Key `disconnect.vnc.plain_refused`. | Implemented | `security/vencrypt.rs` |
+| T51 | **Credentials before trust** (VNC). | Lazy credentials: resolved after the trust decision, and only for types that send a secret. None never resolves them. | Implemented | `session/credentials.rs`; `security/mod.rs` |
+| T52 | **Hostile server frames.** Bad lengths, zip bombs, oversized rectangles, decoder panics. | Each length is checked before allocation. Size caps in `Limits`. zlib output is bounded and trimmed. Decoders deny `unwrap` and indexing. JPEG panics are caught. Every decode error ends the session. | Implemented (unit tests; corpus mutation smoke test, 60,000 mutations per seed in release, no crash). Coverage-guided fuzzing: nightly job, first run pending: R21. | `redesk-vnc/src/encodings/`; `zlib_stream.rs`; `framebuffer.rs`; `redesk-vnc/fuzz/` |
+| T53 | **Server stalls the handshake** (tarpit, half-dead server). | 20 s deadline per network step. Trust and credential prompts are outside it. Chain validation runs on `spawn_blocking`. | Implemented. A slow drip can extend the total time: R18. | `redesk-vnc/src/stream.rs`; `security/tls.rs` |
+| T54 | **Clipboard moves without the user.** | Local text is announced only on the platform change signal (focus rule). The server may read it only after our `Notify`. Clipboard off: extension not negotiated. View-only: no push. Size caps. | Implemented | `redesk-vnc/src/clipboard.rs`; `session.rs` |
+| T55 | **Input or resize from a view-only session.** | Dropped in the connector: input, actions, `SetDesktopSize`, clipboard push. | Implemented | `redesk-vnc/src/session.rs` |
+| T56 | **Secret kept in memory after use** (VNC). | Zeroized: X509Plain message, DES key, clipboard text. | Implemented. .NET copies: R7. | `security/vencrypt.rs`; `security/vnc_des.rs`; `session.rs` |
+| T57 | **Dead link goes unnoticed** (no traffic from an idle server). | TCP keepalive, 30 s idle, 10 s interval, on direct TCP. | Implemented. SSH tunnels use SSH keepalive. | `redesk-core/src/session/transport.rs` |
+
 ---
 
 ## 4. Planned controls not yet built
 
 | Control | Phase | Threat |
 |---|---|---|
-| Connector wiring: pin before CredSSP, NLA-only request bits, refusal of weak modes | P06 (RDP), P07 (VNC), P08 (SSH) | T2, T4, T5 |
+| Connector wiring: pin before CredSSP, NLA-only request bits, refusal of weak modes | P06 (RDP), P08 (SSH). VNC done in P07 (section 3.9). | T2, T4, T5 |
 | Imported `.rdp` files: gateway, alternate shell, RemoteApp, redirections default off | P06, P10 | T1, B4 |
 | Gateway: two-pass TLS probe, async decision, pinned-only reconnect; default `connect` banned | P09 | T1, T5 |
 | File clipboard off, remote file name sanitizing | P09 | T25 |
@@ -179,13 +198,18 @@ Source for decisions: red-team adjudication (2026-11-27, finding numbers `#n`), 
 | R13 | Minidump stacks can hold short-lived locals. `MiniDumpWriteDump` runs in the crashing process, has no timeout, and can hang (not measured). | Opt-in and local. A hang blocks the crash path only. | P05 design, `minidump.rs` |
 | R15 | Clipboard shutdown test checks immediate text only. Delayed formats are not asserted. | All formats are rendered now, so none should exist. Test gap. | P05 tester report |
 | R16 | Stuck modifiers on the remote side after window deactivation (Alt+Tab, Win) or a stale LL swallow bit. | Fixed in code (window deactivation releases focus and held keys; swallow bits cleared on pass-through and grab off). Not yet verified by hand on a live session. | P05 reviews |
+| R17 | VNC auth uses DES with a 56-bit key, and the protocol cuts passwords to 8 bytes. | Legacy protocol. Sent only through an SSH tunnel or with `allow_unencrypted`. | P07 (RFC 6143) |
+| R18 | A server that sends slowly can extend the handshake, because the 20 s deadline applies per step. | A silent server times out. A hostile drip needs a hostile server. Fix: one budget for the network part. | P07 review N2 |
+| R19 | A clean close (EOF) right after the VNC password, before any SecurityResult, is treated as `AuthFailed` (not retried). Resets and aborts stay network errors (retryable). | A server that closes cleanly for another reason at that moment is reported as a failed login. | P07 review N4 (narrowed in the fix pass) |
+| R20 | If writing the security memory fails, only a log line is written. | Downgrade protection for that host is off until a later write succeeds. Failing the connect on a store error was judged worse. | P07 review N5 |
+| R21 | Fuzzing: the nightly libFuzzer job (10 min per target, 7 targets) has no result yet. | Seed corpora and the mutation smoke test pass. Zero open crashes is an open exit criterion of P07. | P07 test report |
 
 ### 5.2 Open questions
 
 | # | Question | Who decides | Affects |
 |---|---|---|---|
 | Q1 | Default for the X.224 user-name cookie: suppress for tunneled or untrusted hosts? | Product | T24 |
-| Q2 | Ask for a password before or after the trust check? Current code asks first, sends after. | Product and P06 design | T23 |
+| Q2 | Ask for a password before or after the trust check? VNC asks for trust first, then credentials. RDP and SSH: open. | Product and P06 and P08 design | T23 |
 | Q3 | Is RD Gateway a v1 requirement? If not, keep it behind a feature and the HTTP stack out of the tree. | Product | T38 |
 | Q4 | Final roaming placement of `profiles\` and `trusted-certs.toml`. Roaming raises the cost of R4 and T35. | Product | T35, T32 |
 | Q5 | Does Windows `GetAddrInfoW` map Unicode format characters after IDNA mapping? Decides whether the profile validation also affects connection targets. | P06 test | Profile validation |

@@ -31,6 +31,23 @@ Observational metrics (recorded, not gating): frame latency, input latency, work
 
 If a threshold fails on the team's hardware, change it only with the user's decision. Record the old value, the new value, and the reason in [roadmap](../project/roadmap.md).
 
+## VNC decode throughput (observational)
+
+Release build, one 1920x1080 full frame, one thread, synthetic content (`core/crates/redesk-vnc/benches/decode_throughput.rs`). Measured on the dev laptop 2026-12-02, not on the team reference hardware. Not a gate. Idle CPU (gate 2) is not measured yet.
+
+| Content | Encoding | ms/frame | fps |
+|---|---|---|---|
+| Desktop-like | ZRLE | 5.5-5.8 | 174-183 |
+| Desktop-like | Tight copy | 6.8 | 148 |
+| Smooth gradient | Tight | 19.8-21.1 | 47-50 |
+| Smooth (6 MB inflate) | ZRLE | 27.5-28.4 | 35-36 |
+| Noise (worst case) | ZRLE | 27.7 | 36 |
+| Palette (8 colours) | Tight | 9.1 | 110 |
+| Solid fill | Tight | 1.4 | 699 |
+| JPEG q80 | Tight | 9.5 | 106 |
+
+Typical desktop content clears 60 fps. Full-frame noise does not; inflate speed sets that limit. Context: [VNC session](../explanation/vnc-session.md).
+
 ## Related
 
 [Roadmap](../project/roadmap.md), [ADR 0003](../explanation/decisions/0003-rendering-rust-d3d11-presenter.md)

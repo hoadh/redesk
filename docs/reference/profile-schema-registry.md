@@ -1,6 +1,6 @@
 # Profile schema registry
 
-**Type:** Reference. **Snapshot:** 2026-12-01. **Source:** serde structs in `core/crates/redesk-core/src/` (`profile/model.rs`, `profile/rdp_settings.rs`, `profile/vnc_settings.rs`, `profile/ssh_settings.rs`, `profile/groups.rs`, `settings/app_settings.rs`, `local_state.rs`, `trust/tls_pins.rs`, `trust/fingerprint.rs`, `trust/security_memory.rs`). Rules: `profile/schema.rs`, `profile/store.rs`, `profile/validation.rs`.
+**Type:** Reference. **Snapshot:** 2026-12-02 (`[vnc]` keys of P07). **Source:** serde structs in `core/crates/redesk-core/src/` (`profile/model.rs`, `profile/rdp_settings.rs`, `profile/vnc_settings.rs`, `profile/ssh_settings.rs`, `profile/groups.rs`, `settings/app_settings.rs`, `local_state.rs`, `trust/tls_pins.rs`, `trust/fingerprint.rs`, `trust/security_memory.rs`). Rules: `profile/schema.rs`, `profile/store.rs`, `profile/validation.rs`.
 
 Every field here belongs to the **`redesk-win`** fork (`schema_origin`). A macOS fork (`redesk-mac`) adds its own fields under its own origin. For the design, see [threat model](../explanation/threat-model.md) and [architecture](../explanation/architecture.md).
 
@@ -76,12 +76,21 @@ On load, a missing settings table for the active protocol is filled with default
 
 | Key | Type | Default | Values / range | Descriptor section | Since |
 |---|---|---|---|---|---|
-| `encoding` | enum | `"auto"` | `auto`, `zrle`, `tight`, `raw` | display | 1 |
-| `quality` | integer (u8) | `6` | 0-9 | display | 1 |
-| `compression` | integer (u8) | `6` | 0-9 | display | 1 |
+| `preset` | enum | `"balanced"` | `best`, `balanced`, `low_bandwidth`, `custom` | display | 1 |
+| `encoding` | enum | `"auto"` | `auto`, `zrle`, `tight`, `raw`. Not `auto`: requested first. | display | 1 |
+| `quality` | integer (u8) | `6` | 0-9 (higher = better picture). Used by `preset = "custom"` only. | display | 1 |
+| `compression` | integer (u8) | `6` | 0-9 (higher = smaller, slower). Used by `preset = "custom"` only. | display | 1 |
+| `dynamic_resize` | bool | `true` | Send `SetDesktopSize` on window resize. Needs server ExtendedDesktopSize. | display | 1 |
 | `show_remote_cursor` | bool | `true` | | display | 1 |
+| `auth` | enum | `"password"` | `password`, `none`. `none` accepts security type None. `password` refuses it. | security | 1 |
+| `allow_unencrypted` | bool | `false` | Send a VNC password without TLS (not through an SSH tunnel). The UI shows a warning. | security | 1 |
 | `view_only` | bool | `false` | | input | 1 |
 | `clipboard` | bool | `true` | | input | 1 |
+| `shared` | bool | `true` | RFB ClientInit shared flag: other viewers stay connected | connection | 1 |
+
+Preset values and the encoding lists they request: [VNC session, quality presets](../explanation/vnc-session.md#quality-presets).
+
+The new keys have serde defaults, so a file written before P07 loads with these defaults and no schema bump.
 
 ### `[ssh]` (active when `protocol = "ssh"`)
 

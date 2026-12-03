@@ -8,6 +8,17 @@ No releases yet. Pre-alpha.
 
 ### Added
 
+- **Phase 07, VNC client** (`redesk-vnc`, clean-room RFB 3.3/3.7/3.8):
+  - Security: VNC auth (only through an SSH tunnel or `allow_unencrypted`), VeNCrypt X509 (X509None, X509Vnc, X509Plain), None (only with `auth = "none"`). Anonymous TLS, Plain and password-less servers for password profiles are refused with `disconnect.vnc.*` messages.
+  - VeNCrypt restart: one fallback to VNC auth or None when the server offers no X509 subtype.
+  - Decoders: Raw, CopyRect, Hextile, ZRLE, Tight (fill, JPEG, basic with copy, palette and gradient filters), Cursor, DesktopSize, ExtendedDesktopSize, LastRect. Bounded zlib.
+  - Input (keysyms, AltGr handling, QEMU extended key), view-only, Extended Clipboard (text) and legacy cut text.
+  - Quality presets `best`, `balanced`, `low_bandwidth`, `custom`.
+  - Fuzz: 7 targets with checked-in seed corpora (nightly job not run yet). Live test servers: nine TigerVNC and x11vnc variants (`tests/servers/vnc`).
+  - Core: lazy credentials, connector reopen, TCP keepalive on direct TCP, `SessionError::with_message_key`, security-only trust check (`decide_security_only`).
+  - Profile `[vnc]`: `preset`, `auth`, `allow_unencrypted`, `shared`, `dynamic_resize`.
+  - FFI: `FfiVncSettings` gains the five fields; `FfiVncQualityPreset`, `FfiVncAuthMode`. VNC connector registered for real cores.
+  - Docs: VNC session explanation, run VNC integration tests how-to.
 - **Phase 05, Windows platform and session host** (`platform-windows`, `redesk-ffi` shell, C# app):
   - D3D11 presenter: shared device pool, view epochs, quiesce before detach, canvas with dirty-rect upload, scaling and letterbox shaders precompiled by `build.rs`, software cursor overlay, device-lost recovery, one-restart render supervisor.
   - Input: scancode table, `WH_KEYBOARD_LL` grab path with release hotkey (Ctrl+Alt+Home), pressed-key tracker, text resolution, pointer mapping, wheel accumulation.
@@ -29,6 +40,13 @@ No releases yet. Pre-alpha.
 - **Phase 04, C# tests** (`apps/windows/tests/Redesk.Ffi.Tests`): profile, session, no-secrets-in-records, event delivery under a stalled listener.
 - **Docs:** threat model, profile schema registry, FFI reference, architecture, codebase summary.
 
+### Known issues (P07, checks pending)
+
+- Idle CPU (gate 2, 1 %) is not measured. No harness yet.
+- Keyboard matrix (de-DE AltGr, fr-FR dead keys) is not run on a real remote.
+- Nightly libFuzzer runs have no result yet.
+- Handshake deadline is per step, not per handshake; a slow server can stretch it. Other VNC limits: [VNC session, known limits](../explanation/vnc-session.md#known-limits).
+
 ### Known issues (P05, hardware verification pending)
 
 - Full-frame 4K30 on-time is bimodal on the dev box (85-100 %, target 99 %) while the desktop is in use; 4K with dirty regions meets it. Re-measure on team laptops.
@@ -38,6 +56,8 @@ No releases yet. Pre-alpha.
 
 ### Changed
 
+- Trust: a new or changed certificate is checked before credentials are asked for. The security level is recorded as soon as a certificate passes trust, so a failed login no longer leaves downgrade memory empty.
+- Credentials are resolved lazily and only for security types that send a secret.
 - ADR 0004 (secrets): Proposed to Accepted.
 - ADR 0002 (FFI): added the P04 surface rules.
 - ADR 0005 (license): added the pending P06 dependency changes from the G2a report. Not applied.

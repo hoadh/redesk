@@ -1,7 +1,7 @@
 # Run integration tests
 
 **Goal:** run protocol integration tests against real test servers.
-**Status:** test servers and CI jobs exist. Rust integration tests are not written yet; the commands below are the contract CI uses.
+**Status:** test servers and CI jobs exist. VNC live tests exist (see [run VNC integration tests](./run-vnc-integration-tests.md)). RDP and SSH tests are not written yet. The commands below are the contract CI uses.
 
 ## Linux: test servers (Docker)
 
@@ -33,7 +33,7 @@ Test servers run on Linux only. GitHub Windows runners cannot run Linux containe
 |---|---|---|
 | RDP (xrdp) | `127.0.0.1:13389` | `tests/servers/rdp/compose.yml` |
 | SSH | `127.0.0.1:12222` | `tests/servers/ssh/compose.yml` |
-| VNC | `127.0.0.1:15900`, `15901`, `15902` | `tests/servers/vnc/compose.yml` |
+| VNC | `127.0.0.1:15900`-`15908` (nine variants) | `tests/servers/vnc/compose.yml` |
 
 Credentials in these servers are **test-only**. GPL servers (xrdp, x11vnc) are fixtures only, never linked or shipped (ADR 0005).
 
@@ -66,7 +66,7 @@ Not supported. Use the commands above. CI jobs are defined in `.github/workflows
 | Symptom | Fix |
 |---|---|
 | `--wait` times out | `docker compose ... logs --no-color` and fix the failing service |
-| Ports 13389, 12222, 15900-15902 in use | Stop the conflicting process; ports are fixed in compose files |
+| Ports 13389, 12222, 15900-15908 in use | Stop the conflicting process; ports are fixed in compose files |
 | `REDESK_LAB_*` missing | Lab admin sets machine env vars; see the lab how-to |
 
 ## Related

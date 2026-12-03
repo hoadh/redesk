@@ -63,7 +63,7 @@ Session I/O never waits for event delivery or for the UI (RT#8): see [Events](#e
 |---|---|
 | `FfiProfile` | `Id` (UUID string), `Name`, `Group?`, `Protocol`, `Host`, `Port`, `Username`, `Tunnel?` (SSH profile id), `Tags[]`, `Created`, `Modified` (Unix s, owned by the store), `Rdp?`, `Vnc?`, `Ssh?`. **No secret fields.** |
 | `FfiRdpSettings` | `ResolutionMode`, `Width`, `Height`, `ColorDepth`, `NlaRequired`, `GatewayEnabled`, `Clipboard`, `Audio`, `Multimon` |
-| `FfiVncSettings` | `Encoding`, `Quality`, `Compression`, `ViewOnly`, `Clipboard`, `ShowRemoteCursor` |
+| `FfiVncSettings` | `Encoding`, `Quality`, `Compression`, `ViewOnly`, `Clipboard`, `ShowRemoteCursor`, `Preset` (`FfiVncQualityPreset`: `Best`, `Balanced`, `LowBandwidth`, `Custom`), `Auth` (`FfiVncAuthMode`: `Password`, `None`), `AllowUnencrypted`, `Shared`, `DynamicResize`. Field meanings: [profile schema, `[vnc]`](./profile-schema-registry.md#vnc-active-when-protocol--vnc). |
 | `FfiSshSettings` | `AuthMethod`, `KeyPath`, `KeepaliveSecs`, `FontFamily`, `FontSize`, `ScrollbackLines` |
 | `FfiGroup` | `Id`, `Name`, `Parent?` |
 | `FfiProfileQuery` | `Text?`, `Group` (`FfiGroupFilter.Any` / `.Root` / `.Group(Id)`), `Protocol?`, `Tag?` |
@@ -134,6 +134,8 @@ Session ids are `ulong`, process-unique, never 0.
 `FfiDisconnectReason { Code, Retryable, ServerText?, MessageKey }`; `FfiDisconnectCode` = `UserRequested`, `ServerClosed`, `NetworkLost`, `ConnectFailed`, `AuthFailed`, `TrustRejected`, `DowngradeBlocked`, `Timeout`, `ProtocolError`, `InvalidProfile`, `InternalError`. A panic in a session task ends only that session as `InternalError`.
 
 ### Prompts (`PromptApi`)
+
+Order for one VNC connect attempt: the trust prompt (new certificate, changed key, or downgrade) comes first. The credentials prompt comes after it, and only when the negotiated security type sends a password. A server that offers security type None never raises a credentials prompt.
 
 `Respond(session, promptId, FfiPromptResponse)` for secret-free answers; `RespondCredentials(session, promptId, username, password?, domain?, save)`, `RespondPassphrase(session, promptId, passphrase)`, `RespondKeyboardInteractive(session, promptId, answers[])` for secrets; `PendingCount()`.
 
@@ -226,7 +228,7 @@ Rust panics inside an exported function become `PanicException` (the app continu
 - **Pre-release exceptions (P05, recorded here and in ADR 0003):** `SessionApi.Attach(session, viewHandle, ...)` was replaced by `PrepareView` + `BindPanel` (the panel must be bound on the UI thread, which an async call on the blocking pool cannot do; there is no sound additive shape), `FfiInputEvent.Pointer` changed meaning from remote pixels to view-local DIPs, `Key` from wire to OS scancodes, and `FfiLoopbackCounts` (test builds) gained fields. No release shipped with the old shapes.
 - `CoreVersion()` / `RedeskCore.Version()` return the crate version (the app version at release). uniffi also verifies its contract version and per-function API checksums on first call; `NativeLibraryGuard` verifies the dll hash before that.
 - Generated-code constraints to remember when adding variants: C# nests enum variants in the enum class, so a variant must not share a name with a field of a sibling variant and a field must not be named like its own variant.
-- The session traits behind this API are provisional until P07 (VNC); the FFI types are designed not to change when they are stabilized.
+- P07 (VNC) is the first real protocol connector. Its core-side changes (lazy credentials, connector reopen, security-only trust check) are internal. The only FFI change is the five new `FfiVncSettings` fields and two enums, both added before any release.
 
 ## Tests
 

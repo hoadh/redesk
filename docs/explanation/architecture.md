@@ -1,6 +1,6 @@
 # System architecture
 
-**Type:** Explanation. **Snapshot:** 2026-12-01 (Phase 05 code done; hardware verification pending). Built today: the domain core, secrets, FFI, the C# glue with tests, and the Windows platform layer (D3D11 presenter, input, clipboard text bridge, system events). Not built: protocol connectors (RDP P06, VNC P07, SSH P08), protocol clipboard exchange and file dialogs (P09, P10). Those parts appear below as **planned**.
+**Type:** Explanation. **Snapshot:** 2026-12-02 (Phase 07 VNC code done; hardware and live checks pending). Built today: the domain core, secrets, FFI, the C# glue with tests, the Windows platform layer (D3D11 presenter, input, clipboard text bridge, system events), and the VNC connector (P07). Not built: RDP connector (P06), SSH connector (P08), protocol clipboard exchange and file dialogs (P09, P10). Those parts appear below as **planned**.
 
 ## Shape
 
@@ -16,7 +16,7 @@ core/crates/redesk-ffi   (the only exported seam: CoreApi, ProfileApi, SessionAp
 core/crates/redesk-core  (domain: profiles, trust, prompts, session manager, event bus,
       |                   settings, logging)
       +--> redesk-secrets   (Credential Manager, host-bound keys, Secret<T>)
-      +--> protocol crates  (redesk-rdp, redesk-vnc, redesk-ssh: stubs until P06-P08)
+      +--> protocol crates  (redesk-vnc: built in P07; redesk-rdp, redesk-ssh: stubs until P06, P08)
       +--> platform-windows (D3D11 presenter, input, clipboard, system events; P05)
 ```
 
@@ -30,7 +30,8 @@ Frames never cross the FFI or the event bus. A protocol pushes pixels straight i
 | `redesk-core` | `redesk-secrets` | any protocol crate, `redesk-ffi` |
 | `redesk-secrets` | none | `redesk-core` |
 | `platform-windows` | `redesk-core` | `redesk-ffi`, protocol crates |
-| `redesk-rdp`, `redesk-vnc`, `redesk-ssh`, `redesk-term` | `redesk-core` (planned; stubs today) | `redesk-ffi`, `platform-windows`, each other (unless an ADR says so) |
+| `redesk-vnc` | `redesk-core`, `redesk-secrets` (verified in `Cargo.toml`) | `redesk-ffi`, `platform-windows`, other protocol crates |
+| `redesk-rdp`, `redesk-ssh`, `redesk-term` | `redesk-core` (planned; stubs today) | `redesk-ffi`, `platform-windows`, each other (unless an ADR says so) |
 
 Rule: **never `core -> protocol`.** The domain crate defines traits. Protocol crates implement them. Review and CODEOWNERS enforce this. No automated edge check exists yet.
 
@@ -69,13 +70,15 @@ C# SessionApi.Open(profileId)                      (async; run on the blocking p
        2. allocate SessionId, register view slot and bus publisher
        3. spawn supervisor (publishes terminal events) and driver (does the work)
   -> driver.attempt
-       4. credentials: vault lookup bound to host:port:user, else prompt (`CredentialResolver`)
-       5. transport: TCP, or an SSH tunnel stream (planned P08)
+       4. credentials: not resolved yet. `ctx` gets a lazy `CredentialSource`
+       5. transport: TCP (keepalive 30 s idle, 10 s interval), or an SSH tunnel stream (planned P08)
        6. connector.connect(ctx)     ctx carries TrustHook, prompts, FrameSink, clipboard, events
             6a. protocol handshake up to the certificate or host key
-            6b. TrustHook.check  (see below)  -- no credential is sent before this returns Proceed
-            6c. authentication, then the protocol session is active
-       7. commit_security (raise the strongest-security memory)
+            6b. TrustHook.check  (see below)  -- no credential is resolved or sent before this returns Proceed
+            6c. if the security type sends a secret: `CredentialSource::resolve` (vault lookup bound
+                to host:port:user, else prompt via `CredentialResolver`), then authentication
+            6d. protocol session is active
+       7. commit_security (raise the strongest-security memory after a successful connect)
        8. state Connected; drive(run) until end or cancel
        9. on failure: ReconnectPolicy decides; decisive reasons stop at once
 ```
@@ -92,6 +95,8 @@ presented fingerprint + chain verdict + negotiated security
        Changed / Downgrade          -> TrustBlocked event, then prompt with ReplaceToken
   -> apply StoreUpdate on the blocking pool (pin, confirmation, or replace)
   -> Proceed, or Abort (fail closed; every other path aborts too)
+  -> on Proceed: raise the strongest-security memory for this endpoint (P07: done here, so a
+     wrong password later cannot skip it)
 ```
 
 The rules and their order are in [threat model](./threat-model.md#31-trust-and-server-identity) and the module docs of `trust/trust_decision.rs`.
@@ -269,7 +274,7 @@ A panicking stage is logged. The remaining stages still run.
 ## Design choices
 
 - **Core stays portable.** A macOS client can reuse `redesk-core`. Windows APIs live only in `redesk-secrets/credential_manager_store.rs`, `platform-windows`, and the shell.
-- **Traits are provisional until P07.** `ProtocolConnector`, `ActiveSession`, and `FrameSink` change until VNC lands. The FFI types are designed not to change when they stabilize.
+- **Traits were provisional until P07.** VNC was the second real connector. Its needs changed `ConnectContext` (lazy `CredentialSource`, `reopen`) and added a security-only trust check. These are internal changes. The FFI types did not change except for the new VNC settings fields. See [VNC session](./vnc-session.md#core-changes-made-for-vnc).
 - **Rule of two.** `PlatformServices` holds only what a second consumer needs: frame sinks, clipboard, and system events.
 - **Additive schema.** Older builds read and write newer files without data loss. Breaking changes need a new file kind and a migration ([registry](../reference/profile-schema-registry.md#migration)).
 - **`unsafe` is confined.** `redesk-core` forbids it. `redesk-secrets` denies it, except the opt-in module `credential_manager_store.rs` (Win32 calls). `redesk-ffi` and `platform-windows` may use it. See [code standards](../reference/code-standards.md).
@@ -278,7 +283,7 @@ A panicking stage is logged. The remaining stages still run.
 
 | Part | Phase | Note |
 |---|---|---|
-| RDP, VNC, SSH connectors and transports | P06-P08 | Test connector covers the session path today. |
+| RDP and SSH connectors and transports | P06, P08 | Test connector covers the session path today. VNC is built (P07): [VNC session](./vnc-session.md). |
 | Protocol clipboard exchange (connector side) | P09 | Native text bridge is built; see [clipboard focus routing](#clipboard-focus-routing). |
 | Trusted-hosts page, file dialogs, `.rdp` import | P10 | |
 | Update channel and installer | P12 | |

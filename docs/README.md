@@ -12,6 +12,7 @@ None yet. Add only when a guided path is needed.
 |---|---|
 | [Build from source](./how-to/build-from-source.md) | Building the Rust core and Windows app |
 | [Run integration tests](./how-to/run-integration-tests.md) | Running Docker-backed and Win11 tests |
+| [Run VNC integration tests](./how-to/run-vnc-integration-tests.md) | VNC Docker servers (nine variants), live test env var, build dir tip |
 | [Run self-tests](./how-to/run-self-tests.md) | G1 storm and present, P05 loopback smoke: flags, JSON fields |
 | [Run desktop interactive tests](./how-to/run-desktop-interactive-tests.md) | Keyboard hook and clipboard tests on a real desktop |
 | [Set up the Windows test lab](./how-to/set-up-windows-test-lab.md) | Building the Win11 lab (TODO: not built) |
@@ -31,6 +32,7 @@ None yet. Add only when a guided path is needed.
 | Page | Contains |
 |---|---|
 | [Architecture](./explanation/architecture.md) | Crate dependency direction, module map, data flows, Windows platform layer (presenter, input, clipboard, shutdown) |
+| [VNC session](./explanation/vnc-session.md) | RFB client: security policy, trust order, deadlines, input, clipboard, limits, test servers, known limits |
 | [Threat model](./explanation/threat-model.md) | Assets, trust boundaries, threats and controls (implemented or planned), residual risks |
 | [ADR index](./explanation/decisions/) | Decision records below |
 

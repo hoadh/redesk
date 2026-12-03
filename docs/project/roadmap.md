@@ -1,8 +1,8 @@
 # Roadmap
 
-**Type:** Project. **Snapshot:** 2026-12-01 (P05 status added; dates unchanged). Week numbers are raw weeks; buffered weeks add 25 % (W22 for v1.0).
+**Type:** Project. **Snapshot:** 2026-12-02 (P07 status added; dates unchanged). Week numbers are raw weeks; buffered weeks add 25 % (W22 for v1.0).
 
-## Status (2026-12-01)
+## Status (2026-12-02)
 
 | Phase | Status | Evidence |
 |---|---|---|
@@ -11,7 +11,8 @@
 | P03 IronRDP spike, **G2a** | **PENDING-LAB.** No FAIL on xrdp. 7 rows wait for a Windows lab. | [ADR 0001](../explanation/decisions/0001-rdp-engine-ironrdp.md), G2a report |
 | P04 core domain and FFI | **Core and FFI done. Tests green.** Docs done 2026-12-01. Trait stabilization waits for P07. | [Threat model](../explanation/threat-model.md), [FFI API](../reference/ffi-api.md) |
 | P05 Windows platform and session host | **Implemented (code, 2026-12-01). Hardware verification pending.** Self-tests and WARP tests green. Review High/Medium items fixed. Open: full-frame 4K30 on-time not reproducible >= 99 % on the busy dev iGPU (re-measure on laptops), LL hook foreground rule (R12), live checks (grab, Alt+Tab, cursor hiding, real TDR, IME). See [threat model](../explanation/threat-model.md#5-residual-risks-and-open-questions). | [Architecture](../explanation/architecture.md#windows-platform-layer-p05), [self-tests](../how-to/run-self-tests.md), `plans/reports/*-261201-1645-p05-*.md` |
-| P06 to P12 | Not started. | - |
+| P07 VNC client | **Implemented (code and tests, 2026-12-02).** Golden frames, live auth matrix against TigerVNC, resize, fuzz harness and corpora, and bench are done (green in the implementer and tester reports, 2026-12-02). Open: idle CPU <= 1 % not measured (gate 2), de-DE and fr-FR keyboard matrix on a real remote, first nightly libFuzzer results (zero open crashes is the exit criterion). See [VNC session, known limits](../explanation/vnc-session.md#known-limits). | [VNC session](../explanation/vnc-session.md), [run VNC integration tests](../how-to/run-vnc-integration-tests.md), [threat model 3.9](../explanation/threat-model.md#39-vnc-protocol-p07) |
+| P06, P08 to P12 | Not started. | - |
 
 Gate status: G1 passed. G2a pending lab. G2b and G-SIGN not started.
 
@@ -58,7 +59,7 @@ Cut from the top first. Reviewed at G2a, v0.1, and W14.
 2. File clipboard
 3. Tab tear-off
 4. `.remmina` import
-5. VNC X509 and Extended Clipboard
+5. VNC X509 and Extended Clipboard (both built in P07; the cut stays available if the v0.1 review needs it)
 6. SFTP
 7. Multi-monitor fullscreen (protected; cut last)
 
