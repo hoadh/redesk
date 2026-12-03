@@ -15,7 +15,11 @@ jobs:
       - name: Run every fuzz target for 10 minutes
         run: |
           status=0
-          for entry in $(tools/ci/list-fuzz-targets.sh); do
+          # Fail loudly if discovery breaks: an empty list must not pass as green.
+          targets="$(sh tools/ci/list-fuzz-targets.sh)"
+          if [ -z "$targets" ]; then echo "::error::no fuzz targets found"; exit 1; fi
+          echo "fuzz targets: $(echo "$targets" | wc -l)"
+          for entry in $targets; do
             dir="${entry%%:*}"; target="${entry##*:}"
             echo "::group::$dir $target"
             (cd "$dir" && cargo +nightly-2026-12-02 fuzz run "$target" -- -max_total_time=600) || status=1
