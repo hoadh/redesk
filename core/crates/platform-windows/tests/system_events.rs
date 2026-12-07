@@ -1,5 +1,5 @@
 //! `WindowsSystemEvents`: synthetic messages reach subscribers, bursts are debounced, and
-//! start/stop cycles neither hang nor leak.
+//! stop ends events. The leak check lives in `system_events_leak.rs`.
 #![cfg(windows)]
 
 use std::ffi::c_void;
@@ -9,9 +9,6 @@ use platform_windows::system_events::{NETWORK_DEBOUNCE_MS, WM_NETWORK_HINT, Wind
 use redesk_core::session::{SystemEvent, SystemEvents};
 use tokio::sync::broadcast::{Receiver, error::TryRecvError};
 use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
-use windows::Win32::System::Threading::{
-    GR_GDIOBJECTS, GR_USEROBJECTS, GetCurrentProcess, GetGuiResources, GetProcessHandleCount,
-};
 use windows::Win32::UI::WindowsAndMessaging::{
     PBT_APMRESUMEAUTOMATIC, PBT_APMRESUMESUSPEND, PBT_APMSUSPEND, SendMessageW, WM_DISPLAYCHANGE,
     WM_POWERBROADCAST,
@@ -102,47 +99,4 @@ fn stop_is_idempotent_and_ends_events() {
         rx.try_recv(),
         Err(TryRecvError::Empty | TryRecvError::Closed)
     ));
-}
-
-fn counts() -> (u32, u32, u32) {
-    let mut handles = 0u32;
-    // SAFETY: current-process pseudo handle and a valid out pointer.
-    unsafe { GetProcessHandleCount(GetCurrentProcess(), &mut handles) }.expect("handle count");
-    // SAFETY: as above, no pointers.
-    let user = unsafe { GetGuiResources(GetCurrentProcess(), GR_USEROBJECTS) };
-    // SAFETY: as above.
-    let gdi = unsafe { GetGuiResources(GetCurrentProcess(), GR_GDIOBJECTS) };
-    (handles, user, gdi)
-}
-
-#[test]
-fn fifty_start_stop_cycles_do_not_leak() {
-    // Warm-up: first start registers the window class and loads DXGI.
-    drop(WindowsSystemEvents::start().expect("warm-up"));
-    let before = counts();
-    let started = Instant::now();
-    for i in 0..50 {
-        let events = WindowsSystemEvents::start().unwrap_or_else(|e| panic!("start #{i}: {e}"));
-        let _rx = events.subscribe();
-        drop(events);
-    }
-    let after = counts();
-    assert!(
-        started.elapsed() < Duration::from_secs(30),
-        "50 cycles took {:?}",
-        started.elapsed()
-    );
-    // Other tests run in parallel threads of this process; allow a little noise.
-    assert!(
-        after.0 <= before.0 + 8,
-        "kernel handles {before:?} -> {after:?}"
-    );
-    assert!(
-        after.1 <= before.1 + 4,
-        "user objects {before:?} -> {after:?}"
-    );
-    assert!(
-        after.2 <= before.2 + 4,
-        "gdi objects {before:?} -> {after:?}"
-    );
 }

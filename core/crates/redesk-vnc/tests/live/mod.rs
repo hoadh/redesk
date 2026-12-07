@@ -44,6 +44,15 @@ pub const PORT_TLSVNC_VNCAUTH: u16 = 15908;
 pub const PASSWORD: &str = "redesk-t";
 pub const USER: &str = "redesk";
 
+/// Serializes the tests of one test binary that read or change the desktop size of the shared
+/// `PORT_NONE` server. Test threads run in parallel, so a resize in one test would otherwise
+/// show up as a wrong initial size in another.
+static SHARED_DESKTOP_GEOMETRY: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+pub async fn lock_shared_desktop_geometry() -> tokio::sync::MutexGuard<'static, ()> {
+    SHARED_DESKTOP_GEOMETRY.lock().await
+}
+
 pub fn servers_enabled() -> bool {
     std::env::var("REDESK_TEST_SERVERS").is_ok_and(|v| v == "1")
 }

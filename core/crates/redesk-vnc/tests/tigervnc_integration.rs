@@ -20,6 +20,7 @@ fn connector_with_ca() -> VncConnector {
 #[ignore = "needs docker test servers"]
 async fn none_security_connects_and_streams_frames() {
     require_servers!();
+    let _geometry = lock_shared_desktop_geometry().await;
     let mut lab = Lab::new(VncConnector::new());
     let p = lab.profile(PORT_NONE, VncAuthMode::None, "", |_| {});
     let (id, outcome) = lab.open(&p, &Answers::none()).await;
@@ -263,6 +264,7 @@ async fn x509_host_later_offering_only_vnc_auth_is_a_blocked_downgrade() {
 #[ignore = "needs docker test servers"]
 async fn extended_desktop_size_resize_20_iterations_under_one_second() {
     require_servers!();
+    let _geometry = lock_shared_desktop_geometry().await;
     let mut lab = Lab::new(VncConnector::new());
     let p = lab.profile(PORT_NONE, VncAuthMode::None, "", |_| {});
     let (id, outcome) = lab.open(&p, &Answers::none()).await;
