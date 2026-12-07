@@ -40,7 +40,7 @@ secrecy = "0.10"
 sha2 = "0.10"
 zeroize = { version = "1.9", features = ["derive"] }
 # Aligned with IronRDP egfx-native
-windows = "0.62"
+windows = "0.101"
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
