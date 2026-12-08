@@ -39,7 +39,7 @@ Credentials in these servers are **test-only**. GPL servers (xrdp, x11vnc) are f
 
 ## Windows 11: client e2e and UI
 
-Runs on the self-hosted Win11 lab runner only (`self-hosted, win11-lab`). See [lab setup](./set-up-windows-test-lab.md).
+Runs on the self-hosted Win11 lab runner only (`self-hosted, win11-lab`), and only when the repository variable `WIN11_LAB_READY` is `true`. See [lab setup](./set-up-windows-test-lab.md).
 
 ```powershell
 $env:REDESK_TEST_WIN = "1"

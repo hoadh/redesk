@@ -51,6 +51,7 @@ Set once, at machine scope, by the lab admin:
 - [ ] Certificates issued (self-signed and internal CA) (TODO)
 - [ ] Clean snapshots taken (TODO)
 - [ ] Runner registered with labels (TODO)
+- [ ] Repository variable `WIN11_LAB_READY=true` set (Settings → Secrets and variables → Actions → Variables). Until then CI skips `integration-win11`; with no runner the job would queue and block every `main` run.
 - [ ] Machine env vars set (TODO)
 - [ ] `integration-win11` smoke job green (TODO)
 

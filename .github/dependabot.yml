@@ -4,6 +4,18 @@ updates:
     directory: /core
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    ignore:
+      # Aligned with ironrdp-egfx-native (=0.2.0 requires windows ^0.62); a second windows
+      # major in the tree doubles build time and splits D3D/Media Foundation types.
+      # Revisit when IronRDP moves (docs/explanation/decisions/0001-rdp-engine-ironrdp.md).
+      - dependency-name: windows
+        versions: [">=0.63"]
+      - dependency-name: windows-core
+        versions: [">=0.63"]
+      # Exact pin that uniffi-bindgen-cs must match (ADR 0002); bump together with the
+      # generator once it ships a +v0.33.x tag.
+      - dependency-name: uniffi
+        versions: [">=0.33"]
   - package-ecosystem: nuget
     directory: /apps/windows
     schedule: { interval: weekly }

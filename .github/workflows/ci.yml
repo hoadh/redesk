@@ -8,8 +8,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.ref }}
-  # Cancel superseded PR runs only; every main push keeps its own result.
+  # PR runs share a group per branch and cancel superseded runs. Each main push gets its own
+  # group (by SHA): a shared group keeps only one pending run, so a slow or queued main run
+  # would silently cancel the next push's run.
+  group: ci-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'pr' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 env:
   CARGO_TERM_COLOR: always
@@ -64,10 +66,13 @@ jobs:
   integration-win11:
     # Self-hosted Win11 lab runner. Never runs fork PRs; same-repo PRs need the `win11-lab`
     # label AND approval through the protected `win11-lab` environment (required reviewers).
+    # Off until the lab runner is registered: set repository variable WIN11_LAB_READY=true
+    # (docs/how-to/set-up-windows-test-lab.md). Without a runner the job queues and blocks CI.
     if: >-
-      github.event_name == 'push' ||
-      (github.event.pull_request.head.repo.full_name == github.repository &&
-       contains(github.event.pull_request.labels.*.name, 'win11-lab'))
+      vars.WIN11_LAB_READY == 'true' &&
+      (github.event_name == 'push' ||
+       (github.event.pull_request.head.repo.full_name == github.repository &&
+        contains(github.event.pull_request.labels.*.name, 'win11-lab')))
     runs-on: [self-hosted, win11-lab]
     environment: win11-lab
     steps:
@@ -89,7 +94,7 @@ jobs:
           manifest-path: core/Cargo.toml
           command: check licenses bans advisories sources
           arguments: --all-features
-      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+      - uses: taiki-e/install-action@b581dad4aab2de49d9f6c9a8dfadeeef765c8960 # v2.90.13
         with: { tool: "cargo-audit,cargo-vet" }
       - working-directory: core
         run: cargo audit --deny warnings
