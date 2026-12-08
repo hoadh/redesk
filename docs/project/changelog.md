@@ -61,9 +61,14 @@ No releases yet. Pre-alpha.
 - ADR 0002 (FFI): added the P04 surface rules.
 - ADR 0005 (license): added the pending P06 dependency changes from the G2a report. Not applied.
 - ADR 0001 (RDP engine): G2a evidence added. Status stays Proposed.
+- Dependencies: sha2 0.11 (drops the duplicate `crypto-common` 0.1 and `generic-array`), rustls 0.23.48, uniffi-bindgen-cs v0.12.1+v0.32.2 (suffix now matches the uniffi pin), xunit.v3 4.0.4, Windows SDK BuildTools 10.0.28000.3231, taiki-e/install-action 2.90.13. `windows` stays on 0.62 (IronRDP egfx-native) and uniffi on 0.32.2 (no generator for 0.33 yet); Dependabot ignores both.
 
 ### Fixed
 
+- CI supply-chain job: replaced the yanked `pin-project-lite` 0.2.18 and `serde_json` 1.0.154 (RUSTSEC-2026-0649, RUSTSEC-2026-0650).
+- CI `main` runs no longer queue behind the `integration-win11` job: it runs only when the repository variable `WIN11_LAB_READY` is `true`, and each push to `main` has its own concurrency group.
+- Flaky tests: the handle-leak check of `WindowsSystemEvents` runs in its own test binary, and the VNC size and resize tests no longer share the server desktop at the same time.
+- `*.lock` files are checked out with LF. With CRLF, `cargo vet --locked` failed on Windows clones.
 - CI fuzz job: it had never run a target. The pinned nightly did not exist, and the target lister had no exec bit, so an empty target list passed green. The job now fails on an empty list.
 - All High and Medium findings from the two P04 review rounds are fixed. Deferred Lows are listed in the [threat model](../explanation/threat-model.md#5-residual-risks-and-open-questions). Reports: `plans/reports/code-reviewer-261201-1030-p04-*.md`.
 - Credential Manager calls run under one process-wide lock. Concurrent writes to the vault had lost entries.
