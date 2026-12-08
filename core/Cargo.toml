@@ -37,7 +37,7 @@ toml = "1.2"
 tempfile = "3"
 uuid = { version = "1.29", features = ["v4", "serde"] }
 secrecy = "0.10"
-sha2 = "0.10"
+sha2 = "0.11"
 zeroize = { version = "1.9", features = ["derive"] }
 # Aligned with IronRDP egfx-native
 windows = "0.62"
