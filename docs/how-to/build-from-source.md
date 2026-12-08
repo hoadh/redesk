@@ -12,7 +12,7 @@
 | CMake and NASM | current | needed by aws-lc-rs on x64 |
 | LLVM (clang) | current | **arm64 only:** `aarch64-pc-windows-msvc` build fails without clang on PATH |
 | .NET SDK | `10.0.404` (`apps/windows/global.json`, `rollForward: latestFeature`) | `dotnet --version` |
-| uniffi-bindgen-cs | `0.12.0+v0.32.0` exactly | `pwsh tools/install-uniffi-bindgen-cs.ps1` installs/verifies it |
+| uniffi-bindgen-cs | `0.12.1+v0.32.2` exactly | `pwsh tools/install-uniffi-bindgen-cs.ps1` installs/verifies it |
 | Docker | any recent | only for [integration tests](./run-integration-tests.md) |
 
 The arm64 aws-lc-rs build finished in 19 s with LLVM 23 on PATH; the x64 build finished in 23 s (ADR 0005 evidence).

@@ -1,4 +1,4 @@
-# uniffi-bindgen-cs v0.12.0+v0.32.0 (ADR 0002)
+# uniffi-bindgen-cs v0.12.1+v0.32.2 (ADR 0002)
 [bindings.csharp]
 namespace = "Redesk.Core.Ffi"
 cdylib_name = "redesk_ffi"

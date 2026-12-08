@@ -1,4 +1,4 @@
-# ADR 0002: FFI = uniffi 0.32 + uniffi-bindgen-cs v0.12.0+v0.32.0
+# ADR 0002: FFI = uniffi 0.32 + uniffi-bindgen-cs v0.12.1+v0.32.2
 
 **Status:** Accepted (2026-11-28). G1 criteria 1-5 passed on dev-01 (evidence below). License: uniffi is MPL-2.0, allowed crate-scoped by [ADR 0008](./0008-mpl-exception-uniffi.md).
 
@@ -9,13 +9,15 @@ One API definition must serve C# now and Swift later. Upstream uniffi ships a Sw
 ## Decision
 
 - Workspace pin: `uniffi = "=0.32.2"` (exact patch; in `core/Cargo.toml`).
-- C# generator: `uniffi-bindgen-cs` **v0.12.0+v0.32.0**. The tag suffix must match the uniffi version.
+- C# generator: `uniffi-bindgen-cs` **v0.12.1+v0.32.2**. The tag suffix must match the uniffi version.
 - Swift generator: from uniffi itself.
 - Generated C# bindings are built from the shipped dll and never committed (`.gitignore`: `apps/windows/src/Redesk.Core.Bindings/Generated/`).
 
 ### Version correction
 
 An earlier pin (`uniffi-bindgen-cs` v0.9.2+v0.28.3) was wrong. A `tail`-based tag lookup missed newer tags. With `sort -V`, the latest tag is `v0.12.0+v0.32.0` (verified 2026-11-27). v0.11.0 fixed async foreign-future races, suspended callback futures, and managed exceptions escaping callback interfaces.
+
+2026-12-08: moved to `v0.12.1+v0.32.2`, the first tag whose suffix matches the `=0.32.2` pin. uniffi 0.33 stays blocked until uniffi-bindgen-cs ships a `+v0.33.x` tag (upstream issues #197, #198); Dependabot ignores uniffi `>=0.33` until then.
 
 ## Rules
 

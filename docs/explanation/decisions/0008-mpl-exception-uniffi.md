@@ -4,7 +4,7 @@
 
 ## Context
 
-The FFI seam ([ADR 0002](0002-ffi-uniffi-0-32.md)) uses uniffi 0.32.2 and uniffi-bindgen-cs v0.12.0+v0.32.0. The license gate rejected six crates on first build:
+The FFI seam ([ADR 0002](0002-ffi-uniffi-0-32.md)) uses uniffi 0.32.2 and uniffi-bindgen-cs v0.12.1+v0.32.2. The license gate rejected six crates on first build:
 `uniffi`, `uniffi_core`, `uniffi_internal_macros`, `uniffi_macros`, `uniffi_meta`, `uniffi_pipeline`. All are `MPL-2.0`.
 The C# generator (uniffi-bindgen-cs) is MPL-2.0 too, and its templates end up in the generated `redesk.cs`.
 The plan and the red-team review assumed uniffi was permissive. It is not.

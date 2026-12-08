@@ -3,10 +3,10 @@
 param([switch]$Force)
 $ErrorActionPreference = 'Stop'
 
-$tag = 'v0.12.0+v0.32.0'
-# Commit of that tag (verified 2026-11-30). Tags are mutable; install by commit.
-$rev = 'fc32e9bbf91ee66b0b92241f575cbce1bf5e3151'
-$expected = 'uniffi-bindgen 0.12.0+v0.32.0'
+$tag = 'v0.12.1+v0.32.2'
+# Commit of that tag (verified 2026-12-08). Tags are mutable; install by commit.
+$rev = 'b9c7a749336545753068aff0e454cefe392ae22d'
+$expected = 'uniffi-bindgen 0.12.1+v0.32.2'
 
 $existing = Get-Command uniffi-bindgen-cs -ErrorAction SilentlyContinue
 if ($existing -and -not $Force) {
