@@ -8,7 +8,9 @@
     AllowFocusOnInteraction="True"
     HorizontalContentAlignment="Stretch"
     VerticalContentAlignment="Stretch">
-    <Grid x:Name="LayoutRoot" Background="Black">
+    <!-- Always dark: the canvas and overlays are black whatever the app theme, so light-theme
+         (black) text and buttons would be unreadable on them. -->
+    <Grid x:Name="LayoutRoot" Background="Black" RequestedTheme="Dark">
         <!-- The Rust presenter binds its swap chain to this panel (SessionApi.PrepareView + BindPanel). -->
         <SwapChainPanel x:Name="Panel" />
 
