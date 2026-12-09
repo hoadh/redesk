@@ -56,6 +56,7 @@ No releases yet. Pre-alpha.
 
 ### Changed
 
+- Core session traits are stable (Phase 04 complete). `InputEvent`, `ControlMsg` and `Via` are `#[non_exhaustive]`. Rules for connector authors: [connector contract](../reference/connector-contract.md).
 - Trust: a new or changed certificate is checked before credentials are asked for. The security level is recorded as soon as a certificate passes trust, so a failed login no longer leaves downgrade memory empty.
 - Credentials are resolved lazily and only for security types that send a secret.
 - ADR 0004 (secrets): Proposed to Accepted.

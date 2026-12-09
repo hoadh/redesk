@@ -24,6 +24,7 @@ None yet. Add only when a guided path is needed.
 | [Code standards](./reference/code-standards.md) | Lint, naming, unsafe, PR, and test rules |
 | [Codebase summary](./reference/codebase-summary.md) | Repo layout, crates, CI jobs |
 | [FFI API](./reference/ffi-api.md) | C# surface: methods, records, events, errors, secrets rules |
+| [Connector contract](./reference/connector-contract.md) | Rules for a protocol connector: connect order, trust before credentials, session control, frames, input, errors, change rules |
 | [Profile schema registry](./reference/profile-schema-registry.md) | Every on-disk field, defaults, versioning, migration, quarantine |
 | [Performance reference hardware](./reference/perf-reference-hardware.md) | Team laptops, four gating numbers |
 

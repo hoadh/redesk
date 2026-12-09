@@ -9,7 +9,7 @@
 
 ## Overview
 - Priority: P1
-- Status: In Progress (core + FFI + C# tests + docs done; only trait stabilization after P07 pending)
+- Status: Completed 2026-12-10 (traits stabilized after P07). Not run, carried: 10-min minimized storm (opt-in), trust branch coverage; ARC-cookie canary in P09.
 - Effort: ~4 eng-wk: E3 W2-W4 (after 2-day russh spike), E2 W3. Starts after P01; does not wait for G1 (FFI layer last, after G1). <!-- RT#3 -->
 - Portable domain: profiles, secrets, trust stores, prompt broker, session manager + traits, event bus, system events, logging/redaction, app settings, FFI API. No freeze tags, no pre-created stubs: traits are **provisional until P07 (VNC) lands**, then stabilized. Changes = small PRs reviewed via CODEOWNERS. <!-- RT#3 -->
 
@@ -128,7 +128,7 @@ Create C# tests: `C:\Users\dev\workspace\redesk\apps\windows\tests\Redesk.Ffi.Te
 - [x] FFI API (uniffi 0.32.x) + docs (ffi-api.md; architecture.md, codebase-summary.md, ADR 0002 note, ADR 0004 Accepted — 2026-12-01)
 - [x] threat model + schema registry docs (docs/explanation/threat-model.md, docs/reference/profile-schema-registry.md — 2026-12-01)
 - [x] tests green (Rust + C#) (Rust 214 x8; C# 39/39 x3 + 20/20; 60 s stall and 10-min storm not run)
-- [ ] trait stabilization after P07 (pending by design)
+- [x] trait stabilization after P07 (2026-12-10: review found no shape change; `InputEvent`, `ControlMsg`, `Via` now `#[non_exhaustive]`; `Key.text` documented; contract in `docs/reference/connector-contract.md`; ADR 0002 "Core trait stability"; workspace tests 531 pass / 0 fail / 26 ignored)
 
 ## Success Criteria
 - Unit: profile round-trip property test (1k cases) incl. unknown fields preserved by an "older" reader/writer; batch migration survives kill at every step (no data loss); trust decision table full branch coverage incl. downgrade + first-connect; reconnect schedule within jitter bounds.
@@ -180,7 +180,7 @@ Create C# tests: `C:\Users\dev\workspace\redesk\apps\windows\tests\Redesk.Ffi.Te
 - Trait stabilization after P07 (+ ADR 0002 note).
 - Success criteria: 60 s listener-stall test runs 2-3 s (const); 10-min minimized storm not run (opt-in); ARC-cookie canary pending P09; trust branch coverage not measured.
 - Tester items closed (verified 2026-12-01): C1 credential flake = real Windows race (concurrent CredWriteW/CredDeleteW in one process lose writes) -> process-wide vault lock, integration test 10/10 parallel; C2 docs/CI use `cargo test --workspace --all-features` (README, build-from-source, rust-portable); C4 `EnableTestConnector`/`StartTestCore` absent from release (diagfalse) bindings: grep = 0 hits.
-- Stays In Progress until docs + trait stabilization close.
+- ~~Stays In Progress until docs + trait stabilization close.~~ Both closed 2026-12-10.
 
 **Design decisions carried over**
 - Credentials lazy (after trust check): P06, P07. ReplaceFileW: P05. Release log clamp: P05. ZWJ/ZWNJ: P10.
@@ -188,3 +188,11 @@ Create C# tests: `C:\Users\dev\workspace\redesk\apps\windows\tests\Redesk.Ffi.Te
 ## Carry-over notes (2026-12-02, from P07)
 - **Trait stabilization unblocked**: P07 landed (third consumer after RDP and SSH model). Review P07 core additions as candidate trait shapes: `CredentialSource`, `TransportOpener` / `ConnectContext.reopen`, `SessionError::with_message_key`.
 - **Credentials lazy**: done in P07 core. Resolved.
+
+## Trait stabilization (2026-12-10)
+- Reviewed against two real connectors (VNC, loopback) and the P06/P08 plans. No trait shape change needed. The P07 additions (`CredentialSource`, `ConnectContext.reopen` / `TransportOpener`, `SessionError::with_message_key`, `TrustHook::check_security_only`) are kept as they are.
+- `InputEvent`, `ControlMsg`, `Via` became `#[non_exhaustive]`. VNC got wildcard arms that ignore unknown variants.
+- `InputEvent::Key.text` documented: filled by both keyboard paths since `19cc747`, used by keysym protocols, ignored by scancode protocols.
+- `ConnectContext.system_events` kept (RT#15) though VNC does not use it. Expected consumer: RDP display change (P06). Remove in P06 if unused (rule of two).
+- Docs: `docs/reference/connector-contract.md` (new), ADR 0002 "Core trait stability", architecture design choices, docs index.
+- Verification: `cargo test --workspace --all-features` 531 pass / 0 fail / 26 ignored; clippy `-D warnings` and fmt clean.

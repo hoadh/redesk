@@ -274,7 +274,7 @@ A panicking stage is logged. The remaining stages still run.
 ## Design choices
 
 - **Core stays portable.** A macOS client can reuse `redesk-core`. Windows APIs live only in `redesk-secrets/credential_manager_store.rs`, `platform-windows`, and the shell.
-- **Traits were provisional until P07.** VNC was the second real connector. Its needs changed `ConnectContext` (lazy `CredentialSource`, `reopen`) and added a security-only trust check. These are internal changes. The FFI types did not change except for the new VNC settings fields. See [VNC session](./vnc-session.md#core-changes-made-for-vnc).
+- **Traits are stable since 2026-12-10.** They were provisional until a second real connector existed. VNC (P07) was that connector. Its needs changed `ConnectContext` (lazy `CredentialSource`, `reopen`) and added a security-only trust check. The FFI types did not change except for the new VNC settings fields. Rules for connector authors and for changing the traits: [connector contract](../reference/connector-contract.md), [ADR 0002](./decisions/0002-ffi-uniffi-0-32.md#core-trait-stability-p04-2026-12-10).
 - **Rule of two.** `PlatformServices` holds only what a second consumer needs: frame sinks, clipboard, and system events.
 - **Additive schema.** Older builds read and write newer files without data loss. Breaking changes need a new file kind and a migration ([registry](../reference/profile-schema-registry.md#migration)).
 - **`unsafe` is confined.** `redesk-core` forbids it. `redesk-secrets` denies it, except the opt-in module `credential_manager_store.rs` (Win32 calls). `redesk-ffi` and `platform-windows` may use it. See [code standards](../reference/code-standards.md).

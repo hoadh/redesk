@@ -56,6 +56,17 @@ The full contract is in [FFI API](../../reference/ffi-api.md). These rules are b
 6. **Event delivery** is one ordered thread. Listener exceptions are caught and counted (`EventStats().ListenerErrors`). Session I/O never waits for delivery.
 7. **Additive contract.** New methods, variants, and optional fields are allowed. Removing, renaming, or retyping anything needs a new module name and an ADR note.
 
+## Core trait stability (P04, 2026-12-10)
+
+The session traits in `redesk-core` (`ProtocolConnector`, `ActiveSession`, `SessionControl`, `FrameSink`, `ConnectContext`, `InputEvent`, transports) were provisional until a second real connector existed. VNC (P07) is that connector. The review found no shape change needed. VNC had already brought in the lazy `CredentialSource`, `ConnectContext.reopen` and `SessionError::with_message_key`. The traits are stable from this date:
+
+1. `InputEvent`, `ControlMsg` and `Via` became `#[non_exhaustive]`, like `SessionAction`, `SystemEvent` and `DisconnectCode`. Connectors ignore variants they do not know.
+2. Additive changes need a reviewed PR: a new variant, a new `ConnectContext` field, a default trait method.
+3. Removing, renaming or changing the meaning of a member, or adding a required trait method, needs a note here.
+4. `ConnectContext.system_events` stays (plan RT#15) although VNC does not use it. RDP (P06) is its expected consumer. If P06 does not use it, remove it then (rule of two).
+
+The contract for connector authors: [connector contract](../../reference/connector-contract.md).
+
 ## Fallback (if G1 fails)
 
 - Hand C ABI (`extern "C"`) + csbindgen for C#. Swift still via uniffi (+1.5-2 wk).
