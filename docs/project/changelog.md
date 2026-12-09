@@ -65,6 +65,9 @@ No releases yet. Pre-alpha.
 
 ### Fixed
 
+- VNC keyboard: typed text was never resolved, on the windowed path or the grab path. Keys went out as the US-layout keysym of the scancode without Shift, so Shift+a arrived as `a` and `@` as `2` on servers that map keysyms only (macOS Screen Sharing). Passwords with capitals or symbols failed there. TigerVNC hid the bug because it maps by scancode (QEMU extended keys).
+- Session view: overlay text and toolbar buttons were black on the black canvas in the light app theme. The session view is now always dark.
+- VNC: a Mac that offers only Apple sign-in (security types 30 and up) now gets `disconnect.vnc.apple_auth_only`, which says to turn on "VNC viewers may control screen with password". Before, it was a generic protocol error.
 - CI supply-chain job: replaced the yanked `pin-project-lite` 0.2.18 and `serde_json` 1.0.154 (RUSTSEC-2026-0649, RUSTSEC-2026-0650).
 - CI `main` runs no longer queue behind the `integration-win11` job: it runs only when the repository variable `WIN11_LAB_READY` is `true`, and each push to `main` has its own concurrency group.
 - Flaky tests: the handle-leak check of `WindowsSystemEvents` runs in its own test binary, and the VNC size and resize tests no longer share the server desktop at the same time.
