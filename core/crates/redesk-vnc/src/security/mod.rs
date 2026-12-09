@@ -33,6 +33,8 @@ pub const SEC_INVALID: u8 = 0;
 pub const SEC_NONE: u8 = 1;
 pub const SEC_VNC_AUTH: u8 = 2;
 pub const SEC_VENCRYPT: u8 = 19;
+/// Apple Diffie-Hellman (ARD sign-in). Not implemented; only used to pick a better hint.
+pub const SEC_APPLE_DH: u8 = 30;
 
 /// What the profile and transport allow.
 #[derive(Debug, Clone, Copy)]
@@ -98,6 +100,9 @@ pub fn choose_security(offered: &[u8], p: &Policy) -> Result<u8, ConnectError> {
     }
     if has(SEC_NONE) {
         return Err(ConnectError::Refused(Refusal::AuthStripped));
+    }
+    if has(SEC_APPLE_DH) {
+        return Err(ConnectError::Refused(Refusal::AppleAuthOnly));
     }
     Err(VncError::unsupported(format!(
         "no supported security type (server offered {offered:?}; supported: VeNCrypt X509, \
@@ -293,8 +298,24 @@ mod tests {
 
     #[test]
     fn unsupported_types_are_reported() {
-        let err = choose_security(&[16, 5, 30], &policy(PW, true, true)).unwrap_err();
+        let err = choose_security(&[16, 5, 129], &policy(PW, true, true)).unwrap_err();
         assert!(matches!(err, ConnectError::Vnc(VncError::Unsupported(_))));
         assert!(choose_security(&[], &policy(PW, true, true)).is_err());
+    }
+
+    #[test]
+    fn macos_without_vnc_password_gets_its_own_hint() {
+        use redesk_core::session::DisconnectCode;
+        // macOS Screen Sharing with only Apple sign-in enabled (observed: [30, 33, 36, 35]).
+        let err = choose_security(&[30, 33, 36, 35], &policy(PW, true, true)).unwrap_err();
+        assert!(matches!(err, ConnectError::Refused(Refusal::AppleAuthOnly)));
+        let se = err.into_session_error();
+        assert_eq!(se.code(), DisconnectCode::ProtocolError);
+        assert_eq!(se.reason.message_key, "disconnect.vnc.apple_auth_only");
+        // With the VNC password option on, the Mac adds type 2, which wins.
+        assert_eq!(
+            choose_security(&[30, 33, 36, 35, 2], &policy(PW, true, false)).unwrap(),
+            SEC_VNC_AUTH
+        );
     }
 }

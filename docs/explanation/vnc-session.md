@@ -51,7 +51,8 @@ Reconnect is the driver's job, not the VNC crate's.
 | X509None (260) in a password profile | Refused, same key as above. |
 | TLSNone, TLSVnc, TLSPlain (257..259) only | Refused with `disconnect.vnc.anon_tls_unsupported`. rustls has no anonymous key exchange. |
 | Plain (256) | Refused with `disconnect.vnc.plain_refused`. The password would travel without TLS. |
-| Tight (16), RA2, ARD, SASL | Unsupported (`ProtocolError`). |
+| Apple types only (30 and up, macOS Screen Sharing without its VNC password option) | `ProtocolError` with `disconnect.vnc.apple_auth_only`. |
+| Tight (16), RA2, SASL | Unsupported (`ProtocolError`). |
 
 VeNCrypt subtype order:
 
@@ -92,7 +93,7 @@ Details:
 
 ## Failure messages
 
-Policy refusals are `TrustRejected` and not retryable. The UI shows `message_key`. The log keeps `detail` (the driver logs both on connect failure).
+Policy refusals are `TrustRejected` (`apple_auth_only`: `ProtocolError`) and not retryable. The UI shows `message_key`. The log keeps `detail` (the driver logs both on connect failure).
 
 | Key | Meaning for the user |
 |---|---|
@@ -100,6 +101,7 @@ Policy refusals are `TrustRejected` and not retryable. The UI shows `message_key
 | `disconnect.vnc.anon_tls_unsupported` | The server offers only anonymous TLS. Use an X509 type or an SSH tunnel. |
 | `disconnect.vnc.auth_stripped` | The profile expects a password, but the server asked for none. The connection stopped. |
 | `disconnect.vnc.plain_refused` | The server asks for a password without encryption (VeNCrypt Plain). Not supported. |
+| `disconnect.vnc.apple_auth_only` | The Mac offers only Apple sign-in. Turn on "VNC viewers may control screen with password" on the Mac. |
 
 The English text is in `apps/windows/src/Redesk.App/Services/MessageKeys.cs`. Localized text is P10.
 

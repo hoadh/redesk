@@ -18,7 +18,9 @@ use redesk_core::session::{DisconnectCode, DisconnectReason, SessionError};
 use crate::error::VncError;
 
 /// Why the security policy refused to continue. Each reason has its own UI message key
-/// (the UI shows the hint that belongs to it); all of them are `TrustRejected`, not retryable.
+/// (the UI shows the hint that belongs to it). None is retryable. All are `TrustRejected`
+/// except [`Refusal::AppleAuthOnly`], which is `ProtocolError` (nothing to trust, just no
+/// common security type).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Refusal {
     /// VNC password authentication without TLS or an SSH tunnel, and no `allow_unencrypted`.
@@ -30,6 +32,9 @@ pub enum Refusal {
     AuthStripped,
     /// VeNCrypt Plain (256): password without encryption.
     PlainRefused,
+    /// Only Apple security types (macOS Screen Sharing without its VNC password option).
+    /// UI hint: turn on "VNC viewers may control screen with password" on the Mac.
+    AppleAuthOnly,
 }
 
 impl Refusal {
@@ -39,6 +44,14 @@ impl Refusal {
             Self::AnonTlsOnly => "disconnect.vnc.anon_tls_unsupported",
             Self::AuthStripped => "disconnect.vnc.auth_stripped",
             Self::PlainRefused => "disconnect.vnc.plain_refused",
+            Self::AppleAuthOnly => "disconnect.vnc.apple_auth_only",
+        }
+    }
+
+    pub fn code(self) -> DisconnectCode {
+        match self {
+            Self::AppleAuthOnly => DisconnectCode::ProtocolError,
+            _ => DisconnectCode::TrustRejected,
         }
     }
 
@@ -60,6 +73,9 @@ impl Refusal {
             Self::PlainRefused => {
                 "VeNCrypt Plain sends the password without encryption; use an X509 security type \
                  or an SSH tunnel"
+            }
+            Self::AppleAuthOnly => {
+                "the server only offers Apple security types (macOS Screen Sharing); enable                  'VNC viewers may control screen with password' on the Mac"
             }
         }
     }
@@ -101,7 +117,7 @@ impl ConnectError {
         match self {
             Self::Vnc(e) => vnc_to_session_error(&e),
             Self::Session(e) => e,
-            Self::Refused(r) => SessionError::new(DisconnectCode::TrustRejected, r.detail())
+            Self::Refused(r) => SessionError::new(r.code(), r.detail())
                 .non_retryable()
                 .with_message_key(r.message_key()),
             Self::RestartWithoutVeNCrypt => SessionError::new(

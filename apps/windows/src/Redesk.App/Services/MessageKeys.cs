@@ -26,6 +26,7 @@ public static class MessageKeys
         ["disconnect.vnc.anon_tls_unsupported"] = "This VNC server only offers anonymous TLS, which cannot be verified. Connect through an SSH tunnel, or configure the server for VeNCrypt X509.",
         ["disconnect.vnc.auth_stripped"] = "The server did not ask for a password although this profile expects one. The connection was stopped in case someone removed the authentication.",
         ["disconnect.vnc.plain_refused"] = "This VNC server asks for a password without encryption (VeNCrypt Plain). That is not supported.",
+        ["disconnect.vnc.apple_auth_only"] = "This Mac only offers Apple sign-in, which is not supported yet. On the Mac, open Screen Sharing settings and turn on \"VNC viewers may control screen with password\".",
         ["error.not_found"] = "The item no longer exists.",
         ["error.invalid_input"] = "The value is not valid.",
         ["error.io"] = "A file could not be read or written.",
