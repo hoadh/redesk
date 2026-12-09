@@ -154,5 +154,7 @@ Create docs: `C:\Users\dev\workspace\redesk\docs\reference\design-guidelines.md`
 
 ## Carry-over notes (2026-12-02, from P07)
 - **VNC profile editor**: fields for preset, auth, allow_unencrypted, shared, dynamic_resize (FFI already carries them) + warning badge when unencrypted.
+- **Scale mode UI** (from P07 macOS pass, 2026-12-10): users read Fit letterbox bars as a bug when the server cannot resize (macOS). Expose Fit / Actual size (pan) in the session toolbar or profile; consider a fill (stretch) option.
+- **Session toolbar overlap** (same pass): the Ctrl+Alt+Del and grab buttons float over the remote desktop and hide the macOS menu-bar clock. Auto-hide them or move them out of the canvas.
 - **Disconnect text**: `disconnect.vnc.*` keys (unencrypted_refused, anon_tls_unsupported, auth_stripped, plain_refused) already have UI text in `MessageKeys.cs`. Keep them in any localization pass.
 - **Tunnel hint**: policy messages suggest an SSH tunnel; one-click "use SSH tunnel" action still open.
