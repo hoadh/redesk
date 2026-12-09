@@ -153,15 +153,7 @@ impl GrabProcessor {
     }
 
     fn modifiers(&self) -> Modifiers {
-        let t = &self.tracker;
-        Modifiers {
-            shift: t.is_down(0x2A, false) || t.is_down(0x36, false),
-            ctrl: t.is_down(0x1D, false) || t.is_down(0x1D, true),
-            alt: t.is_down(0x38, false),
-            altgr: t.is_down(0x38, true),
-            caps_lock: self.caps_lock,
-            win: t.is_down(0x5B, true) || t.is_down(0x5C, true),
-        }
+        Modifiers::from_tracker(&self.tracker, self.caps_lock)
     }
 
     /// Handles one hook event, appending outgoing events. Returns `true` when the release

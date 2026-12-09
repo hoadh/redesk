@@ -11,6 +11,8 @@ use windows::Win32::Globalization::{NormalizationC, NormalizeString};
 use windows::Win32::UI::Input::KeyboardAndMouse::{GetKeyboardLayout, HKL, ToUnicodeEx};
 use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
 
+use super::key_state_tracker::KeyStateTracker;
+
 /// `wFlags` bit 2: do not change the keyboard state (Windows 10 1607+).
 const TOUNICODE_NO_STATE_CHANGE: u32 = 0x4;
 
@@ -41,6 +43,18 @@ pub struct Modifiers {
 }
 
 impl Modifiers {
+    /// Modifier state from the keys the tracker holds down (wire scancodes).
+    pub fn from_tracker(t: &KeyStateTracker, caps_lock: bool) -> Self {
+        Self {
+            shift: t.is_down(0x2A, false) || t.is_down(0x36, false),
+            ctrl: t.is_down(0x1D, false) || t.is_down(0x1D, true),
+            alt: t.is_down(0x38, false),
+            altgr: t.is_down(0x38, true),
+            caps_lock,
+            win: t.is_down(0x5B, true) || t.is_down(0x5C, true),
+        }
+    }
+
     fn key_state(&self) -> [u8; 256] {
         let mut s = [0u8; 256];
         let down = |s: &mut [u8; 256], vks: &[usize]| vks.iter().for_each(|&v| s[v] = 0x80);

@@ -217,6 +217,83 @@ mod matrix {
         unsafe { LoadKeyboardLayoutW(PCWSTR(wide.as_ptr()), KLF_NOTELLSHELL) }.ok()
     }
 
+    /// The windowed path tracks modifiers itself: Shift, Caps Lock and AltGr must change the
+    /// text (regression: Shift+a reached macOS as `a`, so passwords with capitals failed).
+    #[test]
+    fn windowed_path_applies_modifiers() {
+        use platform_windows::input::windowed_text::WindowedText;
+        let Some(us) = load("00000409") else {
+            eprintln!("en-US layout not loadable, skipped");
+            return;
+        };
+        let mut w = WindowedText::new();
+        let press = |w: &mut WindowedText, sc: u16, ext: bool, down: bool, caps: bool| {
+            w.key_with_layout(us, sc, ext, (sc, ext), down, caps)
+        };
+        assert_eq!(
+            press(&mut w, 0x1E, false, true, false).as_deref(),
+            Some("a")
+        );
+        press(&mut w, 0x1E, false, false, false);
+        assert_eq!(
+            press(&mut w, 0x2A, false, true, false),
+            None,
+            "Shift has no text"
+        );
+        assert_eq!(
+            press(&mut w, 0x1E, false, true, false).as_deref(),
+            Some("A")
+        );
+        press(&mut w, 0x1E, false, false, false);
+        assert_eq!(
+            press(&mut w, 0x03, false, true, false).as_deref(),
+            Some("@")
+        );
+        press(&mut w, 0x03, false, false, false);
+        assert_eq!(
+            press(&mut w, 0x02, false, true, false).as_deref(),
+            Some("!")
+        );
+        press(&mut w, 0x02, false, false, false);
+        press(&mut w, 0x2A, false, false, false);
+        assert_eq!(
+            press(&mut w, 0x02, false, true, false).as_deref(),
+            Some("1")
+        );
+        press(&mut w, 0x02, false, false, false);
+        assert_eq!(
+            press(&mut w, 0x1E, false, true, true).as_deref(),
+            Some("A"),
+            "Caps Lock"
+        );
+        press(&mut w, 0x1E, false, false, true);
+        // A key-up whose down was never seen must not leave Shift "down".
+        press(&mut w, 0x36, false, false, false);
+        assert_eq!(
+            press(&mut w, 0x1E, false, true, false).as_deref(),
+            Some("a")
+        );
+        press(&mut w, 0x1E, false, false, false);
+        // Focus loss forgets held modifiers.
+        press(&mut w, 0x2A, false, true, false);
+        w.reset();
+        assert_eq!(
+            press(&mut w, 0x1E, false, true, false).as_deref(),
+            Some("a")
+        );
+
+        if let Some(de) = load("00000407") {
+            let mut w = WindowedText::new();
+            // AltGr arrives as LCtrl + RAlt (extended).
+            w.key_with_layout(de, 0x1D, false, (0x1D, false), true, false);
+            w.key_with_layout(de, 0x38, true, (0x38, true), true, false);
+            let got = w.key_with_layout(de, 0x10, false, (0x10, false), true, false);
+            assert_eq!(got.as_deref(), Some("@"), "de-DE AltGr+Q");
+        }
+        // SAFETY: unloading a layout we loaded; fails harmlessly if the user has it active.
+        let _ = unsafe { UnloadKeyboardLayout(us) };
+    }
+
     #[test]
     fn key_coverage_matrix() {
         let (mut total, mut failed, mut skipped) = (0, Vec::new(), Vec::new());

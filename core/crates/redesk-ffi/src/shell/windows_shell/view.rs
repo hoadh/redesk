@@ -5,6 +5,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use platform_windows::input::pointer::PointerMapper;
 use platform_windows::input::scancode::os_to_wire;
+use platform_windows::input::windowed_text::WindowedText;
 use platform_windows::presenter::{
     PresenterConfig, PresenterError, PresenterFrameSinkFactory, PresenterView, ViewStatus,
 };
@@ -76,6 +77,8 @@ pub(super) struct WindowsView {
     handle: ViewHandle,
     view: Arc<PresenterView>,
     pointer: Mutex<PointerMapper>,
+    /// Text of windowed key-downs (VNC needs the typed character, not the bare scancode).
+    keys: Mutex<WindowedText>,
 }
 
 impl WindowsView {
@@ -89,6 +92,7 @@ impl WindowsView {
             handle,
             view,
             pointer: Mutex::new(PointerMapper::new()),
+            keys: Mutex::new(WindowedText::new()),
         }
     }
 }
@@ -133,7 +137,23 @@ impl ShellView for WindowsView {
                 scancode,
                 extended,
                 down,
-            } => key_event(scancode, extended, down),
+            } => {
+                let mut event = key_event(scancode, extended, down)?;
+                if let InputEvent::Key {
+                    scancode: wire_sc,
+                    extended: wire_ext,
+                    text,
+                    ..
+                } = &mut event
+                {
+                    *text = self
+                        .keys
+                        .lock()
+                        .unwrap_or_else(PoisonError::into_inner)
+                        .key(scancode, extended, (*wire_sc, *wire_ext), down);
+                }
+                Some(event)
+            }
             FfiInputEvent::Pointer { x, y, buttons } => {
                 let mapped = self.view.map_dip(x, y)?;
                 // The software cursor follows the mapped position even when a press in the
@@ -152,6 +172,10 @@ impl ShellView for WindowsView {
                 .wheel(i32::from(dx), i32::from(dy)),
             FfiInputEvent::FocusLost => {
                 self.pointer
+                    .lock()
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .reset();
+                self.keys
                     .lock()
                     .unwrap_or_else(PoisonError::into_inner)
                     .reset();
@@ -276,9 +300,16 @@ mod tests {
         );
         assert!(v.translate(&key(0, false)).is_none());
         assert!(v.translate(&key(0x22A, false)).is_none(), "fake shift");
+        // Same wire key with and without a view; only the view resolves text.
+        let wire = |e: Option<InputEvent>| match e {
+            Some(InputEvent::Key {
+                scancode, extended, ..
+            }) => (scancode, extended),
+            other => panic!("expected a key, got {other:?}"),
+        };
         assert_eq!(
-            translate_detached(&key(0x1E, false)),
-            v.translate(&key(0x1E, false))
+            wire(translate_detached(&key(0x1E, false))),
+            wire(v.translate(&key(0x1E, false)))
         );
         assert!(translate_detached(&ptr(1.0, 1.0, 0)).is_none());
         assert!(translate_detached(&FfiInputEvent::Wheel { dx: 0, dy: 60 }).is_none());

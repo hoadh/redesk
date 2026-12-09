@@ -206,8 +206,8 @@ impl Pump {
                 tracing::warn!("keyboard grab wanted but no main window was registered");
                 return;
             };
-            match GrabController::new(hwnd, GrabPolicy::default(), ReleaseHotkey::default(), false)
-            {
+            // Text on: VNC sends the typed character (keysym); scancode protocols ignore it.
+            match GrabController::new(hwnd, GrabPolicy::default(), ReleaseHotkey::default(), true) {
                 Ok(c) => self.controller = Some(c),
                 Err(e) => {
                     tracing::warn!(error = %e, "keyboard hook could not be installed");
