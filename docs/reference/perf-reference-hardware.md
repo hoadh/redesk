@@ -31,9 +31,19 @@ Observational metrics (recorded, not gating): frame latency, input latency, work
 
 If a threshold fails on the team's hardware, change it only with the user's decision. Record the old value, the new value, and the reason in [roadmap](../project/roadmap.md).
 
+## Idle CPU (gate 2) measurement
+
+Script: `tools/perf/measure-idle-cpu.ps1`. Connect one session to a static desktop, leave the window visible and untouched, then run `powershell -File tools/perf/measure-idle-cpu.ps1 -DurationSec 300`. It prints the redesk process CPU (CPU time / wall time / logical CPUs) and the system total. The system total includes every other process, and a local Docker test server too, so it is only meaningful on a quiet machine against a remote server.
+
+| Date | Machine | Session | Process CPU (5 min avg) | System total |
+|---|---|---|---|---|
+| 2026-12-10 | dev laptop, 16 logical CPUs (not team hardware) | VNC, Release + diagnostics, `vnc-none` static pattern on local Docker | 0.001 % (max 30 s step 0.003 %) | 5.26 % (includes Docker and other apps) |
+
+RDP idle is measured in Phase 06.
+
 ## VNC decode throughput (observational)
 
-Release build, one 1920x1080 full frame, one thread, synthetic content (`core/crates/redesk-vnc/benches/decode_throughput.rs`). Measured on the dev laptop 2026-12-02, not on the team reference hardware. Not a gate. Idle CPU (gate 2) is not measured yet.
+Release build, one 1920x1080 full frame, one thread, synthetic content (`core/crates/redesk-vnc/benches/decode_throughput.rs`). Measured on the dev laptop 2026-12-02, not on the team reference hardware. Not a gate.
 
 | Content | Encoding | ms/frame | fps |
 |---|---|---|---|

@@ -42,8 +42,9 @@ No releases yet. Pre-alpha.
 
 ### Known issues (P07, checks pending)
 
-- Idle CPU (gate 2, 1 %) is not measured. No harness yet.
+- Idle CPU (gate 2) is measured on the dev laptop only (VNC: 0.001 % process CPU). Team laptops pending.
 - Keyboard matrix (de-DE AltGr, fr-FR dead keys) is not run on a real remote.
+- Clipboard does not sync with macOS Screen Sharing (its built-in server syncs only with Apple clients). It works with TigerVNC.
 - Handshake deadline is per step, not per handshake; a slow server can stretch it. Other VNC limits: [VNC session, known limits](../explanation/vnc-session.md#known-limits).
 
 ### Known issues (P05, hardware verification pending)
