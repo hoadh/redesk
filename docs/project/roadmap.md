@@ -11,7 +11,7 @@
 | P03 IronRDP spike, **G2a** | **PENDING-LAB.** No FAIL on xrdp. 7 rows wait for a Windows lab. | [ADR 0001](../explanation/decisions/0001-rdp-engine-ironrdp.md), G2a report |
 | P04 core domain and FFI | **Core and FFI done. Tests green.** Docs done 2026-12-01. Trait stabilization waits for P07. | [Threat model](../explanation/threat-model.md), [FFI API](../reference/ffi-api.md) |
 | P05 Windows platform and session host | **Implemented (code, 2026-12-01). Hardware verification pending.** Self-tests and WARP tests green. Review High/Medium items fixed. Open: full-frame 4K30 on-time not reproducible >= 99 % on the busy dev iGPU (re-measure on laptops), LL hook foreground rule (R12), live checks (grab, Alt+Tab, cursor hiding, real TDR, IME). See [threat model](../explanation/threat-model.md#5-residual-risks-and-open-questions). | [Architecture](../explanation/architecture.md#windows-platform-layer-p05), [self-tests](../how-to/run-self-tests.md), `plans/reports/*-261201-1645-p05-*.md` |
-| P07 VNC client | **Implemented (code and tests, 2026-12-02).** Golden frames, live auth matrix against TigerVNC, resize, fuzz harness and corpora, and bench are done (green in the implementer and tester reports, 2026-12-02). Open: idle CPU <= 1 % not measured (gate 2), de-DE and fr-FR keyboard matrix on a real remote. See [VNC session, known limits](../explanation/vnc-session.md#known-limits). | [VNC session](../explanation/vnc-session.md), [run VNC integration tests](../how-to/run-vnc-integration-tests.md), [threat model 3.9](../explanation/threat-model.md#39-vnc-protocol-p07) |
+| P07 VNC client | **Implemented (code and tests, 2026-12-02).** Golden frames, live auth matrix against TigerVNC, resize, fuzz harness and corpora, and bench are done (green in the implementer and tester reports, 2026-12-02). Idle CPU (gate 2) measured 2026-12-10 on the dev laptop: 0.001 % process CPU. Open: de-DE and fr-FR keyboard matrix on a real remote (deferred), gate 2 on team laptops. See [VNC session, known limits](../explanation/vnc-session.md#known-limits). | [VNC session](../explanation/vnc-session.md), [run VNC integration tests](../how-to/run-vnc-integration-tests.md), [threat model 3.9](../explanation/threat-model.md#39-vnc-protocol-p07) |
 | P06, P08 to P12 | Not started. | - |
 
 Gate status: G1 passed. G2a pending lab. G2b and G-SIGN not started.
@@ -49,7 +49,7 @@ Source: [plan.md](../../plans/261127-1912-redesk-windows-client/plan.md). Phase 
 | G2a | W2 (Phase 03) | RDP MVP must-haves, dependency tree, SW H.264 baseline | Upstream PR first; > 4 wk -> cut list or user |
 | G2b | Start of each Phase 09 feature | 1-2 d check per feature | Same as G2a |
 | G-SIGN | By v0.1 (W11 / W14) | Signing route chosen, legal entity named, application submitted | Escalate; v1.0 at risk |
-| Perf gates 1-4 | Per phase | See [perf reference](../reference/perf-reference-hardware.md) | Re-baseline only with user decision |
+| Perf gates 1-4 | Per phase | See [perf reference](../reference/perf-reference-hardware.md) | Re-baseline only with user decision. 2026-12-10: gate 2 measures redesk process CPU instead of system total (threshold unchanged, 1 %); reason: the system total includes other processes and a local test server. |
 
 ## Cut list
 

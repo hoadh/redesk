@@ -21,7 +21,7 @@ Rules:
 | # | Metric | Definition | Threshold | Gate and phase |
 |---|---|---|---|---|
 | 1 | 1080p60 present on time | At 1920x1080 and 60 Hz, share of frames displayed on time over 5 min. Measured with DXGI frame statistics / PresentMon displayed time. | >= 99 % | G1 (Phase 02); re-checked after hardening (Phase 05) |
-| 2 | Idle CPU | Total system CPU of one idle, connected RDP session (static desktop, no input), 5-min average (ETW / perf counters). | <= 1 % | Phase 06 (RDP); shared with VNC idle (Phase 07) |
+| 2 | Idle CPU | CPU of the redesk process (CPU time / wall time / logical CPUs) with one idle, connected session (static desktop, no input, window visible), 5-min average (`tools/perf/measure-idle-cpu.ps1`). The system total is recorded too but does not gate: it includes other processes and a local test server. Changed from system total by user decision 2026-12-10. | <= 1 % | Phase 06 (RDP); shared with VNC idle (Phase 07) |
 | 3 | H.264 1080p60 CPU | Total system CPU for 1080p60 H.264 on the hardware decode path. | <= 15 % (HW path) | Phase 09 (G2b, HW H.264). SW-decode baseline: TBD at G2a (Phase 03) |
 | 4 | Terminal throughput | `cat` of a 100 MB file: sustained bytes per second from channel receive to terminal processing. | >= 30 MB/s | Phase 08 (SSH terminal) |
 
@@ -33,7 +33,7 @@ If a threshold fails on the team's hardware, change it only with the user's deci
 
 ## Idle CPU (gate 2) measurement
 
-Script: `tools/perf/measure-idle-cpu.ps1`. Connect one session to a static desktop, leave the window visible and untouched, then run `powershell -File tools/perf/measure-idle-cpu.ps1 -DurationSec 300`. It prints the redesk process CPU (CPU time / wall time / logical CPUs) and the system total. The system total includes every other process, and a local Docker test server too, so it is only meaningful on a quiet machine against a remote server.
+Script: `tools/perf/measure-idle-cpu.ps1`. Connect one session to a static desktop, leave the window visible and untouched, then run `powershell -File tools/perf/measure-idle-cpu.ps1 -DurationSec 300`. It prints the redesk process CPU (CPU time / wall time / logical CPUs) and the system total. The gate uses the process number. The system total includes every other process, and a local Docker test server too; it is recorded for information only.
 
 | Date | Machine | Session | Process CPU (5 min avg) | System total |
 |---|---|---|---|---|

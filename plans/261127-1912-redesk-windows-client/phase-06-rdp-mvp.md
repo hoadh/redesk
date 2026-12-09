@@ -85,7 +85,7 @@ Delete: `C:\Users\dev\workspace\redesk\spikes\ironrdp-capability\` (after merge)
 9. `clipboard.rs` + `platform-windows\src\rdp\cliprdr_backend.rs`: wrap ironrdp-cliprdr-native Windows backend on the phase-05 STA thread; text formats (CF_UNICODETEXT); per-profile toggle; focus rule (remote->local only when focused).
 10. `disconnect_reason.rs`: ErrorInfo/ disconnect provider codes -> message keys + retryable.
 11. Integration tests (gated by env): xrdp TLS connect, frame received (non-blank hash), type text into xfce terminal -> clipboard round-trip verifies; Win11 runner -> lab WS2025 NLA connect + clipboard round-trip <!-- Updated: Validation Session 1 - Win11 client -->; trust: first connect Unknown/FirstConnect prompt, second silent, replace server cert -> TrustBlocked; server forced to TLS-only -> DowngradeBlocked. <!-- RT#3 RT#5 RT#9 -->
-12. Measurements on lab Win11 per defined events (gating #2 idle CPU; rest observational), recorded in rdp-session.md. No click-to-pixel harness. `limits.rs` tests + fuzz targets. <!-- RT#14 -->
+12. Measurements on lab Win11 per defined events (gating #2 idle CPU = redesk process CPU via `tools/perf/measure-idle-cpu.ps1`, decided 2026-12-10; rest observational), recorded in rdp-session.md. No click-to-pixel harness. `limits.rs` tests + fuzz targets. <!-- RT#14 -->
 13. Dev quick-connect manual acceptance from a Win11 client to Win11 + WS2025 + xrdp servers. <!-- Updated: Validation Session 1 - Win11 client -->
 
 ## Todo List
