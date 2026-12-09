@@ -10,14 +10,20 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use tokio::sync::Notify;
 
-/// Keyboard, pointer and text input from the view. Provisional until P07.
+/// Keyboard, pointer and text input from the view. New variants may be added: a connector
+/// ignores the ones it does not know.
 #[derive(Debug, Clone, PartialEq)]
+#[non_exhaustive]
 pub enum InputEvent {
     Key {
+        /// Set-1 scancode of the physical key (wire convention, `platform_windows::input::scancode`).
         scancode: u16,
         extended: bool,
         down: bool,
-        /// Text the key produced, for protocols that send Unicode instead of scancodes.
+        /// The character the key-down produced with the local layout and modifiers (Shift,
+        /// Caps Lock, AltGr, a composed dead key). `None` on key-up, for modifiers, control
+        /// keys and dead keys. Both keyboard paths (windowed and grab) fill it. Keysym protocols
+        /// (VNC) send it; scancode protocols (RDP) ignore it.
         text: Option<String>,
     },
     /// Position in remote-desktop pixels; `buttons` is the pressed-button bitmask.
@@ -55,6 +61,7 @@ pub enum SessionAction {
 }
 
 #[derive(Debug, Clone, PartialEq)]
+#[non_exhaustive]
 pub enum ControlMsg {
     Input(InputEvent),
     Resize(ViewGeometry),

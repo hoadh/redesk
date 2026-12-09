@@ -131,6 +131,8 @@ impl InputMapper {
                 }
             }
             InputEvent::FocusLost => self.release_all(out),
+            // An input kind added after this mapper was written: VNC has no way to send it.
+            _ => {}
         }
     }
 

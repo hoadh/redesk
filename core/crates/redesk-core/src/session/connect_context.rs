@@ -97,7 +97,9 @@ pub struct ConnectContext {
     pub frames: Arc<dyn FrameSink>,
     pub clipboard: Arc<dyn Clipboard>,
     pub events: SessionEvents,
-    /// Power / network / display notifications, subscribed for this attempt.
+    /// Power / network / display notifications, subscribed for this attempt. The driver already
+    /// reconnects on `Resume` / `NetworkChanged`; this receiver is for protocol-level reactions
+    /// (for example RDP sending a new monitor layout on `DisplayChanged`). VNC does not need it.
     pub system_events: broadcast::Receiver<SystemEvent>,
     /// Cancelled when the session is closed. The driver drops the connect future at once (nothing
     /// is established yet, so nothing needs a graceful goodbye); this token is for helper tasks

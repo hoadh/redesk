@@ -1,4 +1,4 @@
-//! Protocol-facing traits. **Provisional until P07 (VNC) lands**, then stabilized (ADR 0002).
+//! Protocol-facing traits. Stable since 2026-12-10 (see `mod.rs` for the change rules).
 //!
 //! Why `async-trait`: connectors and sessions are used as `dyn` objects (registry keyed by
 //! protocol), and native `async fn` in traits is not dyn-compatible. `async-trait` boxes the

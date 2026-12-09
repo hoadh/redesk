@@ -11,9 +11,12 @@
 //! 4. `ActiveSession::run` until it reports a [`DisconnectReason`]; then the
 //!    [`ReconnectPolicy`] decides.
 //!
-//! **The traits in `traits.rs`, `input.rs` and `transport.rs` are provisional until P07 (VNC)
-//! lands** and are stabilized in a reviewed PR afterwards (ADR 0002). Frames never travel through
-//! the event bus: a session writes into its [`FrameSink`].
+//! **Stable since 2026-12-10** (P04, after VNC became the second real connector): the traits
+//! and types in `traits.rs`, `input.rs`, `transport.rs` and `connect_context.rs` are the connector
+//! contract (`docs/reference/connector-contract.md`). Additive changes (a new
+//! `#[non_exhaustive]` variant, a new `ConnectContext` field, a new default trait method) need a
+//! reviewed PR. Removing, renaming or changing the meaning of a member needs an ADR 0002 note.
+//! Frames never travel through the event bus: a session writes into its [`FrameSink`].
 //!
 //! The `test-connector` feature adds [`loopback`]: a scripted connector that drives this real
 //! manager flow for tests. It exercises the manager and the FFI; it is **not** a stand-in for a

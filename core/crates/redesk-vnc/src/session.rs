@@ -285,6 +285,8 @@ impl VncSession {
             }
             ControlMsg::Resize(g) => self.on_resize(g).await,
             ControlMsg::Action(action) => self.on_action(action).await,
+            // A control message added after this connector was written: nothing to do.
+            _ => Ok(()),
         }
     }
 
