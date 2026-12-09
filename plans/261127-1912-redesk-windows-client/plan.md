@@ -24,7 +24,7 @@ Rust cargo workspace `core/` (IronRDP, own RFB crate, russh, alacritty_terminal)
 | 04 | [Core Domain + FFI API](./phase-04-core-domain-ffi-contract.md) | In Progress (all done except trait stabilization after P07) |
 | 05 | [Windows Platform Foundations + Session Host](./phase-05-windows-platform-session-host.md) | In Progress (implementation done; hardware/lab verification pending) |
 | 06 | [RDP MVP](./phase-06-rdp-mvp.md) | Pending |
-| 07 | [VNC Client](./phase-07-vnc-client.md) | In Progress (code, tests, review done; LIVE: idle CPU, de-DE/fr-FR matrix, RealVNC/macOS; fuzz done 2026-12-03) |
+| 07 | [VNC Client](./phase-07-vnc-client.md) | In Progress (code, tests, review done; LIVE: idle CPU, de-DE/fr-FR matrix, RealVNC, macOS clipboard; fuzz done 2026-12-03; macOS pass 2026-12-10 except clipboard) |
 | 08 | [SSH Terminal + Tunnels](./phase-08-ssh-terminal-tunnels.md) | Pending |
 | 09 | [RDP Advanced (G2b per track)](./phase-09-rdp-advanced.md) | Pending |
 | 10 | [Windows UX Shell](./phase-10-windows-ux-shell.md) | Pending |
